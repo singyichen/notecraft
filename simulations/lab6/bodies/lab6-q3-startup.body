@@ -1,0 +1,7 @@
+* 講義問題 3：振幅會不會無限長大——電源先穩定在 12 V，只在基極打一個 1 µA、1 µs 的小脈衝當「雜訊」
+.param V0=12 Vcc=12 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.include circuit.inc.txt
+IKICK 0 b PULSE(0 1u 1m 1n 1n 1u 1)
+.tran 0 12m 0 0.2u
+.options plotwinsize=0 numdgt=7
+.end

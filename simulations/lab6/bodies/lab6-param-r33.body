@@ -1,0 +1,6 @@
+* 參數影響：拔掉 R33（第三級對地只剩 R31 + R32 = 13 kΩ）
+.param V0=0 Vcc=12 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.include circuit.inc.txt
+.tran 0 20m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

@@ -1,0 +1,22 @@
+* 講義第 9 頁 BJT 相移振盪器（元件分配與 Vcc = 12 V 為推定，見 README）
+VCC vcc 0 PWL(0 {V0} {tr} {Vcc})
+RB vcc b {RBv}
+RC vcc c {RCv}
+Q1 c b e 2N2222
+RE e 0 {REv}
+CE e 0 {CEv}
+* 回授：集極 → C1 → n1 → C2 → n2 → C3 → 基極
+C1 c n1 {Cl}
+R11 n1 m1 {k*6.34k}
+R12 m1 0 {k*160}
+C2 n1 n2 {Cl}
+R21 n2 m2 {k*6.34k}
+R22 m2 0 {k*160}
+C3 n2 b {Cl}
+R31 b m3 {k*12k}
+R32 m3 0 {k*1k}
+R33 m3 0 {k*2k}
+* 輸出耦合與量測負載（示波器 ×10 探棒：10 MΩ ∥ 15 pF）
+CO c out 1n
+RPRB out 0 10Meg
+CPRB out 0 15p

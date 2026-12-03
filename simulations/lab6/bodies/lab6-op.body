@@ -1,0 +1,5 @@
+* 直流工作點（講義步驟 2：量偏壓）
+.param V0=12 Vcc=12 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.include circuit.inc.txt
+.op
+.end

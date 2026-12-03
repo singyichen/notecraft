@@ -1,0 +1,12 @@
+* 量各級相位時探棒點在階梯節點上：×10（10 MΩ ∥ 15 pF）與 ×1（1 MΩ ∥ 110 pF，含同軸線）對頻率的影響
+* pr = 0 不夾、1 = ×10 夾在 n1、2 = ×1 夾在 n1、3 = ×10 夾在基極、4 = ×1 夾在基極
+.param V0=0 Vcc=12 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.step param pr list 0 1 2 3 4
+.include circuit.inc.txt
+RPA n1 0 {if(pr==1,10Meg,if(pr==2,1Meg,1T))}
+CPA n1 0 {if(pr==1,15p,if(pr==2,110p,1e-18))}
+RPB b 0 {if(pr==3,10Meg,if(pr==4,1Meg,1T))}
+CPB b 0 {if(pr==3,15p,if(pr==4,110p,1e-18))}
+.tran 0 20m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

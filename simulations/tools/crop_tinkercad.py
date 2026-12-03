@@ -37,6 +37,9 @@ JOBS = [
     ('lab5-exp2-sch.png', 'ec-week11-tinkercad/lab5-exp2-schematic.png'),
     ('lab5-exp3-bb.png', 'ec-week11-tinkercad/lab5-exp3-tinkercad.png'),
     ('lab5-exp3-sch.png', 'ec-week11-tinkercad/lab5-exp3-schematic.png'),
+    ('l6-main-bb.png', 'ec-week13-tinkercad/lab6-tinkercad.png'),
+    ('l6-main-sch.png', 'ec-week13-tinkercad/lab6-schematic.png'),
+    ('l6-dc-bb.png', 'ec-week13-tinkercad/lab6-dc-tinkercad.png'),
 ]
 
 

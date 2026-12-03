@@ -1,0 +1,34 @@
+* 參數影響（現場最好改的一個）：電源電壓 Vcc = 9／10／12／15 V
+* 2N2222（LTspice 內建 standard.bjt 的 NXP 參數，內嵌以便線上版開得起來）
+.param bf=200
+.model 2N2222 NPN(IS=1E-14 VAF=100
++   BF={bf} IKF=0.3 XTB=1.5 BR=3
++   CJC=8E-12 CJE=25E-12 TR=100E-9 TF=400E-12
++   ITF=1 VTF=2 XTF=3 RB=10 RC=.3 RE=.2 Vceo=30 Icrating=800m  mfg=NXP)
+.param V0=0 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.step param Vcc list 9 10 12 15
+* 講義第 9 頁 BJT 相移振盪器（元件分配與 Vcc = 12 V 為推定，見 README）
+VCC vcc 0 PWL(0 {V0} {tr} {Vcc})
+RB vcc b {RBv}
+RC vcc c {RCv}
+Q1 c b e 2N2222
+RE e 0 {REv}
+CE e 0 {CEv}
+* 回授：集極 → C1 → n1 → C2 → n2 → C3 → 基極
+C1 c n1 {Cl}
+R11 n1 m1 {k*6.34k}
+R12 m1 0 {k*160}
+C2 n1 n2 {Cl}
+R21 n2 m2 {k*6.34k}
+R22 m2 0 {k*160}
+C3 n2 b {Cl}
+R31 b m3 {k*12k}
+R32 m3 0 {k*1k}
+R33 m3 0 {k*2k}
+* 輸出耦合與量測負載（示波器 ×10 探棒：10 MΩ ∥ 15 pF）
+CO c out 1n
+RPRB out 0 10Meg
+CPRB out 0 15p
+.tran 0 20m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

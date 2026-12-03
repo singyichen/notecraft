@@ -1,0 +1,7 @@
+* 講義問題 2：RC 網路電阻全部 ×k（k = 0.5／1／2），看頻率怎麼變
+.param V0=0 Vcc=12 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n
+.step param k list 0.5 1 2
+.include circuit.inc.txt
+.tran 0 30m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

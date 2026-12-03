@@ -1,0 +1,7 @@
+* 參數影響（現場最好改的一個）：電源電壓 Vcc = 9／10／12／15 V
+.param V0=0 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.step param Vcc list 9 10 12 15
+.include circuit.inc.txt
+.tran 0 20m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

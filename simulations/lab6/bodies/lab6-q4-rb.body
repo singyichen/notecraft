@@ -1,0 +1,7 @@
+* 講義問題 4：偏壓錯了會怎樣——掃 RB
+.param V0=0 Vcc=12 tr=10u RCv=2k REv=1k CEv=1u Cl=1n k=1
+.step param RBv list 33k 56k 100k 150k 220k
+.include circuit.inc.txt
+.tran 0 20m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

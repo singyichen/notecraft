@@ -1,0 +1,7 @@
+* 2N2222 的 β 個體差（BF = 100／150／200／300）：同一塊板換一顆電晶體會差多少
+.param V0=0 Vcc=12 tr=10u RBv=100k RCv=2k REv=1k CEv=1u Cl=1n k=1
+.step param bf list 100 150 200 300
+.include circuit.inc.txt
+.tran 0 20m 0 0.2u uic
+.options plotwinsize=0 numdgt=7
+.end

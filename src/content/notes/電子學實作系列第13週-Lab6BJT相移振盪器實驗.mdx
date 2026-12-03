@@ -1,0 +1,634 @@
+---
+title: "電子學實作系列：第 13 週 - Lab 6 BJT 相移振盪器實驗"
+description: "Lab 6（BJT 相移振盪器）的講義詳解與執行手冊：中文改寫的目標與步驟、Barkhausen 判據與三級 RC 階梯的完整推導（節點方程式解出 β = −1/29、f = 1/(2πRC√6) = 10.0 kHz）、講義沒寫的 Vcc 與元件位置推定（12 V，RB 100k／RC 2k／RE 1k／R31 12k＋R32∥R33）、CircuitJS 三個一鍵連結、Tinkercad 完整接線與拔掉 C1 的直流偏壓檢查版（V_B 1.32、V_E 0.700、V_C 10.6 V）各附電流分析圖、LTspice 預報（9.93 kHz、集極 2.45 Vpp、三級相移 51°／56°／81°）與 Excel 記錄簿；點破講義「每級 60°」在理想階梯下就不成立（55.8°／56.4°／67.8°）、器材表漏了示波器、Tinkercad 解不出自激振盪三件事，並以 LTspice 的 RB、β、Vcc、R 加倍掃描回答四個講義問題。"
+tags: ["電子學實作系列"]
+createdAt: "2026-12-03"
+updatedAt: "2026-12-03"
+---
+
+import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
+
+# 第 13 週：Lab 6 BJT 相移振盪器實驗
+
+*Lab 6: BJT Phase-shift Oscillator*
+
+> 本週參考：[第 11 週回授筆記](/notes/電子學實作系列第11週-回授)的「不穩定與 Barkhausen 判據」「振盪條件與相位邊限」兩節，與[第 6 週 CE 放大器實驗](/notes/電子學實作系列第6週-ce放大器實驗)（同一顆 2N2222、同一種共射極組態）。
+> 講義 `App_Lab6.pdf` 是第 12 週發的，收在 `_references/電子學實作系列/第十二週/`。
+> 儀器操作見[實驗器材速查](/notes/電子學實作系列-實驗器材速查)。
+>
+> **實驗日期：12/5（六）。** 這一份是進實驗室前的版本：預報值、接線與記錄簿都備好了，實測欄留空。
+
+## Lab 6 實驗總覽
+
+{/* @ai-reference
+id: w13-lab6-objective
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 3
+status: confirmed
+excerpt: Objective: Investigate phase-shift oscillator principles and Barkhausen Criterion application. Design, analyze, and construct a BJT-based phase-shift oscillator circuit. Verify theoretical oscillation frequency and explore parameter influence on it.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={3} status="confirmed" excerpt={"Objective: Investigate phase-shift oscillator principles and Barkhausen Criterion application. Design, analyze, and construct a BJT-based phase-shift oscillator circuit. Verify theoretical oscillation frequency and explore parameter influence on it."} client:visible />
+
+### 這次實驗在解什麼
+
+講義第 3 頁的三個目標，改寫成中文：
+
+- 理解相移振盪器的原理，以及 Barkhausen 判據（Barkhausen criterion）怎麼套用到實際電路
+- 設計、分析並親手接出一個以 BJT 為核心的相移振盪器
+- 驗證理論振盪頻率，並觀察參數改變對振盪的影響
+
+前五次實驗都是「餵一個訊號進去、看出來的是什麼」。**這次沒有訊號產生器**：電路只吃一個直流電源，自己生出 10 kHz 的正弦波。這正是第 11 週回授那一章最後警告過的事——迴路增益在某個頻率剛好等於 $-1$，系統就不穩定。那一章把它當成要避開的毛病，這次反過來刻意把它做出來。
+
+一句話的機制：**CE 放大器把訊號反相（$180°$），三級 RC 階梯在某一個頻率剛好再轉 $180°$，繞一圈回到基極是同相的；只要放大器補得回階梯吃掉的振幅（至少 29 倍），那個頻率的雜訊就會一圈一圈長大，直到電晶體的非線性把它擋住。**
+
+| 段落 | 講義頁 | 要交的東西 |
+| --- | --- | --- |
+| 偏壓量測 | 第 9 頁步驟 2 | $V_B$、$V_E$、$V_C$（記錄簿另算 $V_{BE}$、$V_{CE}$、$I_C$） |
+| 振盪頻率與輸出振幅 | 第 9 頁的表 | $V_{pp}$、$f$ 的理論／實測／誤差 |
+| 各級相移 | 第 10 頁的表 | 三級各自的 $V_{pp}$ 與相移（$\Delta T / T \times 360°$） |
+| 參數影響 | 第 9 頁步驟 4 | 改一個參數、記 $f$ 與 $V_{pp}$ |
+| 講義問題 | 第 12 頁 | 四題 |
+
+### 當天用的 Excel 記錄簿
+
+[simulations/lab6/measured/Lab6-數據記錄.xlsx](simulations/lab6/measured/Lab6-數據記錄.xlsx)
+
+- 四張工作表：「直流偏壓」「頻率與Vpp」「各級相位」「參數影響」，欄位照講義第 9、10 頁的兩張表排。
+- **黃底的格子才要填**，其餘是公式或 LTspice 預報值（藍字）。
+- 每張表都多一欄可以互相驗算的量：$I_C$ 用 $V_E/R_E$ 與 $(V_{CC}-V_C)/R_C$ 兩種算法；頻率同時記示波器 Freq 與「游標量 $T$ 再取倒數」；相移表最後一列把三級加起來、再加上放大器那一段，應該湊回 $360°$。
+- 產生腳本是 `simulations/lab6/build_record_xlsx.py`，預報值來自 `ltspice-pred.json`。
+
+### 器材清單
+
+{/* @ai-reference
+id: w13-lab6-components
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 11
+status: confirmed
+excerpt: Equipment List: DMM GW Instek GDM-532; Power Supply GW Instek GPE-3323. Component List: Breadboard 830 sockets; Wires 22AWG; Resistor 160 ohm x2, 6.34 kohm x2, 12 kohm, 100 kohm, 1 kohm x2, 2 kohm x2 (1/4 W, ±0.5%); Capacitor 1 nF x4, 1 uF; BJT 2N2222.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={11} status="confirmed" excerpt={"Equipment List: DMM GW Instek GDM-532; Power Supply GW Instek GPE-3323. Component List: Resistor 160 ohm x2, 6.34 kohm x2, 12 kohm, 100 kohm, 1 kohm x2, 2 kohm x2 (1/4 W, ±0.5%); Capacitor 1 nF x4, 1 uF; BJT 2N2222."} client:visible />
+
+| 元件 | 規格 | 數量 | 用在哪（推定，見下一節） |
+| --- | --- | --- | --- |
+| 電晶體 | 2N2222 | 1 | Q1，共射極 |
+| 電阻 | 6.34 kΩ | 2 | R11、R21（第 1、2 級對地電阻的主體） |
+| 電阻 | 160 Ω | 2 | R12、R22（和 6.34 kΩ 串成 6.5 kΩ） |
+| 電阻 | 100 kΩ | 1 | RB（$V_{CC}$ → 基極） |
+| 電阻 | 2 kΩ | 2 | RC（$V_{CC}$ → 集極）、R33 |
+| 電阻 | 1 kΩ | 2 | RE（射極 → 地）、R32 |
+| 電阻 | 12 kΩ | 1 | R31（第 3 級對地電阻的主體） |
+| 電容 | 1 nF | 4 | C1、C2、C3（階梯）、Co（輸出耦合） |
+| 電容 | 1 µF | 1 | CE（射極旁路） |
+| 直流電源 | GW Instek GPE-3323 | 1 | CH1 設 12 V，電流上限 0.1 A |
+| 三用電表 | GW Instek GDM-532 | 1 | 量偏壓、量阻值 |
+| **示波器** | Keysight EDUX1052A／DSOX1200 | 1 | **器材表沒列，但第 9、10 頁每一步都要用** |
+
+電阻是 ±0.5% 的精密電阻，這次不必像 Lab 5 那樣挑配對；但 **6.34 kΩ 和 160 Ω 長得很像別的值**（±0.5% 的五環電阻，色環分別是 藍橙黃棕綠、棕藍黑黑綠，最後一環綠色就是 ±0.5%），上板前用電表確認一次。
+
+### 講義裡要注意的四個地方
+
+**第一，講義沒寫 $V_{CC}$，也沒寫哪顆電阻放哪裡。** 第 9 頁電路圖只標 RB、RC、RE、R11…R33，元件表只給一串數值。本篇的推定是：
+
+| 位置 | 推定值 | 理由 |
+| --- | --- | --- |
+| $V_{CC}$ | 12 V | 前面幾次 BJT 實驗都用 12 V；LTspice 在 12 V 起振、9 V 不起振 |
+| R11＋R12、R21＋R22 | 6.34 k＋160 Ω ＝ 6.5 kΩ | 兩顆各兩個，正好湊成兩個 6.5 kΩ |
+| RB／RC／RE | 100 k／2 k／1 k | 小訊號估算窮舉所有分配，只有這組在 12 V 起振、頻率最接近 10 kHz |
+| R31＋(R32∥R33) | 12 k＋(1 k∥2 k) ＝ 12.67 kΩ | 第三級對地電阻要比 6.5 kΩ 大，因為它還並著 RB 與電晶體的輸入電阻 |
+
+用這組值，理論頻率 $1/(2\pi \cdot 6.5\,\text{k}\Omega \cdot 1\,\text{nF} \cdot \sqrt{6}) = 9.996$ kHz，剛好是個整數——這也是這組推定最強的證據：**6.34 k＋160 這種怪值，只有為了湊出 10.0 kHz 才會這樣配**。實驗當天以助教的說明為準，記錄簿的「直流偏壓」表下面留了每顆元件的實測欄。
+
+**第二，器材表漏了示波器。** 第 11 頁只列電表與電源，但第 9 頁要看波形、量頻率與 $V_{pp}$，第 10 頁要用雙通道量相位差。一定要用示波器，而且探棒**切 ×10**（理由在[各級相位](#各級相位講義第-10-頁)那一節）。
+
+**第三，「每級 $60°$」只是平均，不是每一級的真實值。** 第 8 頁在第一級畫了一個紅框寫 $60°$。三級階梯會互相負載，就算元件完全理想，三級也是 $55.8°$／$56.4°$／$67.8°$（推導見[講義詳解](#講義詳解第-48-頁)）；實際電路第三級還並著電晶體，LTspice 給的是 $51°$／$56°$／$81°$。**記錄簿的理論欄三種都列，實測照抄，不要硬湊 $60°$。**
+
+**第四，第 2 頁目錄有「OP-amp phase-shift oscillator」，但整份講義沒有任何一頁講它。** 這次只做 BJT 版本。
+
+## 講義詳解（第 4–8 頁）
+
+### 振盪器與回授（第 4–5 頁）
+
+{/* @ai-reference
+id: w13-lab6-feedback
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 5
+status: confirmed
+excerpt: Feedback: Portion of amplifier output directed back to input. Positive Feedback: In phase; reinforces input, crucial for sustained oscillations. Negative Feedback: Out of phase; enhances stability, reduces distortion, expands bandwidth.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={5} status="confirmed" excerpt={"Feedback: Portion of amplifier output directed back to input. Positive Feedback: In phase; reinforces input, crucial for sustained oscillations. Negative Feedback: Out of phase; enhances stability, reduces distortion, expands bandwidth."} client:visible />
+
+第 4 頁的定義：**振盪器（oscillator）是吃穩定直流電源、靠內部放大與回授產生連續週期交流訊號的電路**，用在數位電路的時脈、無線電的載波、聲音合成。
+
+![講義第 5 頁的回授方塊圖：Vi 進加法點得到 Vi + Vf，經放大器得到 Vo，Vo 經回授方塊乘上 β 得到 Vf = β × Vo 送回加法點；紅色短線把原本的減號改成加號](/note-images/ec-week13-handout/lab6-feedback-loop.png)
+
+*加法點上的紅色短線是重點：第 11 週的回授方塊圖是「減」，這裡改成「加」，也就是正回授。*
+
+| 種類 | 回送的訊號與輸入 | 效果 | 在哪裡見過 |
+| --- | --- | --- | --- |
+| 正回授（positive feedback） | 同相，加強輸入 | 振幅越滾越大，用來維持振盪 | 這次 |
+| 負回授（negative feedback） | 反相，抵消輸入 | 穩定、降失真、加寬頻寬 | 第 11 週、Lab 4／Lab 5 的運放 |
+
+振盪器的特別之處是 **$V_i = 0$**：沒有外加輸入，迴路裡繞的只有電路自己的雜訊。所以問題變成「雜訊裡哪一個頻率繞一圈回來不會變小」。
+
+### Barkhausen 判據（第 6–7 頁）
+
+{/* @ai-reference
+id: w13-lab6-barkhausen
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 6
+status: confirmed
+excerpt: Barkhausen Criterion for Oscillation: Magnitude Condition: Loop gain |Aβ| must be ≥1. Phase Condition: Total loop phase shift ∠Aβ must be 0° or an integer multiple of 360°.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={6} status="confirmed" excerpt={"Barkhausen Criterion for Oscillation: Magnitude Condition: Loop gain |Aβ| must be ≥1. Phase Condition: Total loop phase shift ∠Aβ must be 0° or an integer multiple of 360°."} client:visible />
+
+兩個條件要**同時**成立：
+
+| 條件 | 寫法 | 意思 |
+| --- | --- | --- |
+| 振幅條件（magnitude condition） | $\lvert A\beta \rvert \ge 1$ | 繞一圈回來不比原來小 |
+| 相位條件（phase condition） | $\angle A\beta = 0° + n \cdot 360°$ | 繞一圈回來和原來同相，才會疊加而不是抵消 |
+
+![講義第 6 頁：左圖 Aβ > 1 時振幅一圈比一圈大，右圖 Aβ < 1 時振幅一圈比一圈小](/note-images/ec-week13-handout/lab6-barkhausen-gain.png)
+
+*把每繞一圈看成乘一次 $A\beta$：$\lvert A\beta \rvert > 1$ 是公比大於 1 的等比數列，$< 1$ 就收斂到 0。*
+
+![講義第 7 頁：上圖相移 0° 時回授與輸入同相、相加後變大（建設性干涉）；下圖相移 180° 時兩者反相、相加後抵消成一條平線（破壞性干涉）](/note-images/ec-week13-handout/lab6-barkhausen-phase.png)
+
+*相位條件決定「疊加還是抵消」；振幅條件決定「疊加之後會不會長大」。*
+
+**數學對應。** 第 11 週寫的是負回授的 $KH(j\omega_1) = -1$（模長 1、相位 $-180°$），這裡是正回授的 $A\beta = 1$——差的那個負號就是加法點從減號換成加號，兩者是同一件事。把迴路想成一個遞迴 $x_{k+1} = A\beta \, x_k$（$x_k$ 是第 $k$ 圈的複數振幅），振盪就是要找一個頻率讓這個複數乘數落在實軸上且模長不小於 1。
+
+**為什麼是 $\ge 1$ 而不是 $= 1$。** 剛好等於 1 是持續振盪的條件；起振時必須大於 1，雜訊才會長大。長大之後誰把它擋在有限振幅？那是講義問題 3，答案在[這裡](#問題-3振幅會不會無限長大)。
+
+### BJT 相移振盪器的原理（第 8 頁）
+
+{/* @ai-reference
+id: w13-lab6-principle
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 8
+status: confirmed
+excerpt: RC oscillator using a BJT amplifier and an RC phase-shift network. Amplifier (Common Emitter BJT): Provides ≈180° phase shift and sufficient gain. Operation: Amplified noise at specific frequencies undergoes 360° phase shift, creating positive feedback and stable oscillation if gain is sufficient. Frequency: For a 3-stage RC network, f = 1/(2πRC√6).
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={8} status="confirmed" excerpt={"RC oscillator using a BJT amplifier and an RC phase-shift network. Amplifier (Common Emitter BJT): Provides ≈180° phase shift and sufficient gain. Frequency: For a 3-stage RC network, f = 1/(2πRC√6)."} client:visible />
+
+![講義第 8 頁右側：上方是共射極 BJT 被框成一個增益 −A 的三角形（Vout = −A·Vin），下方是三級 RC 階梯被框成 β 方塊，第一級用紅框標 60°](/note-images/ec-week13-handout/lab6-principle-blocks.png)
+
+*上方三角形是 $A$，下方方塊是 $\beta$；振盪器就是把三角形的輸出接回方塊的輸入、方塊的輸出接回三角形的輸入。*
+
+| 方塊 | 電路 | 相移 | 振幅 |
+| --- | --- | --- | --- |
+| $A$ | 共射極放大器（CE 旁路） | $\approx 180°$（反相） | $\lvert A \rvert = g_m (R_C \parallel \text{負載})$，要 $\ge 29$ |
+| $\beta$ | 三級 RC 高通階梯 | 只在 $f_0$ 剛好 $180°$ | 在 $f_0$ 剛好衰減成 $1/29$ |
+
+**前提盤點。** 這一頁用到的原始概念只有兩個：電容的阻抗 $Z_C = 1/(j\omega C)$（頻率越高越像短路、相位超前 $90°$），以及[第 6 週](/notes/電子學實作系列第6週-ce放大器實驗)的 CE 放大器增益 $-g_m R_C$。其餘全是線性代數。
+
+**推導：三級階梯的轉移函數。** 令 $V_c$ 是集極電壓（階梯的輸入）、$V_1$、$V_2$、$V_3$ 依序是三個節點（$V_3$ 是基極那一端），每級串聯電容 $C$、對地電阻 $R$。先假設理想狀況：階梯由零內阻的源驅動、$V_3$ 那端沒有負載。對三個節點寫克希荷夫電流定律（每個節點流出的電流和為 0），全部除以 $sC$，記 $a = \dfrac{1}{sRC}$：
+
+$$
+\begin{aligned}
+(2 + a)\,V_1 - V_2 &= V_c \\
+-V_1 + (2 + a)\,V_2 - V_3 &= 0 \\
+-V_2 + (1 + a)\,V_3 &= 0
+\end{aligned}
+$$
+
+這是三對角的 $Ax = b$。從最後一列往回代：
+
+$$
+\begin{aligned}
+V_2 &= (1 + a)\,V_3 \\
+V_1 &= (2 + a)\,V_2 - V_3 = (a^2 + 3a + 1)\,V_3 \\
+V_c &= (2 + a)\,V_1 - V_2 = (a^3 + 5a^2 + 6a + 1)\,V_3
+\end{aligned}
+$$
+
+所以
+
+$$
+\beta(j\omega) = \frac{V_3}{V_c} = \frac{1}{1 + 6a + 5a^2 + a^3}, \qquad a = \frac{1}{j\omega RC} = \frac{-j}{u}, \quad u = \omega RC
+$$
+
+代入 $a = -j/u$、$a^2 = -1/u^2$、$a^3 = j/u^3$，分母拆成實部與虛部：
+
+$$
+1 + 6a + 5a^2 + a^3 = \left(1 - \frac{5}{u^2}\right) + j\left(\frac{1}{u^3} - \frac{6}{u}\right)
+$$
+
+**相位條件**要 $\beta$ 是實數（放大器已經給了 $180°$，階梯也得剛好 $180°$，即 $\beta$ 為負實數），所以虛部為 0：
+
+$$
+\begin{aligned}
+\frac{1}{u^3} = \frac{6}{u} \;&\Longrightarrow\; u^2 = \frac{1}{6} \;\Longrightarrow\; \omega_0 = \frac{1}{\sqrt{6}\,RC} \\
+f_0 &= \frac{1}{2\pi RC\sqrt{6}}
+\end{aligned}
+$$
+
+**振幅條件**：把 $u^2 = 1/6$ 代回實部，$1 - 5 \cdot 6 = -29$，所以
+
+$$
+\beta(j\omega_0) = -\frac{1}{29} \quad\Longrightarrow\quad \lvert A \rvert \ge 29
+$$
+
+負號就是那 $180°$；放大器自己反相一次，兩個負號相乘回到正，繞一圈同相。
+
+**因次檢查。** $RC$ 的單位是 $\Omega \cdot \text{F} = \dfrac{\text{V}}{\text{A}} \cdot \dfrac{\text{A}\cdot\text{s}}{\text{V}} = \text{s}$，所以 $u = \omega RC$ 是無因次的，$f_0 = 1/(2\pi RC\sqrt{6})$ 的單位是 $1/\text{s} = \text{Hz}$。代數字：
+
+$$
+RC = 6.5\,\text{k}\Omega \times 1\,\text{nF} = 6.5\,\mu\text{s}, \qquad f_0 = \frac{1}{2\pi \times 6.5\,\mu\text{s} \times 2.449} = \frac{1}{100.0\,\mu\text{s}} = 9.996\,\text{kHz}
+$$
+
+**同一組方程式給出各級的相移。** 在 $u = 1/\sqrt{6}$ 把 $V_1/V_c$、$V_2/V_1$、$V_3/V_2$ 各算一次（`simulations/lab6/plot.py` 的 `ideal_ladder()`）：
+
+| 級 | 這一級的衰減 | 這一級的相移（超前） |
+| --- | --- | --- |
+| R1-C1 | 0.306 | $55.8°$ |
+| R2-C2 | 0.298 | $56.4°$ |
+| R3-C3 | 0.378 | $67.8°$ |
+| 合計 | $0.306 \times 0.298 \times 0.378 = 1/29$ | $180.0°$ |
+
+第三級轉得最多，因為它後面沒有別的級在分它的電流（三個節點的方程式不對稱，最後一列是 $1 + a$ 而不是 $2 + a$）。講義的 $60°$ 是 $180°/3$ 的平均。
+
+**實際電路和理想階梯差在哪。** 推導假設了兩件事，實際電路兩件都不成立：
+
+1. 階梯由零內阻的源驅動 → 實際上集極經 $R_C = 2$ kΩ 驅動，和 6.5 kΩ 比不算小。
+2. 最後一級沒有負載 → 實際上基極那一點並著 $R_B = 100$ kΩ 與電晶體的輸入電阻 $r_\pi \approx \beta/g_m \approx 7.7$ kΩ。
+
+這就是為什麼第三級的對地電阻故意做成 12.67 kΩ（比 6.5 kΩ 大一倍）：並上 $R_B \parallel r_\pi$ 之後，等效值才拉回 6.5 kΩ 附近。LTspice 算出來的頻率是 9.93 kHz，和理想值只差 0.6%，但三級相移變成 $51°$／$56°$／$81°$——頻率準不代表每一級都準。
+
+<details>
+<summary>自測：如果把三顆 1 nF 都換成 2.2 nF，頻率變多少？迴路還需要 29 倍嗎？</summary>
+
+$f_0 \propto 1/C$，所以變成 $9.996 / 2.2 = 4.54$ kHz。29 倍不變：$-1/29$ 是在 $u = 1/\sqrt{6}$ 這一點算出來的，跟 $R$、$C$ 的實際值無關，只跟「三級、每級相同」這個結構有關。
+
+</details>
+
+## 實驗：BJT 相移振盪器
+
+{/* @ai-reference
+id: w13-lab6-procedure
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 9
+status: confirmed
+excerpt: Procedure: Assemble the BJT phase-shift oscillator circuit and apply power. Measure BJT bias voltages and observe the oscillating waveform. Measure the oscillation frequency and output peak-to-peak voltage. Record data, calculate theoretical frequency, and analyze parameter influence on oscillation. Table: VPP (V), f measured (Hz) — Theoretical value, Practical value, Error (%).
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={9} status="confirmed" excerpt={"Procedure: Assemble the BJT phase-shift oscillator circuit and apply power. Measure BJT bias voltages and observe the oscillating waveform. Measure the oscillation frequency and output peak-to-peak voltage. Record data, calculate theoretical frequency, and analyze parameter influence on oscillation."} client:visible />
+
+### 講義的步驟（第 9 頁）
+
+1. 接好 BJT 相移振盪器、上電。
+2. 量 BJT 的偏壓（$V_B$、$V_E$、$V_C$），並在示波器上看振盪波形。
+3. 量振盪頻率與輸出的峰對峰值 $V_{pp}$。
+4. 記錄數據、算理論頻率，分析參數對振盪的影響。
+
+![講義第 9 頁的電路圖：+Vcc 經 RB 到基極、經 RC 到集極；集極經一條長線回到左邊的 C1，C1、C2、C3 串成一列到基極，三個節點各有對地電阻 R11+R12、R21+R22、R31+(R32∥R33)；射極經 RE 與 CE 並聯到地；集極另經 Co 接到 Vout](/note-images/ec-week13-handout/lab6-schematic.png)
+
+*從集極出發，往右是輸出（Co → Vout），往左是回授（C1 → C2 → C3 → 基極）。RB 那條線和回授線在集極上方交叉但不相連（圖上的小半圓）。*
+
+| 項目 | 規格 |
+| --- | --- |
+| 電源 | $V_{CC} = 12$ V（推定），GPE-3323 CH1，電流上限 0.1 A |
+| 訊號源 | **沒有**——電路自己振 |
+| 元件 | 見[器材清單](#器材清單)的推定分配 |
+| 量測 | 電表：$V_B$、$V_E$、$V_C$；示波器：$V_{out}$ 的 $f$ 與 $V_{pp}$、三級相移 |
+
+### 先看懂：CircuitJS
+
+| 連結 | 看什麼 |
+| --- | --- |
+| [主電路（RB = 100 k）](https://www.falstad.com/circuit/circuitjs.html?ctz=CQAgjOCmC0Ds4AYB0AmBCW1gZgQDhQDYBOY+AVgXBRABZsRyYwwAoANxENhuz1q486eEFSq0qYGmNFJyrAO510wwTVoiErAE7LxIiVRQoBk9OZ10Nq2tbSaQadIr03r1rQBdXxgbZG+ouBBRioAJpAAZgCGAK4ANp6W-o4SViJ8pojOAMZ0xISp4gUgmSFI5ugQWkopJsWF9aKseYQCgWC2jiZBYDDEzbqd7T3DpfxBhJRaeWOBTYGS-YNF3e1pZVRTuauB2NiNPUvQA1q6+4cCF+NZUoTcLteBhmvNtXb4jF32b1-tn+Quikan90lw-B4XG0wdDFi1QT9CJ8fsdTpYkQFPhibr1Ks4AObgLplMa0MCFMSsQlNMpNMkU5qE65la70kJUsFlFJsymE2glLklHmMrifMrY4VaQncXgTGV0cnsgD2jggaCCtBQYAKlGosmqIAAakrYp4ABSAMbTAK6WgGTfADCSoAlKwVWBQhqtTqqOR9cFDWaAHZgR0AHQAzoAabzAgCxfQAx+i69erxJ7toxfTR-QGUKHIyg4wnOo4ZJrtamfcgIAx-QAhHMR7BxwC4-4Av9StrCAA) | 下排四個示波器：$V_{out}$、第 1 級、第 2 級、基極。大約 1 ms 起振，週期約 2 格（50 µs/div）＝ 100 µs |
+| [階梯電阻全部 ×2](https://www.falstad.com/circuit/circuitjs.html?ctz=CQAgjOCmC0Ds4AYB0AmBCW1gZgQDhQDYBOY+AVgXBRABZsRyYwwAoANxENhuz1q486eEFSq0qYGmNFJyrAO510wwTVoiErAE7LxIiVRQoBk9OZ10Nq2tbSaQadIr03r1rQBdXxgbZG+ouBBRioAJpAAZgCGAK4ANp6W-o4SViJ8pojOAMZ0xISp4gUgmSFI5ugQWkopJsWF9aKseYQCgWC2jiZBYDDEzbqd7T3Dpfy9uLngXYFNgZL9g0Xd7WllklNaefM92NiNPYvQA1q6+4cCF+NZKOT72C7XgYarzbV2+IyzXzXf7V9yF0Un8gX5rG10u8uOCRJCFi1-o4voQvvZekszlw0SivhtspVWABzGZXCZjWhgQpiYkrMpNSnU5ok65la6MkK0lJlFIcmkk2glHklPnM7EZCaogxUzkk7i8SVCUVaAD2jggaCCtBQYAKlGosmqIAAairYp4ABSAMbTAK6WgGTfADCKoAlKw1WBQlqdXqqORDcFjRaAHZgZ0AHQAzoAabzAgCxfQAx+m6DZrxN7CPq-cgNSbgyhw9GUAmk51kV7denff6GIGAEL5qPYBOAXH-AF-qNtYQA) | 講義問題 2：週期變長到約 1.7 倍（不是剛好 2 倍，原因見問題 2） |
+| [RB 改成 150 k](https://www.falstad.com/circuit/circuitjs.html?ctz=CQAgjOCmC0Ds4AYB0AmBCW1gZgQDhQDYBOY+AVgXBRABZsRyYwwAoANxENhuz1q486eEFSq0qYGmNFJyrAO510wwTVoiErAE7LxIiVRQoBkyui27aG1dZFpNINOkV7bNm1oAub4wLtOJqLgwUYqACaQAGYAhgCuADZeOnQ2JuI2fKaILgDGdMSEThIFRVmhSBboEFpKAemlxWKs+YQCfuDWgdlgMMSiKWBdHUMC5VSE5i2d7UENHZJ9A7rzcyXjXFP5q2PYRQtQ0P2WINh73afnG1KE3K5n+0GGF7Wp9viMwx+v5F8iv-5PK4AW8uIDNK42qCoQtpiCHFwPgjFkdloj3iJCB9rlUXABzGanfiE2hgIrNAkNcoNUnkgYEh5E3ZFWmhVgEgLlAKsimNLmFOhktkErEicqiwV0rQioTioQ8gYAeycEDQwVoKDAhUo1FkNRAADVFXEvAAKQBjaYBXS0Ayb4AYUVAEpWMqwGF1ZrtVRyHqQgbTQA7MAOgA6AGdADTeYEAWL6AGP1nbq1eIPZMvT6aH7-SgQxGULH40MnDINVqU4wfQw-QAhbPh7CxwC4-4Av9UtrCAA) | 講義問題 4：上電的暫態有一點波形，但**一圈比一圈小**，幾 ms 後歸零 |
+
+- 黃點是電流，導線顏色是電位（綠正、灰零）。看集極那條線：亮綠色一下深一下淺，那就是振盪。
+- 下排四個示波器同時跑，**由左到右每一個都比前一個早一點過零**——這就是每一級的「超前」。基極那一個最小（約 0.1 V$_{pp}$），波形也最不像正弦，因為電晶體的基射極接面本身是指數曲線。
+- CircuitJS 的電晶體是通用模型，**只看形狀與趨勢，數值以 LTspice 為準**。
+
+### 預演：Tinkercad
+
+這次做了兩個設計：
+
+| 設計 | 連結 | 用途 |
+| --- | --- | --- |
+| Lab 6: BJT Phase-shift Oscillator | [https://www.tinkercad.com/things/8Sr7kWNjpIe](https://www.tinkercad.com/things/8Sr7kWNjpIe) | 完整接線（含示波器），照著插板 |
+| Lab 6: DC Bias Check (C1 removed) | [https://www.tinkercad.com/things/iUNmzCsoDAM](https://www.tinkercad.com/things/iUNmzCsoDAM) | 拔掉 C1、換三台電表，看直流偏壓 |
+
+:::warning{title="Tinkercad 解不出自激振盪"}
+完整版按「開始模擬」，電源會顯示 **0.00 V、2.00 A**（電流上限設多少就吃多少）。這不是接錯：實際電路最小的一條路徑也有 2 kΩ，12 V 不可能吃到 2 A。逐一拔元件測過，**只要回授迴路閉合（C1 在）而且射極被旁路（CE 在），求解器就發散**；拔掉任何一顆，電源立刻回到 12.0 V、805 µA。也就是說，Tinkercad 只要遇到「真的會振」的電路就算不下去，和 [Lab 2 CE 放大器](/notes/電子學實作系列第6週-ce放大器實驗)遇到的是同一類問題。
+
+所以這次 Tinkercad 只負責兩件事：**預演插板位置**、**看直流偏壓**。波形看 CircuitJS，數字看 LTspice。
+:::
+
+#### 完整接線
+
+![Tinkercad 的完整接線：全尺寸麵包板，上半部第 30–33 欄是三顆 1 nF（C1、C2、C3），第 40–50 欄是電晶體與 RB、RC、RE、CE、Co；下半部第 23–41 欄是三組對地電阻；綠線把集極接回 C1，藍線把第 33 欄接到基極，三條黃線把上半部的三個節點接到下半部；示波器接在 Vout、電源供應器接上方電源軌](/note-images/ec-week13-tinkercad/lab6-tinkercad.png)
+
+*全尺寸麵包板的上半部是 A–E 列（A 在最上）、下半部是 F–J 列，和小板的順序相反；上方兩條軌是 −（上）與 +（下）。*
+
+![同一個設計放大到第 22–62 欄：電晶體 E、B、C 三隻腳在第 44、45、46 欄的 E 列，本體朝下掛在溝槽上](/note-images/ec-week13-tinkercad/lab6-tinkercad-zoom.png)
+
+![Tinkercad 線路圖檢視：上排是三級階梯（RR12、RR11、RR22、RR21、CC2、CC1、CC3、RR33、RR32、RR31）與電源 P1、RB；下排是 RC、Q1、CE、RE、Co；各元件以 TQ1_B、TQ1_C、TQ1_E、P1−、P1+ 標籤相連](/note-images/ec-week13-tinkercad/lab6-schematic.png)
+
+*Tinkercad 依放置順序排版、元件名前面多一個字母（RR11 就是 R11），看拓撲對不對就好；結報用的電路圖以講義第 9 頁為準。*
+
+| 元件 | 值 | 插在哪 | 備註 |
+| --- | --- | --- | --- |
+| Q1 | 2N2222 | E44（射極）、E45（基極）、E46（集極） | 實體 TO-92 的腳位以電表二極體檔確認，不要只看圖 |
+| RB | 100 kΩ | C41–C45 | A41 跳線到上方 + 軌 |
+| RC | 2 kΩ | C46–C50 | A50 跳線到上方 + 軌 |
+| RE | 1 kΩ | B40–B44 | A40 跳線到上方 − 軌 |
+| CE | 1 µF | D43–D44 | A43 跳線到上方 − 軌；若是電解電容，正腳接第 44 欄（射極） |
+| Co | 1 nF | D46–D47 | 第 47 欄是 $V_{out}$ |
+| C1 | 1 nF | D30–D31 | A46 → A30 的綠線把集極接過來 |
+| C2 | 1 nF | C31–C32 | |
+| C3 | 1 nF | D32–D33 | A33 → A45 的藍線接到基極 |
+| 跨溝槽 | 黃線 ×3 | E31–F31、E32–F32、E33–F33 | 把三個節點帶到下半部 |
+| R11、R12 | 6.34 k、160 Ω | G27–G31、H23–H27 | J23 跳線到下方 − 軌 |
+| R21、R22 | 6.34 k、160 Ω | G32–G36、H36–H40 | J40 跳線到下方 − 軌 |
+| R31 | 12 kΩ | I33–I37 | |
+| R32、R33 | 1 k、2 k | F37–F41、G37–G41 | 同兩欄、上下兩列＝並聯；J41 跳線到下方 − 軌 |
+| 電源 | 12 V | 上方 + 軌／上方 − 軌 | 右側一條黑線把上方 − 軌接到下方 − 軌 |
+| 示波器 | | + 夾第 47 欄（$V_{out}$）、− 夾上方 − 軌 | |
+
+**電容的本體會蓋住上一列的孔**（Tinkercad 的電容圖示畫在腳的上方）。C3 與 Co 一開始放在 B 列，結果 A33、A46 兩個孔被蓋住、藍線和綠線都接不上去，往下移到 D 列才解決。實體麵包板沒有這個問題，但同樣的道理：電容腳短，盡量插在離跳線遠一點的列。
+
+#### 同一張圖，標出回授訊號怎麼走
+
+綠線是電流走的路、紅色三角形是方向、紅底白字是下表的列。交流電流的方向每半週翻一次，這張畫的是**集極電壓正在往上擺的那一瞬間**；下半週把所有箭頭反過來即可。疊圖腳本是 `simulations/lab6/annotate_current_path.py`。
+
+![回授路徑的電流分析圖：1 從集極經綠線進 C1；2 在第一個節點分一股經黃線、R11、R12 流到下方 − 軌；3 剩下的經 C2 到第二個節點；4 再分一股經 R21、R22 到地；5 剩下的經 C3 到第 33 欄；6 分一股經 R31 與 R32∥R33 到地；7 最後一股經藍線進基極；虛線表示三股都經下方 − 軌、右側黑線、上方 − 軌與 CE 回到射極](/note-images/ec-week13-tinkercad/lab6-tinkercad-zoom-current.png)
+
+*綠線一段比一段細：每經過一級就分一股到地，剩下往右走的振幅只剩約 1/3。*
+
+| 編號 | 電流走到哪 | 為什麼走這裡 |
+| --- | --- | --- |
+| 1 | 集極 → 綠線 → C1 → 第 31 欄 | 集極電壓上升，對 C1 充電；電容對交流是通路 |
+| 2 | 第 31 欄 → 黃線 → R11 → R12 → 下方 − 軌 | 第一個節點對地的那條路 |
+| 3 | 第 31 欄 → C2 → 第 32 欄 | 沒流到地的那部分繼續往下一級 |
+| 4 | 第 32 欄 → 黃線 → R21 → R22 → 地 | 第二個節點對地 |
+| 5 | 第 32 欄 → C3 → 第 33 欄 | 再往下一級 |
+| 6 | 第 33 欄 → 黃線 → R31 → R32∥R33 → 地 | 第三個節點對地（12.67 kΩ） |
+| 7 | 第 33 欄 → 藍線 → 基極 | 剩下的進電晶體，被放大 $-A$ 倍後從集極出來，回到 1 |
+
+**每一級為什麼「超前」。** 電容的電流比它兩端電壓超前 $90°$，電阻的電壓和電流同相；一級 RC 裡電阻上的電壓（下一級的輸入）因此比這一級的輸入超前一個介於 $0°$ 與 $90°$ 之間的角度。三級累積起來剛好 $180°$ 的那個頻率，就是 $f_0$。
+
+#### 直流偏壓檢查版（拔掉 C1）
+
+![Tinkercad 直流檢查版：同一塊板拔掉 C1 與回授綠線、移除示波器，換成三台電壓表；電表讀值由左到右 700 mV、1.32 V、10.6 V，電源顯示 12.0 V、805 µA](/note-images/ec-week13-tinkercad/lab6-dc-tinkercad.png)
+
+*拔掉 C1 等於把迴路切斷，電路變成一個普通的 CE 放大器，求解器就算得出來。*
+
+![直流檢查版的電流分析圖：粗綠線 1→5 是集極迴路，從電源 + 經 + 軌、RC、集極、電晶體、射極、RE 回到 − 軌；細綠線 6→11 是基極分壓，從 + 軌經 RB 到基極節點，再經藍線、黃線、R31、R32∥R33 到下方 − 軌，經右側黑線回到上方 − 軌；細虛線是真正流進基極的電流；藍圈是三台電壓表的紅探棒落點](/note-images/ec-week13-tinkercad/lab6-dc-tinkercad-current.png)
+
+*兩條直流電流共用電源，電源讀到的 805 µA 就是兩條相加。*
+
+| 編號 | 電流走到哪 | 為什麼走這裡 |
+| --- | --- | --- |
+| 1 | 電源 + → 上方 + 軌 | 紅線 |
+| 2 | + 軌 → A50 → RC → 集極（第 46 欄） | RC 是集極的負載電阻 |
+| 3 | 集極 → 射極（電晶體內部） | 基射極順偏，電晶體在主動區，$I_C = \beta I_B$ |
+| 4 | 射極（第 44 欄）→ RE → A40 → 上方 − 軌 | 直流下 CE 是斷路，電流只能走 RE |
+| 5 | − 軌 → 電源 − | 回到電源 |
+| 6 | + 軌 → A41 → RB → 基極節點（第 45 欄） | RB 從 $V_{CC}$ 供給基極偏壓 |
+| 7 | 第 45 欄 → 藍線 → 第 33 欄 | 基極節點和階梯最後一級是同一個節點 |
+| 8 | 第 33 欄 → 黃線 → 下半部第 33 欄 | 跨溝槽 |
+| 9 | R31（12 kΩ） | |
+| 10 | R32∥R33（667 Ω） | 兩顆並聯 |
+| 11 | 下方 − 軌 → 右側黑線 → 上方 − 軌 | 上下兩條 − 軌靠這條線相通 |
+
+**三台電表量什麼。** 三台都是**電壓表、並聯、不分流**：紅探棒分別在射極（A44）、基極（B45）、集極（A46），黑探棒都夾上方 − 軌。
+
+**預期讀數怎麼估。** RB 與 R31＋R32∥R33 是一個分壓器，戴維寧等效後：
+
+$$
+\begin{aligned}
+R_2 &= 12\,\text{k} + (1\,\text{k} \parallel 2\,\text{k}) = 12.67\,\text{k}\Omega \\
+V_{TH} &= 12 \times \frac{12.67}{100 + 12.67} = 1.349\,\text{V}, \qquad R_{TH} = 100\,\text{k} \parallel 12.67\,\text{k} = 11.25\,\text{k}\Omega \\
+I_B &= \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1) R_E} = \frac{1.349 - 0.65}{11.25\,\text{k} + 201 \times 1\,\text{k}} = 3.29\,\mu\text{A} \\
+I_C &= \beta I_B = 0.66\,\text{mA}, \qquad V_E \approx I_C R_E = 0.66\,\text{V}, \qquad V_C = 12 - I_C R_C = 10.68\,\text{V}
+\end{aligned}
+$$
+
+Tinkercad 的讀值是 $V_E = 0.700$、$V_B = 1.32$、$V_C = 10.6$ V，LTspice 是 0.672／1.315／10.66 V，三者都在 5% 以內。電源電流 $805\,\mu\text{A} \approx I_{RC} + I_{RB} = 0.70 + (12 - 1.32)/100\,\text{k} = 0.70 + 0.107$ mA，也對得上。
+
+### LTspice 預報
+
+![LTspice 的穩態波形：左圖集極電壓在 9.42 V 到 11.87 V 之間擺動（2.45 Vpp、9.93 kHz），頂端快碰到 12 V；右圖四個節點各自正規化後，第 1 級、第 2 級、基極依序比前一個早過零](/note-images/ec-week13-ltspice/lab6-waveforms.png)
+
+*左圖：靜態 $V_C = 10.66$ V 離 $V_{CC}$ 只有 1.3 V，所以往上擺被截止擋住、往下擺比較自由，波形上下不對稱。右圖：每條都比左邊那條早一點，基極那條最歪。*
+
+| 量 | 理論公式 | LTspice（2N2222） | CircuitJS／Tinkercad |
+| --- | --- | --- | --- |
+| $f$ | $1/(2\pi RC\sqrt{6}) = 9.996$ kHz | 9.935 kHz | 約 10 kHz（看週期）／算不出 |
+| 集極 $V_{pp}$ | 無公式 | 2.45 V | 形狀參考 |
+| $V_B$／$V_E$／$V_C$ | 1.35／0.66／10.68 V（上面的估算） | 1.315／0.672／10.66 V | —／1.32／0.700／10.6 V |
+| 第 1 級 $V_{pp}$ | $2.45 \times 0.306 = 0.75$ V | 0.781 V | |
+| 第 2 級 $V_{pp}$ | $0.75 \times 0.298 = 0.22$ V | 0.225 V | |
+| 基極 $V_{pp}$ | $2.45 / 29 = 0.084$ V | 0.094 V | |
+| 三級相移 | 講義 $60°$×3；理想 $55.8°$／$56.4°$／$67.8°$ | $51.5°$／$56.0°$／$81.2°$ | 只看順序 |
+| 放大器相移 | $180°$ | $171.4°$ | |
+
+LTspice 的網表在 `simulations/lab6/`（`bodies/*.body` 加 `circuit.inc.txt` 由 `build-cir.sh` 串成 `.cir`，2N2222 參數內嵌，線上版也開得起來），`plot.py` 出圖並寫 `ltspice-pred.json`。
+
+**放大器實際的增益只有 26 倍**（$2.448 / 0.0935$），比理想要求的 29 倍還小卻照樣振，因為實際階梯的衰減也不是 1/29：第三級的對地電阻比 $R$ 大，整串 $\beta$ 變成 1/26.2。兩邊一起偏，乘起來還是 1。
+
+### 實驗室：記錄表
+
+#### 偏壓（講義步驟 2）
+
+電表直流電壓檔，黑棒夾地。振盪中直接量即可（電表取平均）；想看更乾淨的值就先拔 C1 停振。
+
+| 量 | LTspice | 實測 | 判讀 |
+| --- | --- | --- | --- |
+| $V_B$ | 1.315 V | | |
+| $V_E$ | 0.672 V | | |
+| $V_C$ | 10.66 V | | |
+| $V_{BE} = V_B - V_E$ | 0.643 V | | 0.6–0.7 V 才在主動區 |
+| $V_{CE} = V_C - V_E$ | 9.99 V | | 大於 0.3 V 才不是飽和 |
+| $I_C = V_E / R_E$ | 0.669 mA | | 和 $(V_{CC} - V_C)/R_C$ 對照 |
+
+#### 頻率與 $V_{pp}$（講義第 9 頁的表）
+
+示波器 CH1 夾第 47 欄（$V_{out}$，Co 後面）；`[Auto Scale]` 之後用 `[Meas]` 加 Freq 與 Pk-Pk，再用 `[Cursors]` 量一個週期當驗算。
+
+| | 理論值 | 實測值 | 誤差 (%) |
+| --- | --- | --- | --- |
+| $V_{pp}$ (V) | 2.45（LTspice） | | |
+| $f_{measured}$ (Hz) | 9996 | | |
+
+$V_{out}$ 經過 Co 之後會先有一段直流漂移（Co 和示波器 1 MΩ 的時間常數約 1 ms），等它穩下來再讀；或把通道耦合切 AC。
+
+#### 各級相位（講義第 10 頁）
+
+{/* @ai-reference
+id: w13-lab6-phase
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 10
+status: confirmed
+excerpt: Observe the phase shift and peak-to-peak voltage for each stage. Record the phase-shifted results of each stage on the oscilloscope. Table: R1-C1, R2-C2, R3-C3 — VPP (V); Phase Shift (degrees) theoretical, practical, error. Practical value = ΔT / T × 360°.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={10} status="confirmed" excerpt={"Observe the phase shift and peak-to-peak voltage for each stage. Record the phase-shifted results of each stage on the oscilloscope. Practical value = ΔT / T × 360°."} client:visible />
+
+![講義第 10 頁的三級 RC 階梯（C1、C2、C3 串聯，R1、R2、R3 對地，整體標為 β 方塊）與相位換算式：Practical value = ΔT / T × 360°](/note-images/ec-week13-handout/lab6-rc-stage.png)
+
+*$\Delta T$ 是兩條波形同方向過零的時間差，除以週期 $T$ 就是「差了幾分之一圈」，再乘 $360°$。*
+
+| RC 級 | CH1 夾 | CH2 夾 | 預期 CH2 的 $V_{pp}$ | 預期相移 | 實測 $\Delta T$ | 實測 $T$ | 實測相移 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1-C1 | 集極（第 46 欄） | 第 31 欄 | 0.78 V | $51.5°$ | | | |
+| R2-C2 | 第 31 欄 | 第 32 欄 | 0.23 V | $56.0°$ | | | |
+| R3-C3 | 第 32 欄 | 基極（第 33 或 45 欄） | 0.094 V | $81.2°$ | | | |
+
+操作要點：
+
+1. **兩通道的地夾都夾地**（− 軌）。這個電路只有一個地，不會有 Lab 1 橋式那種地夾短路的問題。
+2. **探棒切 ×10**，示波器通道的探棒設定也要改成 10:1。×1 探棒連同軸線大約 100 pF，夾在 1 nF 的階梯節點上等於多並一顆電容；LTspice 算過，×1 夾在基極會讓振幅掉 7%、頻率掉 0.5%，×10 只掉 0.7%。
+3. **觸發設在 CH1**，兩條波形才會固定在畫面上。時基 20 µs/div 左右（一個週期 100 µs 佔五格）。
+4. CH2 的波形會**往左移**（超前）。$\Delta T$ 量「CH1 往上過零」到「CH2 往上過零」之間的時間，CH2 在 CH1 前面。
+5. 第 3 級的 CH2 只有 0.1 V$_{pp}$ 左右，**CH2 要切到 20–50 mV/div**，耦合用 AC，否則波形是一條線。
+6. 量測選單有「延遲／相位」可以直接給兩通道的相位差（見[實驗器材速查](/notes/電子學實作系列-實驗器材速查)），可以拿來和 $\Delta T / T \times 360°$ 互相驗證。
+
+記錄簿的「各級相位」表會把三級相加、再加上「基極 → 集極」那一段，四段合起來應該是 $360°$；差太多通常是某一段的 $\Delta T$ 量成了「往下過零」。
+
+#### 參數影響（講義步驟 4）
+
+現場最好改、也最安全的參數是 $V_{CC}$：
+
+| 改什麼 | LTspice $f$ | LTspice 集極 $V_{pp}$ | 實測 $f$ | 實測 $V_{pp}$ |
+| --- | --- | --- | --- | --- |
+| $V_{CC} = 9$ V | 不起振 | 0 | | |
+| $V_{CC} = 10$ V | 10.13 kHz | 0.92 V | | |
+| $V_{CC} = 12$ V | 9.93 kHz | 2.45 V | | |
+| $V_{CC} = 15$ V | 9.64 kHz | 3.95 V | | |
+| 拔掉 R33 | 9.87 kHz | 2.60 V | | |
+
+$V_{CC}$ 變大，$I_C$ 跟著變大，$g_m = I_C / V_T$ 變大，迴路增益變大；振幅變大、頻率略降（電晶體的輸入電阻 $r_\pi = \beta / g_m$ 變小，第三級等效電阻跟著變）。**12 V 時迴路增益只比 1 多一點**，這一點在「檢查點」很重要。
+
+### 檢查點
+
+| 現象 | 先查什麼 |
+| --- | --- |
+| 示波器一條平線、沒有振盪 | 先量偏壓：$V_{BE}$ 不到 0.6 V（RB 接錯、電晶體腳插反）或 $V_C$ 貼近 $V_{CC}$（RC 沒接上）都不會振。偏壓對了還是不振，**把 $V_{CC}$ 調到 15 V**，起振就代表接線沒錯、只是增益差一點（電晶體 $\beta$ 偏低）；再回 12 V 記數據 |
+| 有波形但頻率差很多（例如 5 kHz 或 20 kHz） | 6.34 kΩ 與 160 Ω 有沒有插錯位置；三顆 1 nF 有沒有混進別的值 |
+| 波形是方波或三角波、上下削平 | $V_C$ 太低（偏壓接近飽和），量 RB 是不是插成更小的值 |
+| 振幅忽大忽小 | 麵包板接觸不良，或 CE 沒插好（增益在臨界附近跳來跳去） |
+| 電源電流上限燈亮 | 真的短路了（和 Tinkercad 那個假警報不同），先關電源查跳線 |
+
+**電晶體個體差也會讓結果不同。** LTspice 把 2N2222 的 $\beta$ 從 100 掃到 300：$\beta = 100$ 時只振出 0.82 V$_{pp}$、11.1 kHz，$\beta = 300$ 是 2.59 V$_{pp}$、9.44 kHz。同學之間的頻率差個 5–10% 是正常的。
+
+## 講義問題
+
+{/* @ai-reference
+id: w13-lab6-questions
+file: _references/電子學實作系列/第十二週/App_Lab6.pdf
+page: 12
+status: confirmed
+excerpt: Question: 1. Explain the two conditions of the Barkhausen criterion and how the BJT amplifier and the RC phase-shift network work together to meet them. 2. Formula for the oscillation frequency of a standard three-stage RC phase-shift oscillator; if all resistors are doubled, how will the frequency change? 3. Does the output amplitude increase infinitely? 4. Why is correct BJT biasing so important, and what are the negative effects if it is incorrect?
+*/}
+<PdfRefChip file="_references/電子學實作系列/第十二週/App_Lab6.pdf" page={12} status="confirmed" excerpt={"Question: 1. Explain the two conditions of the Barkhausen criterion and how the BJT amplifier and the RC phase-shift network work together. 2. Formula for the oscillation frequency; if all resistors are doubled, how will the frequency change? 3. Does the output amplitude increase infinitely? 4. Why is correct BJT biasing so important?"} client:visible />
+
+### 問題 1：兩個條件，兩個方塊怎麼分工
+
+| 條件 | 誰負責 | 怎麼達成 |
+| --- | --- | --- |
+| 相位：$\angle A\beta = 360°$ | 放大器 $180°$＋階梯 $180°$ | CE 組態本身反相；三級 RC 高通階梯只在 $f_0 = 1/(2\pi RC\sqrt{6})$ 剛好轉 $180°$，其他頻率都不是 |
+| 振幅：$\lvert A\beta \rvert \ge 1$ | 放大器補回階梯的衰減 | 階梯在 $f_0$ 衰減成 1/29，所以 $\lvert A \rvert = g_m (R_C \parallel \text{負載}) \ge 29$；CE 旁路電容讓 $R_E$ 不吃交流增益 |
+
+相位條件**選出頻率**（只有 $f_0$ 一個），振幅條件**決定會不會起振**。LTspice 的實際數字：放大器 $171.4°$、階梯 $188.6°$，合起來 $360°$；放大器增益 26.2、階梯 1/26.2。
+
+### 問題 2：頻率公式，電阻加倍會怎樣
+
+$$
+f_0 = \frac{1}{2\pi RC\sqrt{6}}
+$$
+
+$f_0 \propto 1/R$，所以**理想上電阻全部加倍、頻率減半**：9.996 kHz → 4.998 kHz。
+
+![左圖：階梯電阻乘 0.5、1、2 時的理論頻率（20、10、5 kHz）與 LTspice（不起振、9.93、5.80 kHz）；右圖：只換 RB 時集極 Vpp 與頻率，33k 為 9.21 V／10.43 kHz、56k 為 6.15 V／9.55 kHz、100k 為 2.45 V／9.93 kHz、150k 與 220k 不起振](/note-images/ec-week13-ltspice/lab6-q2-q4.png)
+
+*左圖：加倍之後頻率降到 5.80 kHz，不是剛好一半；減半則根本不振。右圖是問題 4 用的。*
+
+LTspice 給的是 5.80 kHz（原本的 0.584 倍），不是剛好一半，原因有兩個：
+
+1. **第三級的對地電阻也是偏壓分壓器的下半部。** R31＋R32∥R33 從 12.67 k 變成 25.3 k，$V_B$ 被拉高、$I_C$ 變大，電晶體的輸入電阻 $r_\pi$ 變小，第三級的等效電阻沒有跟著加倍。
+2. **$R_C$ 相對變小了。** 階梯變成 13 kΩ，2 kΩ 的驅動內阻顯得更小，越接近理想推導的假設。
+
+反過來把電阻減半（3.25 kΩ），$R_C$ 的負載效應變重、偏壓又被拉低，迴路增益掉到 1 以下就不振了。**公式裡的比例關係只在「放大器理想、階梯不被負載」時才嚴格成立。**
+
+### 問題 3：振幅會不會無限長大
+
+**不會。** 線性理論說 $\lvert A\beta \rvert > 1$ 時振幅每圈乘上一個大於 1 的數，但 $A$ 本身不是常數：
+
+![LTspice 起振過程：電源先穩在 12 V，1 ms 時在基極打一個 1 µA、1 µs 的小脈衝，集極振幅從幾乎為零開始每圈變大，約 1.2 ms 後停在 9.4 到 11.87 V 之間不再長大，頂端被 12 V 擋住](/note-images/ec-week13-ltspice/lab6-startup.png)
+
+*前半段是指數成長（線性理論說的那部分），後半段振幅停住（線性理論管不到的那部分）。*
+
+1. **小訊號增益 $g_m = I_C / V_T$ 只在小振幅時成立。** 振幅一大，集極電流在一個週期內大幅擺動（LTspice：0.04 mA 到 1.31 mA），電流小的那半週 $g_m$ 掉很多，整個週期平均下來的等效增益變小。
+2. **集極電壓有上下限。** 往上最多到 $V_{CC}$（電晶體截止），往下到 $V_E$ 附近（飽和）。這個電路靜態 $V_C = 10.66$ V，往上只剩 1.3 V，所以頂端先被擋住（11.87 V）。
+3. 振幅會長到「等效的 $\lvert A\beta \rvert$ 剛好掉回 1」那一點停住。代價是波形不再是純正弦：LTspice 算出的總諧波失真約 8%（二次諧波 7.5% 最大），示波器上看得出上下不對稱。
+
+數學上，線性理論給的是 $x_{k+1} = A\beta \, x_k$；實際是 $x_{k+1} = g(x_k)$，$g$ 在小 $x$ 的斜率大於 1、在大 $x$ 彎下來，振幅收斂到 $g(x^*) = x^*$ 的不動點。
+
+### 問題 4：偏壓為什麼重要
+
+偏壓同時決定了**增益**（$g_m = I_C / V_T$）與**擺幅的空間**（$V_C$ 離上下限多遠）。右上圖只換 RB 的結果：
+
+| RB | 偏壓狀況 | LTspice 結果 |
+| --- | --- | --- |
+| 220 k、150 k | $I_C$ 太小，$g_m$ 不夠 → 迴路增益 < 1 | **不起振** |
+| 100 k（本實驗） | $I_C = 0.67$ mA，$V_C = 10.66$ V | 2.45 V$_{pp}$、9.93 kHz |
+| 56 k | $I_C$ 變大，增益夠多 | 6.15 V$_{pp}$，失真變大 |
+| 33 k | $I_C$ 很大，$V_C$ 被拉低、接近飽和 | 9.21 V$_{pp}$，波形嚴重削平，各級相移亂掉 |
+
+偏壓錯了的後果：太弱就不振；太強則波形削平（不再是正弦）、頻率跟著偏移，嚴重時電晶體一直在飽和與截止之間切換，變成方波。另外，偏壓也決定了 $r_\pi = \beta / g_m$，而 $r_\pi$ 就並在第三級上，所以**偏壓不只影響會不會振，也影響振在哪個頻率**——這是問題 2 裡電阻加倍頻率不剛好減半的同一個原因。
+
+## 附錄：模擬檔與 CircuitJS 原始碼
+
+| 檔案 | 內容 |
+| --- | --- |
+| `simulations/lab6/circuit.inc.txt` | 共用電路本體（參數化：$V_{CC}$、RB、RC、RE、CE、C、電阻倍率 k） |
+| `simulations/lab6/bodies/*.body` | 各分析：主模擬、`.op`、R 倍率、RB 掃描、$\beta$ 掃描、起振、探棒負載、$V_{CC}$ 掃描、拔 R33 |
+| `simulations/lab6/plot.py` | 出三張圖、寫 `ltspice-pred.json` |
+| `simulations/lab6/crop_handout.py` | 截講義第 5–10 頁的圖 |
+| `simulations/lab6/annotate_current_path.py` | 兩張電流分析圖 |
+| `simulations/lab6/build_record_xlsx.py` | 記錄簿 |
+| `simulations/lab6/circuitjs/*.txt` | 三個 CircuitJS 電路 |
+
+CircuitJS 連結打不開時，`檔案 → 從文字匯入` 貼下面這段（主電路；另外兩個只差 R1／R2／R3 或 RB 的值）：
+
+```text
+$ 1 1e-7 10.20027730826997 50 12 43 5e-11
+v 672 384 672 48 0 0 40 12 0 0 0.5
+w 400 48 672 48 0
+r 400 48 400 224 0 100000
+r 448 48 448 208 0 2000
+w 400 48 448 48 0
+t 400 224 448 224 0 1 0 0 200 default
+r 448 240 448 384 0 1000
+c 496 240 496 384 0 0.000001 0
+w 448 240 496 240 0
+c 64 224 144 224 0 1e-9 0
+r 144 224 144 384 0 6500
+c 144 224 240 224 0 1e-9 0
+r 240 224 240 384 0 6500
+c 240 224 336 224 0 1e-9 0
+r 336 224 336 384 0 12667
+w 336 224 400 224 0
+w 448 208 544 208 0
+w 544 208 544 448 0
+w 544 448 64 448 0
+w 64 448 64 224 0
+c 544 208 608 208 0 1e-9 0
+r 608 208 608 384 0 1000000
+g 144 384 144 416 0 0
+g 240 384 240 416 0 0
+g 336 384 336 416 0 0
+g 448 384 448 416 0 0
+g 496 384 496 416 0 0
+g 608 384 608 416 0 0
+g 672 384 672 416 0 0
+o 21 20 0 4219650 12 0.1 0 Vout(集極經Co)
+o 10 20 0 4219650 5 0.1 1 V(n1)\s第1級後
+o 12 20 0 4219650 5 0.1 2 V(n2)\s第2級後
+o 14 20 0 4219650 5 0.1 3 V(B)\s第3級後＝基極
+```
