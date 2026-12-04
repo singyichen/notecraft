@@ -23,7 +23,7 @@
 | `crop_handout.py` | 截講義第 19／20 頁的理論區塊（公式＋電路）到 `public/note-images/ec-week11-handout/` | — |
 | `draw_breadboard.py` | 從零畫三張實體麵包板接線圖到 `public/note-images/ec-week11-breadboard/` | — |
 | `annotate_current_path.py` | 在上面三張接線圖疊電流分析（輸出加 `-current`） | — |
-| `build_record_xlsx.py` | 產生 `measured/Lab5-數據記錄.xlsx`（三張工作表） | — |
+| `build_record_xlsx.py` | 產生 `src/content/notes/_references/電子學實作系列/第十一週/Lab5-數據記錄.xlsx`（放 `_references/` 才能在正式站的抽屜開）（三張工作表） | — |
 
 ## 跑法
 

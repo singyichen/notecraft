@@ -30,7 +30,7 @@ $1/(2\pi RC\sqrt6)$ = 9.996 kHz，是這組推定最強的證據。實驗當天�
 | `plot.py` | 出 `public/note-images/ec-week13-ltspice/` 三張圖、寫 `ltspice-pred.json` |
 | `crop_handout.py` | 截講義第 5–10 頁的圖到 `ec-week13-handout/` |
 | `annotate_current_path.py` | Tinkercad 兩張電流分析圖（`-current`） |
-| `build_record_xlsx.py` | `measured/Lab6-數據記錄.xlsx`（直流偏壓／頻率與Vpp／各級相位／參數影響） |
+| `build_record_xlsx.py` | `src/content/notes/_references/電子學實作系列/第十三週/Lab6-數據記錄.xlsx`（直流偏壓／頻率與Vpp／各級相位／參數影響） |
 | `circuitjs/*.txt` | 主電路、階梯電阻 ×2、RB = 150k |
 
 ## 跑法

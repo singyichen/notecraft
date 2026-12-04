@@ -42,6 +42,7 @@ description: Use when the author has a lab handout (App_LabN.pdf、實驗講義)
 | LTspice 網表、plot.py、README | `simulations/<lab>/` |
 | 電流分析圖的座標腳本 | `simulations/<lab>/annotate_current_path.py`（畫法原語在 `simulations/tools/current_overlay.py`） |
 | 圖 | `public/note-images/ec-week<N>-<tool>/`（電流分析圖是原名加 `-current`） |
+| 當天填數據的 Excel 記錄簿 | `src/content/notes/_references/電子學實作系列/第<實驗週>週/LabN-數據記錄.xlsx`（產生腳本仍在 `simulations/<lab>/build_record_xlsx.py`）。放 `_references/` 才會被複製進正式站，筆記裡的連結在正式站也能開右側抽屜；放 `simulations/` 只有 dev 開得起來 |
 | 結報成品（.docx） | `src/content/notes/_outputs/<lab>/<學號>_<姓名>_<Lab>.docx` |
 
 結報成品放 notesDir 底下的 `_outputs/` 而不是 `simulations/<lab>/report/`，是為了能在

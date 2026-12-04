@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""產生 Lab 5 當天用的資料記錄簿 measured/Lab5-數據記錄.xlsx。
+"""產生 Lab 5 當天用的資料記錄簿 src/content/notes/_references/電子學實作系列/第十一週/Lab5-數據記錄.xlsx。
+（放 notesDir 的 _references/ 底下，正式站也能從筆記右側抽屜開。）
 
 講義（App_Lab4_5 第 24 頁）的資料表每個實驗只要一組讀值：兩路輸入的 V_pp、
 輸出的理論值與實測值、理論與實測增益。助教公告寫「依照實驗操作與數據結果
@@ -29,7 +30,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 
 import record_xlsx as rx  # noqa: E402
 
-OUT = os.path.join(HERE, 'measured', 'Lab5-數據記錄.xlsx')
+OUT = os.path.join(HERE, '..', '..', 'src', 'content', 'notes', '_references', '電子學實作系列', '第十一週', 'Lab5-數據記錄.xlsx')
 PRED = os.path.join(HERE, 'ltspice-pred.json')
 
 with open(PRED, encoding='utf-8') as fh:

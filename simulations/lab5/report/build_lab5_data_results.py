@@ -11,7 +11,7 @@
   實驗三 減法器      V_out =  V_in1 - 5
 
 波峰／波谷讀值來自 measured/photos/ 的三張示波器畫面（統計表的「當前」欄），
-峰對峰值會和 measured/Lab5-數據記錄.xlsx 互相核對，對不上就中止。
+峰對峰值會和 _references/電子學實作系列/第十一週/Lab5-數據記錄.xlsx 互相核對，對不上就中止。
 
 用法：cd simulations/lab5 && ../lab1/.venv/bin/python report/build_lab5_data_results.py \
           --id 515661055 --name 陳欣怡
@@ -32,7 +32,7 @@ from openpyxl import load_workbook
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.abspath(os.path.join(HERE, '..'))
 ROOT = os.path.abspath(os.path.join(LAB, '..', '..'))
-XLSX = os.path.join(LAB, 'measured', 'Lab5-數據記錄.xlsx')
+XLSX = os.path.join(LAB, '..', '..', 'src', 'content', 'notes', '_references', '電子學實作系列', '第十一週', 'Lab5-數據記錄.xlsx')
 IMG_DIR = os.path.join(ROOT, 'public', 'note-images', 'ec-week11-measured')
 OUT_DIR = os.path.join(ROOT, 'src', 'content', 'notes', '_outputs', 'lab5')
 

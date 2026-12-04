@@ -3,7 +3,7 @@ title: "電子學實作系列：第 13 週 - Lab 6 BJT 相移振盪器實驗"
 description: "Lab 6（BJT 相移振盪器）的講義詳解與執行手冊：中文改寫的目標與步驟、Barkhausen 判據與三級 RC 階梯的完整推導（節點方程式解出 β = −1/29、f = 1/(2πRC√6) = 10.0 kHz）、講義沒寫的 Vcc 與元件位置推定（12 V，RB 100k／RC 2k／RE 1k／R31 12k＋R32∥R33）、CircuitJS 三個一鍵連結、Tinkercad 完整接線與拔掉 C1 的直流偏壓檢查版（V_B 1.32、V_E 0.700、V_C 10.6 V）各附電流分析圖、LTspice 預報（9.93 kHz、集極 2.45 Vpp、三級相移 51°／56°／81°）與 Excel 記錄簿；點破講義「每級 60°」在理想階梯下就不成立（55.8°／56.4°／67.8°）、器材表漏了示波器、Tinkercad 解不出自激振盪三件事，並以 LTspice 的 RB、β、Vcc、R 加倍掃描回答四個講義問題。"
 tags: ["電子學實作系列"]
 createdAt: "2026-12-03"
-updatedAt: "2026-12-03"
+updatedAt: "2026-12-04"
 ---
 
 import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
@@ -51,7 +51,7 @@ excerpt: Objective: Investigate phase-shift oscillator principles and Barkhausen
 
 ### 當天用的 Excel 記錄簿
 
-[simulations/lab6/measured/Lab6-數據記錄.xlsx](simulations/lab6/measured/Lab6-數據記錄.xlsx)
+[Lab6-數據記錄.xlsx](_references/電子學實作系列/第十三週/Lab6-數據記錄.xlsx)
 
 - 四張工作表：「直流偏壓」「頻率與Vpp」「各級相位」「參數影響」，欄位照講義第 9、10 頁的兩張表排。
 - **黃底的格子才要填**，其餘是公式或 LTspice 預報值（藍字）。

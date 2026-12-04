@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""產生 Lab 6 當天用的資料記錄簿 measured/Lab6-數據記錄.xlsx。
+"""產生 Lab 6 當天用的資料記錄簿 src/content/notes/_references/電子學實作系列/第十三週/Lab6-數據記錄.xlsx。
+（放 notesDir 的 _references/ 底下，正式站也能從筆記右側抽屜開。）
 
 四張工作表，欄位對齊講義第 9、10 頁的兩張表，再各多一欄可以互相驗算的量：
 
@@ -27,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import record_xlsx as rx  # noqa: E402
 
-OUT = os.path.join(HERE, 'measured', 'Lab6-數據記錄.xlsx')
+OUT = os.path.join(HERE, '..', '..', 'src', 'content', 'notes', '_references', '電子學實作系列', '第十三週', 'Lab6-數據記錄.xlsx')
 with open(os.path.join(HERE, 'ltspice-pred.json'), encoding='utf-8') as fh:
     P = json.load(fh)
 
