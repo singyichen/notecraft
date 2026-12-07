@@ -139,6 +139,7 @@ export const SERIES: SeriesDef[] = [
     icon: "code",
     slugs: [
       "機器學習實作系列",
+      "機器學習實作系列-成績試算",
       "機器學習實作系列第1週-機器學習簡介",
       "機器學習實作系列第2週-python基礎",
       "機器學習實作系列第3週-numpy與pandas",
@@ -165,6 +166,7 @@ export const SERIES: SeriesDef[] = [
     icon: "bolt",
     slugs: [
       "電子學實作系列",
+      "電子學實作系列-成績試算",
       "電子學實作系列-實驗器材速查",
       "電子學實作系列-期末考講義練習題",
       "電子學實作系列-期末考讀題工具",
