@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  電子學實作 期末考 A4 雙面小抄（範圍：講義 CH6 MOS、CH8 運放、CH12 回授的 Example 計算題）
+  電子學實作 期末考 A4 雙面小抄（範圍：CH6 MOS、CH8 運放、CH12 回授、Lab 3–6）
   產出 PDF：npm run build-ec-pdfs（或只重印這份：
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --allow-file-access-from-files \
       --virtual-time-budget=5000 --print-to-pdf="src/content/notes/_references/電子學實作系列/電子學期末A4小抄.pdf" \
@@ -17,6 +17,10 @@
   常數分成物理常數（附由來）與 uA741 規格書兩類；照講義章末 Summary 補 BJT／MOS 對照（§5′）；
   補模擬卷用到的 Lab 理論公式（本質增益、兩點求 V_TH、源內阻、擺幅、同相加法、CMRR、f_GX）。
   為騰位置刪了：電流式推導、6-6 數值表（縮成一行）、CH8 例題數字段、CG 輸入極點段。
+  2026-12-07 改版：教授提示「滿分 110 含兩題難題、基礎題 50–60%、全英文、無選擇題、記得抄基本概念不要都是例題」，
+  並點名會考：實驗符號怎麼畫、運放訊號接 ＋／− 端的反應、看圖說出電路用途、OP 電路計算。
+  第一面改成觀念為主：符號（§A，inline SVG）、運放原理（§B）、看圖認電路（§C）、運放與加減法計算、MOS、Lab 6 相移振盪器（§E）、常數；
+  第二面保留 CH12 公式但刪掉所有例題數字（12-4、12-5 表、12-8、12-18～12-20 逐步），補英文關鍵詞（§G）與題幹動詞（§H）。
 -->
 <html lang="zh-Hant">
 <head>
@@ -76,176 +80,166 @@
         border-radius: .8mm; padding: 0 .6mm; margin-left: .6mm; vertical-align: .2mm; white-space: nowrap; }
   .muted { color: var(--muted); }
   .katex { font-size: 1.04em; }
+  .sym { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6mm .8mm; margin: .4mm 0; }
+  .sym figure { margin: 0; text-align: center; min-width: 0; }
+  .sym figure.w2 { grid-column: span 2; }
+  .sym svg { width: 100%; height: 7.2mm; display: block; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+  .sym svg .f { fill: var(--ink); }
+  .sym svg text { fill: var(--blue); stroke: none; font: 600 6.5px "SF Mono", Menlo, monospace; }
+  .sym figcaption { font-size: 6.4pt; line-height: 1.15; color: var(--muted); }
+  table.id td:first-child, table.gl td:first-child { white-space: normal; }
+  table.id, table.gl { font-size: 8.3pt; }
   .ovf { position: absolute; right: 2mm; bottom: 1mm; color: #fff; background: #d00; font-size: 8pt; padding: .5mm 1mm; }
 </style>
 </head>
 <body>
 
-<!-- ===================== 第一面：CH6 MOS、CH8 運放、常數 ===================== -->
+<!-- ===================== 第一面：觀念・符號・運放・MOS・Lab 6 ===================== -->
 <div class="page">
-  <div class="head"><b>電子學實作｜期末小抄（一）CH6 MOS・CH8 運算放大器・常數</b><span>講義 Example 用到的公式｜灰標＝用到它的例題</span></div>
+  <div class="head"><b>電子學實作｜期末小抄（一）觀念・符號・運放電路・MOS・振盪器</b><span>滿分 110（含兩題難題）｜基礎題約 50–60%｜全英文、無選擇題</span></div>
   <div class="cols">
 
   <div class="col">
   <section>
-    <h2><span class="n">0</span>題型 → 核心公式</h2>
-    <table>
-      <tr><th>題型</th><th>核心公式</th><th>§</th></tr>
-      <tr><td>MOS 元件</td><td>工作區判準、$I_D$ 平方律、$R_{on}$、$g_m$ 三式、$r_o$</td><td>2 3 5</td></tr>
-      <tr><td>CS 級（Lab 3）</td><td>$V_{DS}=V_{DD}-I_DR_D$、$-g_m(R_D\parallel r_o)$、兩點求 $V_{TH}$</td><td>3 5 6</td></tr>
-      <tr><td>運放組態（Lab 4）</td><td>$1+\frac{R_1}{R_2}$、$-\frac{R_1}{R_2}$、增益誤差、源內阻、擺幅</td><td>8</td></tr>
-      <tr><td>加減法（Lab 5）</td><td>加權和、減法、同相加法、CMRR</td><td>10</td></tr>
-      <tr><td>回授（CH12）</td><td>$\frac{A}{1+KA}$；增益 ÷、頻寬 ×、阻抗依拓撲；PM</td><td>12–24</td></tr>
-    </table>
+    <h2><span class="n">A</span>電路符號（Razavi 畫法）</h2>
+    <div class="sym">
+      <figure><svg viewBox="0 0 44 30"><path d="M2 15h8l2-5 4 10 4-10 4 10 4-10 4 10 2-5h8"/></svg><figcaption>電阻 R</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M2 15h18M24 15h18M20 6v18M24 6v18"/></svg><figcaption>電容 C（直流開路）</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M2 15h14M28 15h14M28 7v16"/><path class="f" d="M16 7v16l12-8z"/><text x="4" y="11">A</text><text x="35" y="11">K</text></svg><figcaption>二極體：A→K 順向</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M2 15h14M28 15h14M28 7v16"/><path class="f" d="M16 7v16l12-8z"/><path d="M25 5l5-4M29 6l5-4"/><path class="f" d="M30 1l-3 .3 1.6 1.6zM34 2l-3 .3 1.6 1.6z"/></svg><figcaption>LED（Lab 3 C2）</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M22 2v10M12 12h20M15 17h14M18 22h8"/><text x="25" y="8">0 V</text></svg><figcaption>接地 GND</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M22 2v9M22 19v9M13 11h18M17 19h10"/><text x="33" y="10">+</text></svg><figcaption>直流源（長線＝＋）</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><circle cx="22" cy="15" r="9"/><path d="M22 0v6M22 24v6M16 15q3-6 6 0t6 0"/></svg><figcaption>交流訊號 $v_{in}$</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><circle cx="22" cy="15" r="9"/><path d="M22 0v6M22 24v6M22 20v-10"/><path class="f" d="M19 11l3-4 3 4z"/></svg><figcaption>電流源</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M4 15h10M14 8v14M18 6v18M18 9h10V1M18 21h10v8"/><path class="f" d="M28 21l-4-2.5v5z"/><text x="1" y="12">G</text><text x="31" y="6">D</text><text x="31" y="29">S</text></svg><figcaption>NMOS：箭頭在 S 向外</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M4 15h10M14 8v14M18 6v18M18 9h10V1M18 21h10v8"/><path class="f" d="M18 9l4-2.5v5z"/><text x="1" y="12">G</text><text x="31" y="6">S</text><text x="31" y="29">D</text></svg><figcaption>PMOS：S 在上、箭頭向內</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M4 15h12M16 6v18M16 11l12-7V1M16 19l12 7v3"/><path class="f" d="M28 26l-5-.5 2.5-4z"/><text x="1" y="12">B</text><text x="31" y="6">C</text><text x="31" y="29">E</text></svg><figcaption>NPN：E 箭頭向外</figcaption></figure>
+      <figure><svg viewBox="0 0 44 30"><path d="M4 15h12M16 6v18M16 11l12-7V1M16 19l12 7v3"/><path class="f" d="M16 19l5 .5-2.5 4z"/><text x="1" y="12">B</text><text x="31" y="6">C</text><text x="31" y="29">E</text></svg><figcaption>PNP：E 箭頭向內</figcaption></figure>
+      <figure class="w2"><svg viewBox="0 0 88 30"><path d="M30 2v26l28-13z"/><path d="M18 9h12M18 21h12M58 15h16M44 3V0M44 27v3"/><text x="32" y="11">−</text><text x="32" y="23">+</text><text x="6" y="11">v−</text><text x="6" y="23">v+</text><text x="76" y="12">out</text><text x="47" y="5">+15</text><text x="47" y="30">−15</text></svg><figcaption>運放：− 反相輸入、＋ 非反相輸入；上下是 ±電源腳（uA741 為 ±15 V）</figcaption></figure>
+      <figure class="w2"><svg viewBox="0 0 88 30"><path d="M6 15h28M20 3v24M54 15h28M68 3v24"/><circle cx="20" cy="15" r="2.2" class="f"/><text x="25" y="9">相連</text><text x="72" y="9">不連</text></svg><figcaption>導線交叉：有實心點才是同一節點</figcaption></figure>
+    </div>
+    <p class="muted">畫實驗電路：先畫運放三角形、標 ＋／−，再接回授電阻（輸出→哪一端），最後接輸入、接地、電源。</p>
   </section>
 
   <section>
-    <h2><span class="n">1</span>解題程序（精簡）</h2>
-    <div class="step"><b>MOS</b>：假設飽和 → 算 $I_D$ → $V_{DS}=V_{DD}-I_DR_D$ → 驗 $V_{GD}\lt V_{TH}$；不成立改用三極管式重算。<br>
-    <b>運放</b>：虛短路 $V_+=V_-$＋輸入不吃電流 → 負端 KCL。<br>
-    <b>回授</b>：認出 $A_0$（斷開回授的增益）與 $K$ → 先算 $1+KA_0$，增益、阻抗、頻寬都是它的乘除。</div>
-  </section>
-
-  <section>
-    <h2><span class="n">2</span>MOS 工作區判準</h2>
-    <table>
-      <tr><th>區</th><th>講義判準</th><th>等價寫法</th></tr>
-      <tr><td>截止</td><td>$V_{GS}\lt V_{TH}$</td><td>$I_D=0$</td></tr>
-      <tr><td>三極管</td><td>$V_{GD}\gt V_{TH}$</td><td>$V_{DS}\lt V_{GS}-V_{TH}$</td></tr>
-      <tr><td>飽和</td><td>$V_{GD}\le V_{TH}$</td><td>$V_{DS}\ge V_{GS}-V_{TH}$</td></tr>
-    </table>
-    <p class="muted">$V_{GD}=V_{GS}-V_{DS}$。邊界 $V_{GD}=V_{TH}$：汲極端通道剛好夾止。</p>
-  </section>
-
-  <section>
-    <h2><span class="n">3</span>MOS 電流式</h2>
+    <h2><span class="n">B</span>運放原理：訊號接哪一端</h2>
     <ul>
-      <li><b>三極管</b>：$I_D=\frac12\mu_nC_{ox}\frac WL\left[2(V_{GS}-V_{TH})V_{DS}-V_{DS}^2\right]$</li>
-      <li><b>飽和</b>：$I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2$ <span class="ex">6-6</span></li>
-      <li>含通道長度調變：$\times(1+\lambda V_{DS})$</li>
-      <li>峰值：$V_{DS}=V_{GS}-V_{TH}$ 時 $I_{D,max}=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2$</li>
-      <li><b>導通電阻</b>（$V_{DS}\ll2(V_{GS}-V_{TH})$）：<br>$R_{on}=\dfrac{1}{\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})}$</li>
-      <li><b>PMOS</b>（講義 p.34）有號：$\frac12\mu_pC_{ox}\frac WL(V_{GS}-V_{TH})^2(1-\lambda V_{DS})$<br>絕對值：$\frac12\mu_pC_{ox}\frac WL(|V_{GS}|-|V_{TH}|)^2(1+\lambda|V_{DS}|)$</li>
-      <li><b>體效應</b>（$V_{SB}=V_S-V_B\gt0$）：<br>$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2\phi_F+V_{SB}}-\sqrt{2\phi_F}\right)$</li>
-      <li>$C_{ox}=\dfrac{\varepsilon_{ox}}{t_{ox}}$</li>
-      <li><b>兩點求 $V_{TH}$</b>（Lab 3）：$\sqrt{I_D}$ 對 $V_{GS}$ 是直線<br>$\dfrac{\sqrt{I_{D2}}}{\sqrt{I_{D1}}}=\dfrac{V_{GS2}-V_{TH}}{V_{GS1}-V_{TH}}$，再回代求 $\mu_nC_{ox}\frac WL$</li>
+      <li>理想三條件：$A_0=\infty$、$R_{in}=\infty$（輸入不吃電流）、$R_{out}=0$</li>
+      <li><b>開迴路</b> $V_{out}=A_0(v_+-v_-)$：$v_+\gt v_-$ → 衝到 $+V_{sat}$；$v_+\lt v_-$ → $-V_{sat}$（比較器 comparator）</li>
+      <li><b>負回授</b>（輸出接回 − 端）才有虛短路 $v_+\approx v_-$，才是線性放大；<b>正回授</b>（接回 ＋ 端）→ 鎖死在電源軌或振盪</li>
     </ul>
-  </section>
-
-  <section>
-    <h2><span class="n">3′</span>單位與換算</h2>
-    <ul>
-      <li>$\mu\text{A/V}^2\times\text{V}^2=\mu$A；$\text{mA/V}\times\text{k}\Omega$＝無因次；$\mu\text{A}\times\text{k}\Omega=$ mV</li>
-      <li>$1\ \mu\text{m}=10^{-4}$ cm</li>
-      <li>dB $=20\log_{10}$：$\sqrt2$→3、$2$→6、$10$→20、$10^3$→60</li>
-    </ul>
-  </section>
-  </div>
-
-  <div class="col">
-  <section>
-    <h2><span class="n">4</span>Example 6-6</h2>
-    <p>$\mu_nC_{ox}=100\ \mu$、$V_{TH}=0.4$、$\frac WL=\frac{2}{0.18}$、$V_{DD}=1.8$、$R_D=5$ k：$V_{GS}$ $1.00\to1.01$ → $I_D$ $200\to207\ \mu$A、$V_{DS}$ $0.800\to0.765$（$V_{GD}\lt V_{TH}$ ✓）；$|\Delta V_{DS}|\approx35$ mV，小訊號 $g_mR_D=3.33$ → $33$ mV</p>
-  </section>
-
-  <section>
-    <h2><span class="n">5</span>小訊號參數</h2>
-    <ul>
-      <li><b>轉導三式</b>：<br>$g_m=\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})=\sqrt{2\mu_nC_{ox}\frac WLI_D}=\dfrac{2I_D}{V_{GS}-V_{TH}}$</li>
-      <li>輸出電阻 $r_o\approx\dfrac{1}{\lambda I_D}$</li>
-      <li><b>本質增益</b> $g_mr_o=\dfrac{2}{\lambda V_{ov}}$（$V_{ov}=V_{GS}-V_{TH}$）</li>
-      <li>固定 $\frac WL$、改 $I_D$：$V_{ov}\propto\sqrt{I_D}$、$g_m\propto\sqrt{I_D}$、$r_o\propto\frac{1}{I_D}$ → $g_mr_o\propto\frac{1}{\sqrt{I_D}}$<br><span class="muted">先問固定什麼：固定 $V_{ov}$ 時 $g_mr_o$ 才與 $I_D$ 無關</span></li>
-      <li>模型：閘極開路、$i_d=g_mv_{gs}$、$r_o$ 接在 D–S</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2><span class="n">5′</span>BJT vs MOS（講義章末 Summary）</h2>
     <table>
-      <tr><th></th><th>BJT</th><th>MOS</th></tr>
-      <tr><td>大訊號</td><td>$I_C=I_S\exp\frac{V_{BE}}{V_T}$<br>$I_B=\frac{I_C}{\beta}$、$I_E=I_C+I_B$</td><td>$I_D=\frac12\mu_nC_{ox}\frac WLV_{ov}^2$<br>$I_G=0$</td></tr>
-      <tr><td>放大區</td><td>主動 $V_{CB}\gt0$</td><td>飽和 $V_{DS}\gt V_{ov}$</td></tr>
-      <tr><td>修正</td><td>爾利 $\times(1+\frac{V_{CE}}{V_A})$</td><td>$\times(1+\lambda V_{DS})$</td></tr>
-      <tr><td>$g_m$</td><td>$\frac{I_C}{V_T}$</td><td>$\frac{2I_D}{V_{ov}}$</td></tr>
-      <tr><td>$r_{in}$／$r_o$</td><td>$r_\pi=\frac{\beta}{g_m}$／$\frac{V_A}{I_C}$</td><td>$\infty$／$\frac{1}{\lambda I_D}$</td></tr>
+      <tr><th></th><th>訊號接 ＋ 端</th><th>訊號接 − 端</th></tr>
+      <tr><td>名稱</td><td>非反相 noninverting</td><td>反相 inverting</td></tr>
+      <tr><td>相位</td><td>同相（0°）</td><td>反相（180°）</td></tr>
+      <tr><td>增益</td><td>$1+\frac{R_1}{R_2}\ \ge1$</td><td>$-\frac{R_1}{R_2}$（可 $\lt1$）</td></tr>
+      <tr><td>$R_{in}$</td><td>$\approx\infty$</td><td>$=R_2$</td></tr>
+      <tr><td>− 端電位</td><td>$=v_{in}$</td><td>$=0$（虛接地）</td></tr>
     </table>
-    <p class="muted">同電流下 BJT 的 $g_m$ 較大（指數律）；擴散電流 vs 漂移電流。</p>
+    <div class="trap"><b>輸出被電源軌夾住</b>：$|V_{out}|\le V_{sat}$（±15 V 供電約 ±13–14 V），算出超過就是削平（clipping）。</div>
   </section>
 
-
   <section>
-    <h2><span class="n">7</span>理想運放</h2>
+    <h2><span class="n">8</span>運放計算（Lab 4，Razavi 符號）</h2>
+    <p class="muted">$R_1$：輸出 → − 端（回授）；$R_2$：− 端 → 地（非反相）或 → $v_{in}$（反相）</p>
+    <div class="step"><b>通用解法</b>：$v_-=v_+$ → 在 − 端寫 KCL（流入 = 流出，運放不吃電流）→ 解 $V_{out}$ → 檢查是否超過 $\pm V_{sat}$。</div>
     <ul>
-      <li>$V_{out}=A_0(V_{in1}-V_{in2})$；理想 $A_0=\infty$、$R_{in}=\infty$、$R_{out}=0$</li>
-      <li>虛短路：$V_{in1}-V_{in2}=\dfrac{V_{out}}{A_0}\to0$（要有負回授）</li>
-      <li>單位增益緩衝：$\dfrac{A_0}{1+A_0}\approx1$</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2><span class="n">11′</span>uA741 規格書（題目沒給就用）</h2>
-    <table>
-      <tr><td>$A_0$</td><td>$200$ V/mV $=2\times10^5$（106 dB）</td></tr>
-      <tr><td>GBW；迴轉率</td><td>≈1 MHz；0.5 V/µs</td></tr>
-      <tr><td>擺幅（±15 V、$R_L$=10k）</td><td>典型 ±14 V、最小 ±12 V</td></tr>
-      <tr><td>CMRR</td><td>典型 90 dB</td></tr>
-    </table>
-    <p class="muted">例題值：$A_0=1000$（8-3、12-4）、$200$（12-5）</p>
-  </section>
-  </div>
-
-  <div class="col">
-  <section>
-    <h2><span class="n">8</span>非反相與反相（Razavi 符號）</h2>
-    <p class="muted">$R_1$：輸出 → 負端（回授）；$R_2$：負端 → 地（非反相）或 → $V_{in}$（反相）</p>
-    <table>
-      <tr><th></th><th>非反相</th><th>反相</th></tr>
-      <tr><td>理想</td><td>$1+\dfrac{R_1}{R_2}$</td><td>$-\dfrac{R_1}{R_2}$</td></tr>
-      <tr><td>$R_{in}$</td><td>$\infty$</td><td>$\approx R_2$ <span class="ex">8-4</span></td></tr>
-    </table>
-    <ul>
-      <li>有限 $A_0$（非反相，精確）：<br>$A_v=\dfrac{1+R_1/R_2}{1+\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}}$</li>
-      <li>近似：$A_v\approx(\text{理想})\left[1-\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}\right]$，兩種組態共用</li>
-      <li><b>增益誤差</b> $=\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}$ <span class="ex">8-3</span><span class="ex">8-4</span></li>
-      <li>近似來自 $(1+\varepsilon)^{-1}\approx1-\varepsilon$（$\varepsilon\ll1$）</li>
-      <li>極端：$R_2=0$ → $A_v=A_0$；$R_2=\infty$ → $A_v=1$</li>
+      <li><b>有限 $A_0$</b>：$A_v=\dfrac{1+R_1/R_2}{1+\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}}$；增益誤差 $\approx\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}$（反相也是 $1+\frac{R_1}{R_2}$）</li>
       <li><b>源內阻 $R_s$</b>（反相）：$|A_v|=\dfrac{R_1}{R_s+R_2}$；非反相不受影響</li>
-      <li><b>擺幅</b>：$V_{in,pp,max}=\dfrac{2|V_{sw}|}{|A_v|}$，超過就削平</li>
+      <li><b>擺幅</b>：$V_{in,pp,max}=\dfrac{2V_{sat}}{|A_v|}$</li>
     </ul>
-    <div class="trap"><b>反相組態的增益誤差也是 $1+\frac{R_1}{R_2}$</b>，不是 $\frac{R_1}{R_2}$。8-4：$(1+4)\frac{1}{A_0}=0.1\%$ → $A_0=5000$。</div>
+  </section>
+
+  </div>
+
+  <div class="col">
+  <section>
+    <h2><span class="n">C</span>看圖認電路（說出名稱與用途）</h2>
+    <table class="id">
+      <tr><th>電路</th><th>一眼辨認</th><th>輸出</th></tr>
+      <tr><td>反相放大 inverting amp</td><td>$v_{in}$–$R_2$→ − 端，$R_1$ 回授，＋接地</td><td>$-\frac{R_1}{R_2}v_{in}$</td></tr>
+      <tr><td>非反相 noninverting</td><td>$v_{in}$→＋；− 端經 $R_2$ 接地</td><td>$(1+\frac{R_1}{R_2})v_{in}$</td></tr>
+      <tr><td>電壓隨耦 voltage follower／buffer</td><td>輸出直接接 −，訊號進 ＋；隔離負載</td><td>$v_{in}$</td></tr>
+      <tr><td>反相加法 summing amp</td><td>多個輸入電阻匯到 − 端（虛接地）</td><td>$-R_f\sum\frac{v_k}{R_k}$</td></tr>
+      <tr><td>減法／差動 difference amp</td><td>＋、− 端各接一路輸入，四顆電阻</td><td>$\frac{R_f}{R}(v_1-v_2)$</td></tr>
+      <tr><td>比較器 comparator</td><td>沒有回授；輸出只有 $\pm V_{sat}$</td><td>$\operatorname{sgn}(v_+-v_-)$</td></tr>
+      <tr><td>積分器 integrator</td><td>回授是電容 $C$</td><td>$-\frac{1}{RC}\int v_{in}dt$</td></tr>
+      <tr><td>微分器 differentiator</td><td>輸入是電容 $C$、回授是 $R$</td><td>$-RC\frac{dv_{in}}{dt}$</td></tr>
+      <tr><td>CS 放大（Lab 3）</td><td>訊號進 G、輸出取 D、S 接地</td><td>$-g_m(R_D\parallel r_o)$</td></tr>
+      <tr><td>源極隨耦 SF</td><td>訊號進 G、輸出取 S</td><td>$\approx1$，$R_{out}=\frac1{g_m}$</td></tr>
+      <tr><td>CG 共閘</td><td>訊號進 S、G 接偏壓、輸出 D</td><td>$+g_mR_D$，$R_{in}=\frac1{g_m}$</td></tr>
+      <tr><td>CE 放大（Lab 6）</td><td>訊號進 B、輸出取 C、$C_E$ 旁路 $R_E$</td><td>$-g_mR_C$，$g_m=\frac{I_C}{V_T}$</td></tr>
+      <tr><td>相移振盪器 phase-shift osc.</td><td>CE＋三節 RC 從 C 接回 B，無輸入訊號</td><td>正弦 $f_0$（見 E）</td></tr>
+    </table>
   </section>
 
   <section>
     <h2><span class="n">10</span>加法與減法（Lab 5）</h2>
     <ul>
-      <li>反相加法（$R_3$ 回授）：$V_{out}=-\left(\dfrac{R_3}{R_1}V_{in1}+\dfrac{R_3}{R_2}V_{in2}\right)$；權重 $R_k=\frac{R_f}{w_k}$</li>
-      <li>同相加法（兩顆等值進 ＋端）：$V_+=\dfrac{V_{in1}+V_{in2}}{2}$，$V_{out}=\left(1+\dfrac{R_f}{R_g}\right)V_+$；一路開路 → $V_+=V_{in1}$</li>
-      <li>減法（講義 p.23：$R_1$/$R_3$ ＋側分壓、$R_2$ −側輸入、$R_4$ 回授）：<br>$V_{out}=\dfrac{R_3}{R_1+R_3}\left(1+\dfrac{R_4}{R_2}\right)V_{in1}-\dfrac{R_4}{R_2}V_{in2}$；四顆相等 → $V_{in1}-V_{in2}$</li>
-      <li>$\text{CMRR}=\dfrac{A_d}{A_{cm}}$；單顆失配 $\varepsilon$：$A_{cm}\approx\frac{\varepsilon}{2}$ → $\text{CMRR}\approx\frac{2}{\varepsilon}$，dB $=20\log$</li>
+      <li>反相加法（$R_f$ 回授）：$V_{out}=-\left(\dfrac{R_f}{R_1}V_1+\dfrac{R_f}{R_2}V_2\right)$；權重 $w_k=\frac{R_f}{R_k}$</li>
+      <li>同相加法（兩顆等值進 ＋）：$V_+=\frac{V_1+V_2}{2}$，$V_{out}=\left(1+\frac{R_f}{R_g}\right)V_+$</li>
+      <li>減法（$R_1$/$R_3$ ＋側分壓、$R_2$ −側、$R_4$ 回授）：<br>$V_{out}=\dfrac{R_3}{R_1+R_3}\left(1+\dfrac{R_4}{R_2}\right)V_1-\dfrac{R_4}{R_2}V_2$；四顆相等 → $V_1-V_2$</li>
+      <li>重疊定理：一次只留一個輸入，其餘接地，再相加</li>
+      <li>$\text{CMRR}=\frac{A_d}{A_{cm}}$；單顆失配 $\varepsilon$ → $\text{CMRR}\approx\frac{2}{\varepsilon}$；dB $=20\log$</li>
+    </ul>
+  </section>
+  </div>
+
+  <div class="col">
+  <section>
+    <h2><span class="n">D</span>MOS（CH6、Lab 3）</h2>
+    <table>
+      <tr><th>區</th><th>條件</th><th>$I_D$</th></tr>
+      <tr><td>截止</td><td>$V_{GS}\lt V_{TH}$</td><td>$0$</td></tr>
+      <tr><td>三極管</td><td>$V_{DS}\lt V_{ov}$</td><td>$\frac12\mu_nC_{ox}\frac WL\left[2V_{ov}V_{DS}-V_{DS}^2\right]$</td></tr>
+      <tr><td>飽和</td><td>$V_{DS}\ge V_{ov}$</td><td>$\frac12\mu_nC_{ox}\frac WLV_{ov}^2(1+\lambda V_{DS})$</td></tr>
+    </table>
+    <p class="muted">$V_{ov}=V_{GS}-V_{TH}$；等價判準 $V_{GD}\le V_{TH}$ ⇔ 飽和（汲極端夾止）。放大要在<b>飽和區</b>（BJT 是主動區，名稱相反）；開關要在<b>三極管區</b>。</p>
+    <ul>
+      <li>$R_{on}=\dfrac{1}{\mu_nC_{ox}\frac WLV_{ov}}$（$V_{DS}$ 很小）</li>
+      <li>$g_m=\mu_nC_{ox}\frac WLV_{ov}=\sqrt{2\mu_nC_{ox}\frac WLI_D}=\dfrac{2I_D}{V_{ov}}$；$r_o=\dfrac{1}{\lambda I_D}$；$g_mr_o=\dfrac{2}{\lambda V_{ov}}$</li>
+      <li>PMOS：全部取絕對值，電流由 S 流到 D</li>
+      <li>體效應：$V_{TH}=V_{TH0}+\gamma\left(\sqrt{2\phi_F+V_{SB}}-\sqrt{2\phi_F}\right)$；$C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}$</li>
+      <li>兩點求 $V_{TH}$：$\dfrac{\sqrt{I_{D2}}}{\sqrt{I_{D1}}}=\dfrac{V_{GS2}-V_{TH}}{V_{GS1}-V_{TH}}$</li>
+    </ul>
+    <div class="step"><b>程序</b>：假設飽和 → 算 $I_D$ → $V_{DS}=V_{DD}-I_DR_D$ → 驗 $V_{DS}\ge V_{ov}$；不成立改三極管式重算。</div>
+    <table>
+      <tr><th></th><th>BJT</th><th>MOS</th></tr>
+      <tr><td>大訊號</td><td>$I_C=I_Se^{V_{BE}/V_T}$，$I_B=\frac{I_C}{\beta}$</td><td>平方律，$I_G=0$</td></tr>
+      <tr><td>$g_m$；$r_o$</td><td>$\frac{I_C}{V_T}$；$\frac{V_A}{I_C}$</td><td>$\frac{2I_D}{V_{ov}}$；$\frac{1}{\lambda I_D}$</td></tr>
+      <tr><td>輸入電阻</td><td>$r_\pi=\frac{\beta}{g_m}$</td><td>$\infty$</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">E</span>相移振盪器（Lab 6，CH12）</h2>
+    <ul>
+      <li>振盪器＝<b>正回授、沒有輸入</b>，靠雜訊起振、靠非線性限幅</li>
+      <li><b>Barkhausen</b>：$|A\beta|\ge1$（起振；穩態 $=1$）且 $\angle A\beta=360°$</li>
+      <li>CE 反相 $180°$＋三節 RC 再轉 $180°$</li>
+      <li>$f_0=\dfrac{1}{2\pi RC\sqrt6}$，該頻率 $\beta=-\dfrac{1}{29}$ → $|A|\ge29$</li>
+      <li>$R$ 或 $C$ 加倍 → $f_0$ 減半；29 與 $R$、$C$ 值無關</li>
+      <li>Lab 6：$R\approx6.5$ k、$C=1$ nF → $f_0\approx10.0$ kHz；$V_{CC}=12$ V</li>
     </ul>
   </section>
 
   <section>
-    <h2><span class="n">11</span>常數</h2>
-    <table>
-      <tr><th>常數</th><th>值／由來</th></tr>
-      <tr><td>$q$；$k$</td><td>$1.6\times10^{-19}$ C；$1.38\times10^{-23}$ J/K</td></tr>
-      <tr><td>$\frac kq$</td><td>$8.625\times10^{-5}$ V/K（$k\div q$）</td></tr>
-      <tr><td>$V_T=\frac{kT}{q}$</td><td>$8.625\times10^{-5}\,T$；300 K → $25.9\approx26$ mV</td></tr>
-      <tr><td>$\varepsilon_0$</td><td>$8.85\times10^{-14}$ F/cm</td></tr>
-      <tr><td>$\varepsilon_{ox}$；$\varepsilon_{si}$</td><td>$3.9\varepsilon_0=3.45\times10^{-13}$；$11.7\varepsilon_0=1.04\times10^{-12}$ F/cm</td></tr>
-      <tr><td>$n_i$；$E_g$（Si）</td><td>$1.08\times10^{10}\ \text{cm}^{-3}$（300 K）；$1.12$ eV</td></tr>
-      <tr><td>$\mu_n$／$\mu_p$</td><td>$1350$／$480\ \text{cm}^2/\text{V·s}$</td></tr>
-    </table>
+    <h2><span class="n">F</span>單位與常數</h2>
+    <ul>
+      <li>$\mu\text{A/V}^2\times\text{V}^2=\mu$A；$\text{mA/V}\times\text{k}\Omega$＝無因次；dB $=20\log$：2→6、10→20、$10^3$→60</li>
+      <li>$V_T=\frac{kT}{q}\approx26$ mV（300 K）；$q=1.6\times10^{-19}$ C；$k=1.38\times10^{-23}$ J/K</li>
+      <li>$\varepsilon_{ox}=3.45\times10^{-13}$、$\varepsilon_{si}=1.04\times10^{-12}$ F/cm；$n_i=1.08\times10^{10}$ cm$^{-3}$</li>
+      <li>uA741：$A_0=2\times10^5$、GBW ≈1 MHz、迴轉率 0.5 V/µs、±15 V 擺幅約 ±14 V、CMRR 90 dB</li>
+    </ul>
   </section>
   </div>
 
   </div>
 </div>
 
-<!-- ===================== 第二面：CH12 回授 ===================== -->
+<!-- ===================== 第二面：CH12 回授＋英文關鍵詞 ===================== -->
 <div class="page">
-  <div class="head"><b>電子學實作｜期末小抄（二）CH12 回授</b><span>$H=\frac{A_1}{1+KA_1}$：增益 ÷、頻寬 ×、阻抗依拓撲 × 或 ÷，倍率都是 $1+KA$</span></div>
+  <div class="head"><b>電子學實作｜期末小抄（二）CH12 回授・英文題幹關鍵詞</b><span>$H=\frac{A_1}{1+KA_1}$：增益 ÷、頻寬 ×、阻抗依拓撲 × 或 ÷，倍率都是 $1+KA$</span></div>
   <div class="cols">
 
   <div class="col">
@@ -253,164 +247,164 @@
     <h2><span class="n">12</span>閉迴路基本式</h2>
     <ul>
       <li>$Y=A_1(X-X_F)$、$X_F=KY$ → $H=\dfrac YX=\dfrac{A_1}{1+KA_1}$</li>
-      <li>回授因子 $K=\dfrac{X_F}{Y}$；迴路增益 $KA_1$</li>
-      <li>誤差 $E=X-X_F=\dfrac{X}{1+KA_1}$</li>
-      <li>$KA_1\gg1$：$H\approx\dfrac1K$</li>
-      <li>量迴路增益：輸入接地、斷開迴路、注入 $V_{test}$：$KA_1=-\dfrac{V_N}{V_{test}}$ <span class="ex">12-3</span></li>
-      <li>靈敏度：$\dfrac{\Delta H}{H}\approx\dfrac{1}{1+KA_1}\cdot\dfrac{\Delta A_1}{A_1}$</li>
+      <li>回授因子 $K=\dfrac{X_F}{Y}$；迴路增益 $KA_1$（與切點無關）</li>
+      <li>誤差 $E=X-X_F=\dfrac{X}{1+KA_1}$；$KA_1\gg1$ → $H\approx\dfrac1K$</li>
+      <li>量迴路增益：輸入接地、斷開迴路、注入 $V_{test}$：$KA_1=-\dfrac{V_N}{V_{test}}$</li>
+      <li>靈敏度：$\dfrac{\Delta H}{H}\approx\dfrac{1}{1+KA_1}\cdot\dfrac{\Delta A_1}{A_1}$（增益變穩定的代價是增益變小）</li>
     </ul>
   </section>
 
   <section>
-    <h2><span class="n">13</span>非反相＝回授 <span class="ex" style="color:#fff;border-color:#fff">12-1・12-4</span></h2>
+    <h2><span class="n">13</span>運放＝回授系統</h2>
     <ul>
-      <li>$K=\dfrac{R_2}{R_1+R_2}$，$\dfrac1K=1+\dfrac{R_1}{R_2}$</li>
+      <li>非反相：$K=\dfrac{R_2}{R_1+R_2}$，$\dfrac1K=1+\dfrac{R_1}{R_2}$；虛短路其實是誤差 $E$ 被 $1+KA$ 壓小</li>
+      <li>為什麼用電阻比：$A_0$、$g_m$ 隨製程溫度飄，電阻<b>比值</b>準</li>
     </ul>
-    <div class="step"><b>12-4</b>：標稱增益 4 → $\frac{R_1}{R_2}=3$、$K=\frac14$<br>
-    $A_1=1000$：$KA_1=250$，$H=\frac{1000}{251}=3.984$<br>
-    $A_1=500$：$KA_1=125$，$H=\frac{500}{126}=3.968$<br>
-    $A_1$ 掉一半，$H$ 只變 $\frac{3.984-3.968}{3.984}=0.4\%$</div>
   </section>
 
   <section>
-    <h2><span class="n">14</span>頻寬延展 <span class="ex" style="color:#fff;border-color:#fff">12-5</span></h2>
+    <h2><span class="n">14</span>頻寬延展</h2>
     <ul>
-      <li>開迴路 $A_1(s)=\dfrac{A_0}{1+s/\omega_0}$</li>
-      <li>閉迴路 $\dfrac YX=\dfrac{\frac{A_0}{1+KA_0}}{1+\frac{s}{(1+KA_0)\omega_0}}$</li>
-      <li>增益 $\div(1+KA_0)$、頻寬 $\times(1+KA_0)$，<b>增益×頻寬不變</b>：$\text{GBW}=A_0f_0=A_{cl}f_{-3\text{dB}}$</li>
+      <li>開迴路 $A_1(s)=\dfrac{A_0}{1+s/\omega_0}$ → 閉迴路 $\dfrac{A_0/(1+KA_0)}{1+\frac{s}{(1+KA_0)\omega_0}}$</li>
+      <li>增益 $\div(1+KA_0)$、頻寬 $\times(1+KA_0)$，<b>GBW 不變</b>：$A_0f_0=A_{cl}f_{-3\text{dB}}$</li>
       <li>單極點的增益交越：$f_{GX}=K\cdot\text{GBW}$</li>
     </ul>
-    <table>
-      <tr><th>$K$（$A_0=200$）</th><th>$1+KA_0$</th><th>增益</th><th>頻寬</th></tr>
-      <tr><td>$0$</td><td>$1$</td><td>$200$</td><td>$\omega_0$</td></tr>
-      <tr><td>$0.1$</td><td>$21$</td><td>$9.52$</td><td>$21\omega_0$</td></tr>
-      <tr><td>$0.5$</td><td>$101$</td><td>$1.98$</td><td>$101\omega_0$</td></tr>
-    </table>
   </section>
 
   <section>
     <h2><span class="n">15</span>線性化</h2>
-    <p>各段斜率 $A_i$：$\dfrac{A_i}{1+KA_i}=\dfrac1K\left(1-\dfrac{1}{KA_i}\right)\approx\dfrac1K$</p>
+    <p>各段斜率 $A_i$：$\dfrac{A_i}{1+KA_i}\approx\dfrac1K\left(1-\dfrac{1}{KA_i}\right)$，非線性被壓平</p>
   </section>
 
   <section>
-    <h2><span class="n">16</span>四種放大器</h2>
+    <h2><span class="n">16</span>四種放大器與拓撲</h2>
     <table>
       <tr><th>型</th><th>理想 $R_{in}$／$R_{out}$</th><th>講義例</th></tr>
-      <tr><td>電壓 $A_V$</td><td>$\infty$／$0$</td><td>CS＋SF：$-g_mR_D$</td></tr>
-      <tr><td>轉阻 $R_T$</td><td>$0$／$0$</td><td>CG＋SF：$R_D$</td></tr>
-      <tr><td>轉導 $G_m$</td><td>$\infty$／$\infty$</td><td>CS：$g_m$</td></tr>
-      <tr><td>電流 $A_I$</td><td>$0$／$\infty$</td><td>CG：$1$</td></tr>
+      <tr><td>電壓 $A_V$</td><td>$\infty$／$0$</td><td>CS＋SF</td></tr>
+      <tr><td>轉阻 $R_T$</td><td>$0$／$0$</td><td>CG＋SF</td></tr>
+      <tr><td>轉導 $G_m$</td><td>$\infty$／$\infty$</td><td>CS</td></tr>
+      <tr><td>電流 $A_I$</td><td>$0$／$\infty$</td><td>CG</td></tr>
     </table>
+    <table>
+      <tr><th>動作</th><th>效果（倍率 $1+KA$）</th></tr>
+      <tr><td>感測電壓（並聯）</td><td>$R_{out}\div$</td></tr>
+      <tr><td>感測電流（串聯）</td><td>$R_{out}\times$</td></tr>
+      <tr><td>回送電壓（串聯相減）</td><td>$R_{in}\times$</td></tr>
+      <tr><td>回送電流（並聯相減）</td><td>$R_{in}\div$</td></tr>
+    </table>
+    <p class="muted">口訣：在輸入／輸出端「串聯」就 ×、「並聯」就 ÷。電流感測：串小電阻 $R_S\ll\frac1{g_m}$ 量壓降。</p>
   </section>
 
   <section>
-    <h2><span class="n">6</span>單級放大器（CH12 例題的零件）</h2>
+    <h2><span class="n">23</span>三級 CS、$K=1$</h2>
+    <ul>
+      <li>三重極點 $\omega_p=\frac{1}{R_DC_1}$；每級 $-60°$ → $\omega_{PX}=\sqrt3\,\omega_p$</li>
+      <li>$|H(\omega_{PX})|=\dfrac{(g_mR_D)^3}{8}\lt1$ → <b>$g_mR_D\lt2$</b> 才穩定</li>
+    </ul>
+  </section>
+
+  </div>
+
+  <div class="col">
+  <section>
+    <h2><span class="n">6</span>單級放大器（回授題的零件）</h2>
     <table>
       <tr><th>組態</th><th>$A_v$</th><th>$R_{in}$</th><th>$R_{out}$</th></tr>
       <tr><td>CS</td><td>$-g_m(R_D\parallel r_o)$</td><td>$\infty$</td><td>$R_D\parallel r_o$</td></tr>
       <tr><td>CS 電流源負載</td><td>$-g_m(r_{oN}\parallel r_{oP})$</td><td>$\infty$</td><td>$r_{oN}\parallel r_{oP}$</td></tr>
-      <tr><td>CG（$\lambda=0$）</td><td>$+g_mR_D$</td><td>$\dfrac{1}{g_m}$</td><td>$R_D$</td></tr>
-      <tr><td>SF</td><td>$\dfrac{R_L}{R_L+1/g_m}$</td><td>$\infty$</td><td>$\dfrac{1}{g_m}$</td></tr>
-      <tr><td>二極體接法</td><td colspan="3">$\frac{1}{g_m}\parallel r_o\approx\frac{1}{g_m}$；小訊號 $V_{DD}$＝地 → $R_D\parallel r_o$</td></tr>
+      <tr><td>CG（$\lambda=0$）</td><td>$+g_mR_D$</td><td>$\frac{1}{g_m}$</td><td>$R_D$</td></tr>
+      <tr><td>SF</td><td>$\frac{R_L}{R_L+1/g_m}$</td><td>$\infty$</td><td>$\frac{1}{g_m}$</td></tr>
+      <tr><td>二極體接法</td><td colspan="3">$\frac{1}{g_m}\parallel r_o\approx\frac{1}{g_m}$；小訊號 $V_{DD}$＝地</td></tr>
     </table>
   </section>
 
-  </div>
-
-  <div class="col">
   <section>
-    <h2><span class="n">17</span>CG＋電阻分壓回授 <span class="ex" style="color:#fff;border-color:#fff">12-7・12-8・12-16</span></h2>
+    <h2><span class="n">17</span>電壓–電壓（series-shunt）</h2>
     <ul>
-      <li>$R_L=R_D\parallel(R_1+R_2)\approx R_D$ → $A_0\approx g_mR_D$</li>
-      <li>$K=\dfrac{R_2}{R_1+R_2}$；M1 本身當減法器</li>
-      <li>閉迴路增益 $\dfrac{g_mR_D}{1+Kg_mR_D}$</li>
-      <li>$R_{in}=\dfrac{1}{g_m}(1+Kg_mR_D)$（電壓感測→↑）</li>
-      <li>$R_{out}=\dfrac{R_D}{1+Kg_mR_D}$（電壓回送→↓）</li>
-    </ul>
-    <div class="step"><b>12-8</b> 負載 $R_L=R_D/2$：<br>
-    無回授 $g_m(R_D\parallel\frac{R_D}2)=\frac{g_mR_D}{3}$，掉成 $\frac13$<br>
-    有回授 $\dfrac{g_mR_D/3}{1+Kg_mR_D/3}=\dfrac{g_mR_D}{3+Kg_mR_D}$<br>
-    $Kg_mR_D=10$：$\frac{10}{11}$ vs $\frac{10}{13}$（×$\frac1K$），只差約 $18\%$</div>
-  </section>
-
-  <section>
-    <h2><span class="n">19</span>感測與回送</h2>
-    <table>
-      <tr><th>動作</th><th>理想回授網路</th><th>加減法</th></tr>
-      <tr><td>感測電壓</td><td>$Z_{in}=\infty$（並聯）</td><td rowspan="2">—</td></tr>
-      <tr><td>感測電流</td><td>$Z_{in}=0$（串聯）</td></tr>
-      <tr><td>回送電壓</td><td>$Z_{out}=0$</td><td>電壓串聯相減</td></tr>
-      <tr><td>回送電流</td><td>$Z_{out}=\infty$</td><td>電流並聯相減</td></tr>
-    </table>
-    <ul>
-      <li>電流感測：串小電阻 $R_S\ll\frac{1}{g_m}$ 量壓降</li>
-      <li><b>12-11</b> MF 感測 $V_{out}$、回送電流：$K=\dfrac{i_F}{v_{out}}=g_{mF}$</li>
+      <li>$\dfrac{V_{out}}{V_{in}}=\dfrac{A_0}{1+KA_0}$；$R_{in}\times(1+KA_0)$；$R_{out}\div(1+KA_0)$</li>
+      <li><b>CG＋分壓回授</b>：$A_0\approx g_mR_D$、$K=\frac{R_2}{R_1+R_2}$<br>
+      閉迴路 $\dfrac{g_mR_D}{1+Kg_mR_D}$；$R_{in}=\dfrac{1+Kg_mR_D}{g_m}$；$R_{out}=\dfrac{R_D}{1+Kg_mR_D}$</li>
+      <li>加負載 $R_L$：開迴路增益掉（$R_D\to R_D\parallel R_L$），閉迴路仍 $\approx\frac1K$，變化小很多</li>
+      <li><b>差動對＋電流源負載</b>：$A_0=g_{mN}(r_{ON}\parallel r_{OP})$；$R_{out,cl}\approx\left(1+\frac{R_1}{R_2}\right)\frac{1}{g_{mN}}$，與 $r_O$ 無關</li>
     </ul>
   </section>
 
-  <section>
-    <h2><span class="n">20</span>電壓–電壓（series-shunt）</h2>
-    <ul>
-      <li>$\dfrac{V_{out}}{V_{in}}=\dfrac{A_0}{1+KA_0}$</li>
-      <li>$R_{in,cl}=R_{in}(1+KA_0)$；$R_{out,cl}=\dfrac{R_{out}}{1+KA_0}$</li>
-    </ul>
-    <div class="step"><b>12-15／12-17</b>（差動對＋電流源負載）：<br>
-    $A_0=g_{mN}(r_{ON}\parallel r_{OP})$、$K=\frac{R_2}{R_1+R_2}$<br>
-    $\dfrac{V_{out}}{V_{in}}=\dfrac{g_{mN}(r_{ON}\parallel r_{OP})}{1+\frac{R_2}{R_1+R_2}g_{mN}(r_{ON}\parallel r_{OP})}$<br>
-    $R_{out,open}=r_{ON}\parallel r_{OP}$；迴路增益 $\gg1$ 時<br>$R_{out,cl}\approx\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{g_{mN}}$，與 $r_O$ 無關<br>
-    <b>12-16</b>：$R_{in}=\frac{1}{g_m}\left(1+\frac{R_2}{R_1+R_2}g_mR_D\right)$</div>
-  </section>
-
-  </div>
-
-  <div class="col">
   <section>
     <h2><span class="n">21</span>電壓–電流（shunt-shunt）</h2>
     <ul>
-      <li>$\dfrac{V_{out}}{I_{in}}=\dfrac{R_0}{1+KR_0}$（$K$ 單位 S，$KR_0$ 無因次）</li>
-      <li>$R_{in,cl}=\dfrac{R_{in}}{1+KR_0}$；$R_{out,cl}=\dfrac{R_{out}}{1+KR_0}$（兩端都 ÷）</li>
-    </ul>
-    <div class="step"><b>12-18</b>（M1 CG ＋ M2 CS，$R_F$ 回授，$R_F\gg\frac{1}{g_{m1}}$）<br>
-    開迴路 $R_0=R_{D1}\cdot(-g_{m2}R_{D2})=-g_{m2}R_{D1}R_{D2}$<br>
-    $I_F=\dfrac{V_{out}}{R_F+1/g_{m1}}\approx\dfrac{V_{out}}{R_F}$，$-I_F=KV_{out}$ → $K=-\dfrac{1}{R_F}$<br>
-    $1+KR_0=1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}$<br>
-    閉迴路 $\dfrac{V_{out}}{I_{in}}=\dfrac{-g_{m2}R_{D1}R_{D2}}{1+g_{m2}R_{D1}R_{D2}/R_F}$<br>
-    <b>12-19</b> $R_{in,cl}=\dfrac{1/g_{m1}}{1+g_{m2}R_{D1}R_{D2}/R_F}$<br>
-    <b>12-20</b> $R_{out,cl}=\dfrac{R_{D2}}{1+g_{m2}R_{D1}R_{D2}/R_F}$（$R_F\gg R_{D2}$）</div>
-    <p class="muted">負回授判斷：$I_{in}\uparrow\Rightarrow I_{D1}\downarrow\Rightarrow V_X\uparrow\Rightarrow V_{out}\downarrow\Rightarrow I_F\downarrow$，兩股電流反向。</p>
-  </section>
-
-  <section>
-    <h2><span class="n">22</span>Bode 與振盪條件</h2>
-    <ul>
-      <li>每個極點：幅度 $-20$ dB/dec；相位 $0.1\omega_p$ 開始降、$\omega_p$ 處 $-45°$、$10\omega_p$ 處約 $-90°$ <span class="ex">12-34</span></li>
-      <li>閉迴路 $\dfrac{H(s)}{1+KH(s)}$；$KH(j\omega_1)=-1$ 時發散</li>
-      <li><b>Barkhausen</b>：$|KH(j\omega_1)|=1$ 且 $\angle KH(j\omega_1)=-180°$</li>
-      <li>$\omega_{GX}$：$|KH|=1$；$\omega_{PX}$：$\angle KH=-180°$</li>
-      <li>穩定：$\omega_{GX}\lt\omega_{PX}$（即 $|KH(\omega_{PX})|\lt1$）</li>
-      <li>$\text{PM}=180°+\angle KH(\omega_{GX})$；$0°$ 振盪、約 $45°$ 臨界、$\gt60°$ 穩定</li>
-      <li>單、雙極點不會振盪：相位到 $\omega=\infty$ 才 $-180°$ <span class="ex">12-36</span></li>
+      <li>$\dfrac{V_{out}}{I_{in}}=\dfrac{R_0}{1+KR_0}$（$K$ 單位 S）；$R_{in}$、$R_{out}$ 都 $\div(1+KR_0)$</li>
+      <li><b>CG＋CS＋$R_F$</b>：$R_0=-g_{m2}R_{D1}R_{D2}$、$K=-\frac{1}{R_F}$<br>
+      $1+KR_0=1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}$；閉迴路 $\approx-R_F$</li>
+      <li>負回授判斷：沿迴路走一圈，擾動被抵消（例：$I_{in}\uparrow\Rightarrow V_{out}\downarrow\Rightarrow I_F\downarrow$）</li>
     </ul>
   </section>
 
   <section>
-    <h2><span class="n">23</span>三級 CS、$K=1$ <span class="ex" style="color:#fff;border-color:#fff">12-38</span></h2>
+    <h2><span class="n">22</span>穩定度與振盪</h2>
     <ul>
-      <li>三重極點 $\omega_p=\dfrac{1}{R_DC_1}$；$|H|=\dfrac{(g_mR_D)^3}{\left[1+(\omega/\omega_p)^2\right]^{3/2}}$</li>
-      <li>每級 $-60°$ → $\omega_{PX}=\sqrt3\,\omega_p$（$\tan60°=\sqrt3$）</li>
-      <li>$|H(\omega_{PX})|=\dfrac{(g_mR_D)^3}{2^3}\lt1$ → <b>$g_mR_D\lt2$</b></li>
+      <li>每個極點：$-20$ dB/dec；相位 $\omega_p$ 處 $-45°$、$10\omega_p$ 處約 $-90°$</li>
+      <li>$KH(j\omega)=-1$ → 分母為 0 → 振盪</li>
+      <li><b>Barkhausen</b>：$|KH|=1$ 且 $\angle KH=-180°$（負回授本身再加 $180°$，合計 $360°$）</li>
+      <li>$\omega_{GX}$：$|KH|=1$；$\omega_{PX}$：$\angle KH=-180°$；穩定 ⇔ $\omega_{GX}\lt\omega_{PX}$</li>
+      <li>$\text{PM}=180°+\angle KH(\omega_{GX})$；$\gt60°$ 穩定、約 $45°$ 振鈴、$0°$ 振盪</li>
+      <li>單、雙極點不會振盪；三極點才可能</li>
     </ul>
   </section>
 
   <section>
-    <h2><span class="n">24</span>頻率補償 <span class="ex" style="color:#fff;border-color:#fff">12-42・12-43</span></h2>
+    <h2><span class="n">24</span>頻率補償</h2>
     <ul>
-      <li>把主極點往低頻移 → $\omega_{GX}$ 左移、$\omega_{PX}$ 不動 → PM 變大</li>
-      <li>步驟：$-180°+\text{PM}$ 對應的頻率即新 $\omega_{GX}$；從那點以 $+20$ dB/dec 往左上畫到低頻增益，交點就是新主極點 $\omega_p'$</li>
-      <li>極點相距遠、PM $=45°$：新 $\omega_{GX}$＝第二極點 $\omega_{p2}$ → $\omega_p'=\dfrac{\omega_{p2}}{KA_0}$</li>
-      <li><b>米勒補償</b>：$C_{eq}=\left[1+g_{m5}(r_{O5}\parallel r_{O6})\right]C_c$</li>
+      <li>把主極點往低頻移 → $\omega_{GX}$ 左移、$\omega_{PX}$ 不動 → PM 變大（代價：頻寬變小）</li>
+      <li>PM $=45°$、極點相距遠：新 $\omega_{GX}=\omega_{p2}$ → $\omega_p'=\dfrac{\omega_{p2}}{KA_0}$</li>
+      <li>米勒補償：$C_{eq}=\left[1+g_{m5}(r_{O5}\parallel r_{O6})\right]C_c$</li>
     </ul>
+  </section>
+
+  </div>
+
+  <div class="col">
+  <section>
+    <h2><span class="n">G</span>英文題幹關鍵詞</h2>
+    <table class="gl">
+      <tr><td>virtual short／ground</td><td>虛短路／虛接地</td></tr>
+      <tr><td>open-／closed-loop gain</td><td>開／閉迴路增益</td></tr>
+      <tr><td>feedback factor；loop gain</td><td>回授因子 $K$；迴路增益</td></tr>
+      <tr><td>negative／positive feedback</td><td>負／正回授</td></tr>
+      <tr><td>inverting／noninverting input</td><td>− 端／＋ 端</td></tr>
+      <tr><td>voltage follower；buffer</td><td>電壓隨耦器；緩衝</td></tr>
+      <tr><td>summing／difference amplifier</td><td>加法器／減法器</td></tr>
+      <tr><td>comparator；saturate；clip</td><td>比較器；飽和；削平</td></tr>
+      <tr><td>supply rails；swing</td><td>電源軌；擺幅</td></tr>
+      <tr><td>gain error；sensitivity</td><td>增益誤差；靈敏度</td></tr>
+      <tr><td>slew rate；GBW</td><td>迴轉率；增益頻寬積</td></tr>
+      <tr><td>CMRR；common-mode</td><td>共模拒斥比；共模</td></tr>
+      <tr><td>cutoff／triode／saturation</td><td>截止／三極管／飽和區</td></tr>
+      <tr><td>overdrive voltage $V_{ov}$</td><td>過驅電壓</td></tr>
+      <tr><td>threshold voltage $V_{TH}$</td><td>臨界電壓</td></tr>
+      <tr><td>transconductance $g_m$</td><td>轉導</td></tr>
+      <tr><td>channel-length modulation</td><td>通道長度調變 $\lambda$</td></tr>
+      <tr><td>intrinsic gain</td><td>本質增益 $g_mr_o$</td></tr>
+      <tr><td>on-resistance</td><td>導通電阻 $R_{on}$</td></tr>
+      <tr><td>bias point；small-signal</td><td>偏壓點；小訊號</td></tr>
+      <tr><td>degeneration</td><td>源極退化</td></tr>
+      <tr><td>phase margin；compensation</td><td>相位邊限；補償</td></tr>
+      <tr><td>gain／phase crossover</td><td>增益／相位交越</td></tr>
+      <tr><td>oscillation frequency</td><td>振盪頻率 $f_0$</td></tr>
+      <tr><td>phase-shift network</td><td>相移網路（RC 階梯）</td></tr>
+      <tr><td>bypass／coupling capacitor</td><td>旁路／耦合電容</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">H</span>動詞：要交出什麼</h2>
+    <table class="gl">
+      <tr><td>determine／find／compute</td><td>算出數值</td></tr>
+      <tr><td>derive／show that</td><td>寫推導過程</td></tr>
+      <tr><td>sketch／draw</td><td>畫圖（標軸、端子、數值）</td></tr>
+      <tr><td>identify／explain the function</td><td>說出電路名稱與用途</td></tr>
+      <tr><td>assume … ideal</td><td>用理想模型，不必驗證</td></tr>
+      <tr><td>neglect $\lambda$／body effect</td><td>$r_o=\infty$／$V_{TH}$ 固定</td></tr>
+    </table>
   </section>
   </div>
 

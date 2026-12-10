@@ -1,9 +1,9 @@
 ---
 title: "電子學實作系列：期末考 - 計算題模擬卷"
-description: "期末考是英文出題、五題計算題、可帶 A4 雙面小抄，範圍是期中考之後的 CH6 MOS、CH8 運算放大器、CH12 回授，以及 Lab 3 MOSFET、Lab 4 運放、Lab 5 加法減法三個實驗的理論。三套模擬卷共 15 題，每套五題各涵蓋元件、CS 級、運放組態、加法減法器與回授；題幹中英對照，答案與詳解收在可收合區塊（預設收起，先自己算），每題依答案／核心觀念／公式／常數／計算／檢查／總結／陷阱八段展開。"
+description: "期末考是英文出題、沒有選擇題、可帶 A4 雙面小抄，範圍是期中考之後的 CH6 MOS、CH8 運算放大器、CH12 回授，以及 Lab 3 MOSFET、Lab 4 運放、Lab 5 加法減法、Lab 6 BJT 相移振盪器四個實驗的理論。四套模擬卷共 20 題：A／B／C 是計算題，每套五題各涵蓋元件、CS 級、運放組態、加法減法器與回授；D 是對應教授所說 50–60% 基礎題的基礎卷，考電路符號、訊號接運放 + 端與 − 端的行為、看電路說用途、Lab 5 實測數字的運放計算與 Lab 6 振盪頻率；題幹中英對照，答案與詳解收在可收合區塊（預設收起，先自己算），每題依答案／核心觀念／公式／常數／計算／檢查／總結／陷阱八段展開。"
 tags: ["電子學實作系列"]
 createdAt: "2026-11-21"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-07"
 ---
 
 # 期末考：計算題模擬卷
@@ -12,25 +12,27 @@ updatedAt: "2026-11-21"
 
 > **考試形式**：英文出題、**非選擇題**，比照期中考的五題計算題。**可帶 A4 雙面小抄。**
 >
-> **範圍**：撇除期中考考過的 CH2／CH3／CH4，主要是**期中考之後的實驗課相關理論**——CH6 MOS 電晶體與 CS 放大器、CH8 運算放大器、CH12 回授，對應 [Lab 3 MOSFET](/notes/電子學實作系列第9週-mosfet實驗)（11/7）、[Lab 4 運放](/notes/電子學實作系列第10週-lab4運放放大器實驗)（11/14）、[Lab 5 加法與減法放大器](/notes/電子學實作系列第11週-lab5加法與減法放大器實驗)（11/21）三個實驗。
+> **範圍**：撇除期中考考過的 CH2／CH3／CH4，主要是**期中考之後的實驗課相關理論**——CH6 MOS 電晶體與 CS 放大器、CH8 運算放大器、CH12 回授，對應 [Lab 3 MOSFET](/notes/電子學實作系列第9週-mosfet實驗)（11/7）、[Lab 4 運放](/notes/電子學實作系列第10週-lab4運放放大器實驗)（11/14）、[Lab 5 加法與減法放大器](/notes/電子學實作系列第11週-lab5加法與減法放大器實驗)（11/21）、[Lab 6 BJT 相移振盪器](/notes/電子學實作系列第13週-lab6bjt相移振盪器實驗)（12/5）四個實驗。
 >
-> **怎麼用**：三套各五題，**每套當一張考卷計時寫完**，再展開詳解對答案。答案預設收起來，不會不小心瞄到。小抄請用[期末考 A4 雙面小抄](/notes/電子學實作系列-期末考題庫#四份產物)那一份——它就是照這個題型重寫的。
+> **2026-12 教授透露的方向**：滿分 110、其中兩題難題，基礎題約占 50–60%；全英文、沒有選擇題；會考電路符號怎麼畫、運放 + 端與 − 端的行為、看電路圖說用途，以及類似實驗的運放計算。D 卷就是為這一部分補的。
+>
+> **怎麼用**：四套各五題，**每套當一張考卷計時寫完**，再展開詳解對答案。答案預設收起來，不會不小心瞄到。小抄請用[期末考 A4 雙面小抄](/notes/電子學實作系列-期末考題庫#四份產物)那一份——它就是照這個題型重寫的。
 >
 > 觀念有疑慮時回[選擇題題庫](/notes/電子學實作系列-期末考題庫)（100 題，判斷題型，拿來確認沒有誤解）；公式查[關鍵定義與公式總表](/notes/電子學實作系列-期末考題庫#四份產物)。
 
-## 三套卷的題型分布
+## 四套卷的題型分布
 
-每套都照同一個骨架出，這樣三次練下來每個主題各碰三次：
+A／B／C 照同一個骨架出，三次練下來每個主題各碰三次；D 是基礎卷，題序照教授提示的考法排，表上依主題對到最接近的一列：
 
-| 題 | 主題 | A 卷 | B 卷 | C 卷 |
-| --- | --- | --- | --- | --- |
-| 1 | MOS 元件本身 | 工作區判斷與 $R_{on}$ | 轉導三式與本質增益 | 通道長度調變對增益的影響 |
-| 2 | Lab 3 的量測 | CS 級工作點與增益 | 由轉移特性求 $V_{TH}$ | LED 開關的導通電阻 |
-| 3 | Lab 4 的運放組態 | 非反相增益與增益誤差 | 反相組態與源阻抗 | 輸出擺幅與削平門檻 |
-| 4 | Lab 5 的加法減法 | 反相加法器與權重設計 | 減法器的電阻失配與 CMRR | 同相加法器與兩路互相負載 |
-| 5 | CH12 回授 | 靈敏度與閉迴路頻寬 | 迴路增益與交越頻率 | 增益頻寬乘積與穩定條件 |
+| 題 | 主題 | A 卷 | B 卷 | C 卷 | D 卷（基礎） |
+| --- | --- | --- | --- | --- | --- |
+| 1 | MOS 元件本身 | 工作區判斷與 $R_{on}$ | 轉導三式與本質增益 | 通道長度調變對增益的影響 | D1 電路符號與 Lab 4 完整電路 |
+| 2 | Lab 3 的量測 | CS 級工作點與增益 | 由轉移特性求 $V_{TH}$ | LED 開關的導通電阻 | D3 看電路說用途（含 CS 級） |
+| 3 | Lab 4 的運放組態 | 非反相增益與增益誤差 | 反相組態與源阻抗 | 輸出擺幅與削平門檻 | D2 訊號接 + 端或 − 端 |
+| 4 | Lab 5 的加法減法 | 反相加法器與權重設計 | 減法器的電阻失配與 CMRR | 同相加法器與兩路互相負載 | D4 實測數字的加法器與減法器 |
+| 5 | CH12 回授 | 靈敏度與閉迴路頻寬 | 迴路增益與交越頻率 | 增益頻寬乘積與穩定條件 | D5 Lab 6 相移振盪器（正回授） |
 
-**常用常數**（三套通用，題目沒給就用這組）：uA741 的 $A_0 \approx 200\ \text{V/mV}$（$106\ \text{dB}$）、增益頻寬積約 $1\ \text{MHz}$、迴轉率約 $0.5\ \text{V/μs}$、$R_L = 10\ \text{k}\Omega$ 時輸出擺幅典型 $\pm 14$ V、最小 $\pm 12$ V。電壓增益的分貝換算一律 $20\log_{10}A$。
+**常用常數**（四套通用，題目沒給就用這組）：uA741 的 $A_0 \approx 200\ \text{V/mV}$（$106\ \text{dB}$）、增益頻寬積約 $1\ \text{MHz}$、迴轉率約 $0.5\ \text{V/μs}$、$R_L = 10\ \text{k}\Omega$ 時輸出擺幅典型 $\pm 14$ V、最小 $\pm 12$ V。電壓增益的分貝換算一律 $20\log_{10}A$。
 
 ## 模擬卷 A
 
@@ -926,10 +928,398 @@ $$
 **陷阱**：(c) 看到 $g_mR_D < 2$ 就答「總增益小於 2」。那是**單級**的上限，三級要取三次方。另一個是以為「串更多級就能補回增益」——級數越多，穩定條件越嚴格，每級能拿的增益反而更少。
 :::
 
+## 模擬卷 D
+
+A／B／C 三套全是計算題，但教授在 2026-12 透露的方向是：滿分 110、其中兩題難題，**基礎題約占 50–60%**，而且會考「實驗用到的電路符號怎麼畫」「訊號接運放的 + 端與 − 端各會怎樣」「看電路圖說出它是什麼、做什麼用」，再加上和實驗類似的運放計算。D 卷就是這一半的基礎題：不追求難，追求**每一題都能在考場上穩穩拿滿**。範圍多了 [Lab 6 BJT 相移振盪器](/notes/電子學實作系列第13週-lab6bjt相移振盪器實驗)（12/5），數字一律取自四個實驗筆記。
+
+| 題 | 主題 | 答案 |
+| --- | --- | --- |
+| D1 | 電路符號與 Lab 4 反相放大器的完整電路 | 七種符號＋端子；$A_v=-2$、輸出 $16\ \text{V}_{pp}$ 反相 |
+| D2 | 訊號接 + 端或 − 端、開迴路、正回授 | $24\ \text{V}_{pp}$ 同相／$16\ \text{V}_{pp}$ 反相／$\pm 14$ V 方波／卡在電源軌 |
+| D3 | 看電路說名稱、用途與輸出式 | 反相加法器、減法器、電壓隨耦器、比較器、CS 放大器 |
+| D4 | Lab 5 實測數字的加法器與減法器 | $-2.83 \sim -7.17$ V、$R_3 \approx 9.4\ \text{k}\Omega$、$+0.2 \sim -10.4$ V |
+| D5 | Lab 6 相移振盪器 | $9.996\ \text{kHz}$、$\lvert A \rvert \ge 29$、電容加倍 $5.00\ \text{kHz}$ |
+
+### D1　電路符號與 Lab 4 反相放大器的完整電路
+
+> (a) 畫出下列元件的電路符號並標出每一個端子：增強型 NMOS 與 PMOS（G、D、S）、NPN 雙極電晶體（B、C、E）、運算放大器（反相輸入、非反相輸入、輸出、兩隻電源腳）、二極體（陽極、陰極）、電容（含有極性的電解電容）、接地。(b) 畫出 Lab 4 實驗二反相放大器的完整電路：uA741、輸入電阻 $R_2 = 100\ \text{k}\Omega$、回授電阻 $R_1 = 200\ \text{k}\Omega$、$\pm 15$ V 電源、$1\ \text{kHz}$、$4$ V 峰值的正弦輸入，並標出 uA741 的腳位編號。(c) 寫出增益與預期的輸出振幅，並指出電路中哪一個節點是虛接地。（20 分）
+> :en[(a) Draw the circuit symbols of the following components and label every terminal: enhancement-mode NMOS and PMOS transistors (G, D, S), an NPN bipolar transistor (B, C, E), an op amp (inverting input, noninverting input, output and both supply pins), a diode (anode and cathode), a capacitor (including a polarized electrolytic capacitor) and ground. (b) Draw the complete inverting amplifier of Experiment 2 in Lab 4: a uA741, an input resistor $R_2 = 100\ \text{k}\Omega$, a feedback resistor $R_1 = 200\ \text{k}\Omega$, $\pm 15$ V supplies and a $1\ \text{kHz}$, $4$ V peak sinusoidal input. Label the uA741 pin numbers. (c) State the voltage gain and the expected output amplitude, and identify the node that acts as a virtual ground. (20 points)]
+
+:::tip{collapsible title="答案與詳解"}
+**答案**：(a) 見下方符號表；(b) 見下方接線表——訊號經 $R_2$ 進腳 2、$R_1$ 從腳 6 接回腳 2、腳 3 接地、腳 7 接 $+15$ V、腳 4 接 $-15$ V；(c) $A_v = -2$，輸出 $8$ V 峰值（$16\ \text{V}_{pp}$）、與輸入反相 $180°$，腳 2 是虛接地。
+
+**核心觀念**：畫符號的分數不是在考美工，是在考**端子認得對不對**。每一個有方向的符號都藏著一個物理事實——箭頭是電流方向、運放的 + − 是兩隻功能不同的腳、二極體的橫槓是陰極。畫電路時再加一條：**運放一定要畫電源腳**，實驗裡最常見的錯誤之一就是 $\pm 15$ V 接反或漏接。
+
+**公式**：
+
+- 反相放大器：$A_v = -\dfrac{R_1}{R_2}$（$R_1$ 是回授那一顆，$R_2$ 是接輸入那一顆）
+- 峰值與峰對峰值：$V_{pp} = 2V_{peak}$
+- 虛接地：負回授下 $V_- \approx V_+$，而 $V_+ = 0$，所以 $V_- \approx 0$
+
+**常數**：
+
+- 題目給定：$R_1 = 200\ \text{k}\Omega$、$R_2 = 100\ \text{k}\Omega$、$\pm 15$ V、$4$ V 峰值、$1\ \text{kHz}$
+- uA741 腳位（DIP-8）：腳 2 反相輸入、腳 3 非反相輸入、腳 6 輸出、腳 7 接 $V+$、腳 4 接 $V-$、腳 1 與 5 偏移歸零（不接）、腳 8 空腳
+- 物理常數：無
+
+**計算**：(a) 符號逐一畫：
+
+| 元件 | 怎麼畫 | 端子 | 常見畫錯 |
+| --- | --- | --- | --- |
+| NMOS（Lab 3 的 2N7000） | 閘極一條豎線、與通道豎線之間**留一道空隙**（那是氧化層），汲極接上端、源極接下端 | G 在左、D 在上、S 在下 | 箭頭畫在源極、**朝外**（電流從汲極經通道從源極流出）；畫成朝內就變成 PMOS |
+| PMOS | 和 NMOS 同形，源極畫在**上面**（接高電位） | G、S 在上、D 在下 | 箭頭畫在源極、**朝內**；另一種畫法是在閘極加一個小圓圈，兩種擇一，不要同時加 |
+| NPN（Lab 6 的 2N2222） | 基極一條橫線進到豎槓，集極與射極兩條斜線 | B 在左、C 在上、E 在下 | 箭頭畫在**射極、朝外**；畫在集極或朝內（朝內是 PNP） |
+| 運算放大器 | 三角形，兩個輸入在左、輸出在尖端；電源腳從上下兩邊引出 | 左側標 − 與 +、尖端是輸出、上 $V+$、下 $V-$ | + − 兩端標反；漏畫電源腳 |
+| 二極體 | 三角形頂著一條橫槓 | 三角形那側是陽極、橫槓那側是陰極 | 方向畫反；記法：**三角形指向的就是順偏時電流流的方向**，實物上有色環那端是陰極 |
+| 電容 | 兩條等長平行線；電解電容一邊標 +（或畫成一直一彎） | 兩端；電解電容分正負 | 把 + 端接到較低電位，電解電容會逆偏損壞 |
+| 接地 | 一條豎線接三條由長到短的橫線 | 單一端子 | 同一張圖裡所有接地符號是**同一個節點**，不需要再畫線連起來 |
+
+NMOS 與 PMOS 的四端畫法（帶基體端 B）也要認得：箭頭改畫在基體上，NMOS 的箭頭**朝內**指向通道（基體是 P、通道是 N，箭頭照 PN 接面由 P 指向 N），PMOS 朝外。Razavi 的講義三端與四端兩種都用，考試時看題目畫哪一種就照哪一種。
+
+(b) 反相放大器逐一列出「元件接在哪兩個節點」：
+
+| 元件 | 一端 | 另一端 |
+| --- | --- | --- |
+| 訊號源 $v_{in}$（$4$ V 峰值、$1\ \text{kHz}$） | 地 | $R_2$ 的左端 |
+| $R_2 = 100\ \text{k}\Omega$ | $v_{in}$ | 腳 2（反相輸入） |
+| $R_1 = 200\ \text{k}\Omega$ | 腳 6（輸出） | 腳 2 |
+| 腳 3（非反相輸入） | 地 | — |
+| $+15$ V 電源 | 腳 7 | 地（共地） |
+| $-15$ V 電源 | 腳 4 | 地（共地） |
+| 輸出 $v_{out}$ | 腳 6 | 量測對地 |
+
+(c) 增益與輸出：
+
+$$
+\begin{aligned}
+A_v &= -\frac{R_1}{R_2} = -\frac{200\ \text{k}\Omega}{100\ \text{k}\Omega} = -2\\[4pt]
+V_{out,\,peak} &= 2 \times 4\ \text{V} = 8\ \text{V}\quad\Longrightarrow\quad 16\ \text{V}_{pp}
+\end{aligned}
+$$
+
+負號代表輸出與輸入反相 $180°$。虛接地是腳 2：腳 3 接地，負回授把腳 2 拉到和腳 3 一樣，所以腳 2 的電位約為 0 卻沒有直接接地。
+
+**檢查**：$8$ V 峰值遠低於 uA741 的最小擺幅 $\pm 12$ V，不會削平。Lab 4 同學當天反相組態量到輸入 $8.6\ \text{V}_{pp}$、輸出 $16.7\ \text{V}_{pp}$，增益 $1.94$，與理論 $2$ 差 $3\%$，相位反相——與 (c) 一致。另外電流也對得上：峰值時流過 $R_2$ 的電流 $4\ \text{V}/100\ \text{k}\Omega = 40\ \mu\text{A}$，同一股電流流過 $R_1$ 產生 $40\ \mu\text{A} \times 200\ \text{k}\Omega = 8$ V，正好是輸出峰值。
+
+**總結**：符號題看的是端子與方向，電路題看的是「每個元件接在哪兩個節點」——列成表再畫，就不會漏電源腳、也不會把 + − 擺反。
+
+**陷阱**：第一，Lab 4 講義第 11 頁的編號和本卷相反（講義的 $R_1$ 是輸入那顆 $100\ \text{k}\Omega$），考試照題目給的編號寫，增益一律是「回授電阻 ÷ 輸入電阻」。第二，反相放大器的腳 3 不能懸空，要接地——懸空時輸出會貼到某一條電源軌。第三，NMOS 的箭頭方向最常畫反，記法是**箭頭跟著電流走**：NMOS 電流從源極流出，所以朝外。
+:::
+
+### D2　訊號接 + 端與接 − 端：放大、開迴路與正回授
+
+> 使用 Lab 4 的元件：$R_1 = 200\ \text{k}\Omega$（回授，輸出接到反相端）、$R_2 = 100\ \text{k}\Omega$，uA741 以 $\pm 15$ V 供電，輸入為 $1\ \text{kHz}$、$4$ V 峰值的正弦波；取輸出飽和電壓為 $\pm 14$ V、開路增益 $A_0 = 2\times10^5$。(a) 訊號接非反相端、$R_2$ 從反相端接地，求輸出振幅與相位，並描述 $v_{in}$ 與 $v_{out}$ 畫在同一時間軸上的關係。(b) 改成訊號經 $R_2$ 接反相端、非反相端接地，重做 (a)。(c) 兩個電路都把 $R_1$ 拿掉（開迴路），描述輸出波形並說明運放此時在做什麼。(d) 在 (b) 的電路裡把兩隻輸入腳接反：訊號經 $R_2$ 接到非反相端、$R_1$ 從輸出接回非反相端、反相端接地。說明電路為什麼不再放大，並判斷輸出能不能跟著 $4$ V 峰值的輸入翻轉。（20 分）
+> :en[Use the Lab 4 components, $R_1 = 200\ \text{k}\Omega$ (feedback, from the output to the inverting input) and $R_2 = 100\ \text{k}\Omega$, with a uA741 on $\pm 15$ V supplies and a $1\ \text{kHz}$, $4$ V peak sinusoidal input. Take the output saturation voltage as $\pm 14$ V and the open-loop gain as $A_0 = 2\times10^5$. (a) The signal drives the noninverting input and $R_2$ goes from the inverting input to ground. Find the output amplitude and phase, and describe $v_{in}$ and $v_{out}$ on a common time axis. (b) The signal instead drives the inverting input through $R_2$, with the noninverting input grounded. Repeat (a). (c) $R_1$ is removed from both circuits (open loop). Describe the output waveform and explain what the op amp is now doing. (d) In circuit (b) the two inputs are accidentally swapped: the signal reaches the noninverting input through $R_2$, $R_1$ connects the output to the noninverting input, and the inverting input is grounded. Explain why the circuit no longer amplifies, and determine whether the output can follow the $4$ V peak input. (20 points)]
+
+:::tip{collapsible title="答案與詳解"}
+**答案**：(a) $A_v = +3$，輸出 $12$ V 峰值（$24\ \text{V}_{pp}$），與輸入同相、同時過零；(b) $A_v = -2$，輸出 $8$ V 峰值（$16\ \text{V}_{pp}$），與輸入反相 $180°$；(c) 輸出變成 $\pm 14$ V 的方波——訊號接 + 端時方波與輸入同號，接 − 端時反號，運放變成以 $0$ V 為門檻的比較器（comparator）；(d) 回授接到 + 端是正回授，輸出被鎖在某一條電源軌；要翻轉需要輸入超過 $\pm 7$ V，而輸入只有 $4$ V 峰值，所以輸出**一直卡在 $+14$ V 或 $-14$ V**、不跟著輸入動。
+
+**核心觀念**：運放本身只做一件事——$v_{out} = A_0(v_+ - v_-)$，$A_0$ 是二十萬。**+ 端的訊號原樣放大、− 端的訊號反號放大**，這就是兩個符號的意思。能變成「增益 3」「增益 −2」這種乾淨的數字，全靠負回授把輸出接回 − 端；拿掉回授就只剩那個二十萬，接到 + 端就變成正回授。
+
+**公式**：
+
+- 運放本體：$v_{out} = A_0(v_+ - v_-)$，受限於 $-V_{sat} \le v_{out} \le +V_{sat}$
+- 非反相放大器：$A_v = 1 + \dfrac{R_1}{R_2}$
+- 反相放大器：$A_v = -\dfrac{R_1}{R_2}$
+- 開迴路進入飽和所需的差動輸入：$\lvert v_+ - v_- \rvert > \dfrac{V_{sat}}{A_0}$
+- 正回授時 + 端電位（重疊定理）：$v_+ = \dfrac{R_1 v_{in} + R_2 v_{out}}{R_1 + R_2}$
+
+**常數**：
+
+- 題目給定：$R_1 = 200\ \text{k}\Omega$、$R_2 = 100\ \text{k}\Omega$、$4$ V 峰值、$1\ \text{kHz}$、$V_{sat} = 14$ V、$A_0 = 2\times10^5$
+- 規格書：uA741 迴轉率約 $0.5\ \text{V}/\mu\text{s}$
+- 物理常數：無
+
+**計算**：(a) 非反相：
+
+$$
+\begin{aligned}
+A_v &= 1 + \frac{200}{100} = 3\\[4pt]
+V_{out,\,peak} &= 3 \times 4\ \text{V} = 12\ \text{V} \quad (24\ \text{V}_{pp})
+\end{aligned}
+$$
+
+兩條波形畫在同一時間軸上：同時過零、同時到峰值，輸出的高度是輸入的三倍。
+
+(b) 反相：
+
+$$
+\begin{aligned}
+A_v &= -\frac{200}{100} = -2\\[4pt]
+V_{out,\,peak} &= 2 \times 4\ \text{V} = 8\ \text{V} \quad (16\ \text{V}_{pp})
+\end{aligned}
+$$
+
+同時過零，但輸入到正峰值時輸出正好在負峰值——上下顛倒，相差 $180°$。
+
+(c) 拿掉 $R_1$ 之後沒有任何東西把輸出拉回輸入端，運放只剩本體的 $A_0$。讓輸出飽和只需要
+
+$$
+\lvert v_+ - v_- \rvert > \frac{14\ \text{V}}{2\times10^5} = 70\ \mu\text{V}
+$$
+
+而 $4$ V 峰值的輸入幾乎整個週期都遠大於 $70\ \mu\text{V}$，所以輸出不是 $+14$ V 就是 $-14$ V，形成方波：
+
+- 訊號接 + 端（$R_2$ 把 − 端拉到地）：$v_{in} > 0$ 時輸出 $+14$ V、$v_{in} < 0$ 時 $-14$ V，方波與輸入同號
+- 訊號經 $R_2$ 接 − 端（+ 端接地）：運放輸入不吸電流，$R_2$ 上沒有壓降，所以 $v_- = v_{in}$，輸出 $= -A_0 v_{in}$，方波與輸入反號
+
+這就是比較器：只回答「$v_+$ 比 $v_-$ 大還是小」。方波的邊緣不是垂直的，因為迴轉率有限，從一條軌擺到另一條要
+
+$$
+\frac{28\ \text{V}}{0.5\ \text{V}/\mu\text{s}} = 56\ \mu\text{s}
+$$
+
+相對於 $1\ \text{ms}$ 的週期約占 $5.6\%$，示波器上看得到斜斜的邊。
+
+(d) 回授接到 + 端，輸出越高、$v_+$ 越高、輸出就再往上推——這是正回授，輸出會一路衝到電源軌停住，虛短路 $v_+ = v_-$ 不再成立。用重疊定理寫出 + 端的電位（− 端接地，所以門檻是 $v_+ = 0$）：
+
+$$
+\begin{aligned}
+v_+ &= \frac{R_1 v_{in} + R_2 v_{out}}{R_1 + R_2} = \frac{200\,v_{in} + 100\,v_{out}}{300}\\[4pt]
+v_+ = 0 &\Longrightarrow v_{in} = -\frac{R_2}{R_1}\,v_{out} = -\frac{1}{2}(\pm 14\ \text{V}) = \mp 7\ \text{V}
+\end{aligned}
+$$
+
+輸出若停在 $+14$ V，要等 $v_{in}$ 低於 $-7$ V 才會翻到 $-14$ V；停在 $-14$ V 則要等 $v_{in}$ 高於 $+7$ V 才翻回來。輸入只有 $\pm 4$ V，兩個門檻都碰不到，所以輸出**一上電停在哪一條軌就一直停在那裡**。
+
+**檢查**：(a)、(b) 的輸出 $12$ V 與 $8$ V 都在 $\pm 14$ V 之內，所以線性放大成立；(a) 離上限只剩 $2$ V，這也是 Lab 4 同學實測非反相增益只有 $2.87$（輸出 $24.7\ \text{V}_{pp}$）的原因。(d) 的兩個門檻 $\pm 7$ V 相差 $14$ V，這段「輸入在中間時輸出取決於過去」的區間就是遲滯（hysteresis）——把輸入加大到超過 $7$ V 峰值，輸出才會變成方波，而且翻轉點在 $\pm 7$ V，不在 $0$ V。
+
+**總結**：+ 端同號、− 端反號；回授接 − 端才是線性放大器，沒有回授是比較器，回授接 + 端是會卡住的正回授電路。
+
+**陷阱**：第一，以為開迴路時輸出 $= 2\times10^5 \times 4\ \text{V} = 800$ kV——輸出永遠出不了電源軌，實際上就是 $\pm 14$ V 的方波。第二，(d) 套用虛短路去算增益，得到看似合理的數字。虛短路只在**負回授**下成立；回授接錯端時第一步要先問回授的正負號，再決定能不能用 $v_+ = v_-$。
+:::
+
+### D3　看電路說名稱、用途與輸出式
+
+> 指出下列每個電路的名稱、用途，並寫出輸出式。運放皆視為理想、以 $\pm 15$ V 供電。(i) 兩個訊號源 $v_1$、$v_2$ 各經一顆 $10\ \text{k}\Omega$ 接到反相端，一顆 $10\ \text{k}\Omega$ 從輸出接回反相端，非反相端接地。(ii) $v_1$ 經 $10\ \text{k}\Omega$ 接到非反相端，非反相端另有 $10\ \text{k}\Omega$ 對地；$v_2$ 經 $10\ \text{k}\Omega$ 接到反相端，反相端另有 $10\ \text{k}\Omega$ 接到輸出。(iii) 輸出直接以導線接回反相端，訊號接非反相端。(iv) 沒有回授元件：反相端接在「$+15$ V 經 $20\ \text{k}\Omega$」與「$10\ \text{k}\Omega$ 對地」的接點上，訊號接非反相端。(v) 一顆 NMOS 的源極接地、汲極經 $R_D$ 接 $V_{DD}$，閘極由 $V_{DD}$ 的電阻分壓偏壓，輸入經一顆電容耦合到閘極，輸出取自汲極。（20 分）
+> :en[Identify each of the following circuits, state what it is used for, and write its output expression. All op amps are ideal and powered from $\pm 15$ V. (i) Two sources $v_1$ and $v_2$ each connect to the inverting input through a $10\ \text{k}\Omega$ resistor; a $10\ \text{k}\Omega$ resistor connects the output back to the inverting input; the noninverting input is grounded. (ii) $v_1$ connects through $10\ \text{k}\Omega$ to the noninverting input, which also has $10\ \text{k}\Omega$ to ground; $v_2$ connects through $10\ \text{k}\Omega$ to the inverting input, which also has $10\ \text{k}\Omega$ to the output. (iii) The output is wired directly to the inverting input, and the signal drives the noninverting input. (iv) There is no feedback element; the inverting input sits at the junction of a $20\ \text{k}\Omega$ resistor from $+15$ V and a $10\ \text{k}\Omega$ resistor to ground, and the signal drives the noninverting input. (v) An NMOS has its source grounded and its drain connected to $V_{DD}$ through $R_D$; its gate is biased by a resistive divider from $V_{DD}$, the input is coupled to the gate through a capacitor, and the output is taken at the drain. (20 points)]
+
+:::tip{collapsible title="答案與詳解"}
+**答案**：
+
+| 電路 | 名稱 | 用途 | 輸出式 |
+| --- | --- | --- | --- |
+| (i) | 反相加法器（inverting summing amplifier） | 把多路訊號加權相加，例如混音器 | $v_{out} = -(v_1 + v_2)$ |
+| (ii) | 減法器／差動放大器（difference amplifier） | 取兩路的差、抑制共模雜訊 | $v_{out} = v_1 - v_2$ |
+| (iii) | 電壓隨耦器（voltage follower） | 緩衝器：輸入阻抗極高、輸出阻抗極低，隔開前後級 | $v_{out} = v_{in}$ |
+| (iv) | 比較器（comparator） | 判斷訊號是否超過 $5$ V 門檻，輸出數位式的高／低 | $v_{in} > 5$ V 時 $+V_{sat}$，否則 $-V_{sat}$ |
+| (v) | 共源級放大器（common-source amplifier） | 單顆電晶體的電壓放大 | $\dfrac{v_{out}}{v_{in}} = -g_m(R_D \parallel r_o)$ |
+
+**核心觀念**：認電路的固定順序是三個問題——**有沒有回授、回授接哪一端、訊號從哪一端進**。有負回授就能用虛短路；沒有回授是比較器；訊號從 − 端進的輸出帶負號、從 + 端進的不帶。MOS 電路則看「哪一端接地」：源極接地是共源級。
+
+**公式**：
+
+- 反相加法器：$v_{out} = -\displaystyle\sum_k \frac{R_f}{R_k}v_k$
+- 減法器（四顆相等）：$v_{out} = v_1 - v_2$
+- 非反相放大器取 $R_1 = 0$、$R_2 = \infty$：$A_v = 1 + \dfrac{0}{\infty} = 1$
+- 分壓：$V_{ref} = V_{CC}\dfrac{R_{\text{下}}}{R_{\text{上}} + R_{\text{下}}}$
+- CS 放大器：$A_v = -g_m(R_D \parallel r_o)$
+
+**常數**：
+
+- 題目給定：所有運放電路的電阻 $10\ \text{k}\Omega$；(iv) 的分壓 $20\ \text{k}\Omega$ 與 $10\ \text{k}\Omega$、$+15$ V
+- uA741 飽和電壓約 $\pm 14$ V（作為 $\pm V_{sat}$ 的數值）
+- 物理常數：無
+
+**計算**：(i) 負回授、訊號從 − 端進，反相端是虛接地，兩路電流在那一點相加後一起流過回授電阻：
+
+$$
+v_{out} = -\left(\frac{10}{10}v_1 + \frac{10}{10}v_2\right) = -(v_1 + v_2)
+$$
+
+這就是 Lab 5 實驗一。
+
+(ii) 用重疊定理。只看 $v_1$：+ 端分壓成 $v_1/2$，再被 $1 + \frac{10}{10} = 2$ 倍放大，得 $+v_1$；只看 $v_2$：+ 端為 0，反相放大 $-\frac{10}{10}$，得 $-v_2$：
+
+$$
+v_{out} = 2 \cdot \frac{v_1}{2} - v_2 = v_1 - v_2
+$$
+
+這就是 Lab 5 實驗三。
+
+(iii) 輸出直接接回 − 端，虛短路給 $v_- = v_+$，而 $v_- = v_{out}$、$v_+ = v_{in}$，所以 $v_{out} = v_{in}$。它是非反相放大器的極限情形（回授電阻 0、接地電阻開路）。增益只有 1，價值在阻抗：訊號源幾乎不必供電流，負載要的電流由運放從電源供應。
+
+(iv) 沒有回授，運放直接比較兩端。− 端是固定的分壓：
+
+$$
+V_{ref} = 15 \times \frac{10}{20 + 10} = 5\ \text{V}
+$$
+
+$v_{in} > 5$ V 時 $v_+ > v_-$，輸出飽和到 $+14$ V；$v_{in} < 5$ V 時飽和到 $-14$ V。
+
+(v) 源極接地、輸入進閘極、輸出取自汲極，就是共源級。電容只讓交流過去、不擾動閘極的直流偏壓。小訊號增益是轉導乘上汲極看到的電阻：
+
+$$
+\frac{v_{out}}{v_{in}} = -g_m(R_D \parallel r_o) \approx -g_m R_D \quad (r_o \gg R_D)
+$$
+
+負號表示輸出與輸入反相——這和 Lab 3 第二部分做的放大器是同一個電路。
+
+**檢查**：每一題都可以用極端輸入驗算。(i) 只接 $v_1 = 1$ V，輸出 $-1$ V，反相加法器的單路就是增益 $-1$ 的反相放大器。(ii) $v_1 = v_2$ 時輸出 $0$，符合「只看差」。(iii) $v_{in} = 3$ V 時虛短路要求 $v_{out} = 3$ V。(iv) 輸入剛好 $5$ V 是門檻，兩邊各偏一點輸出就翻到不同的軌。
+
+**總結**：認電路先看回授（有沒有、接哪端），再看訊號從哪一端進；運放電路的名稱幾乎都可以由這兩件事決定。
+
+**陷阱**：(ii) 與同相加法器只差兩條線（同相加法器是兩路都進 + 端、− 端那顆電阻接地），只看「四顆 $10\ \text{k}\Omega$」會認錯；一定要看 $v_2$ 接在哪一端。(iii) 常被誤認成「短路」而說增益是 0——導線接的是輸出與 − 端，不是輸入與輸出。(iv) 沒有回授時**不能**用虛短路，用了會算出 $v_{in} = 5$ V 這種沒有意義的結果。
+:::
+
+### D4　Lab 5 實測數字的加法器與減法器
+
+> 11/21 的 Lab 5 以四顆 $10\ \text{k}\Omega$ 電阻與 uA741 搭電路，$\pm 15$ V 供電（保證輸出擺幅取 $\pm 12$ V）。輸入一是 $100\ \text{Hz}$ 正弦波，輸入二是 $+5$ V 直流。(a) 反相加法器（兩路各經 $10\ \text{k}\Omega$ 進反相端、回授 $10\ \text{k}\Omega$）中 $v_{in1}$ 量到 $2.17$ V 峰值，求輸出的最大值與最小值，並描述輸出波形。(b) 實測輸出是 $-2.65$ V 到 $-6.75$ V。證明兩端低了相同的比例，並推斷是哪一顆電阻偏離、偏多少。(c) 減法器（$v_{in1}$ 走非反相那一路、$V_{in2}$ 走反相那一路）中 $v_{in1}$ 在 $-5.4$ V 到 $+5.2$ V 之間擺動，求輸出範圍。(d) 對 (a) 與 (c) 兩個電路，求輸出仍維持在 $\pm 12$ V 以內時，$V_{in2}$ 的直流值最大可以到多少。（20 分）
+> :en[On 11/21 the Lab 5 circuits were built with four $10\ \text{k}\Omega$ resistors and a uA741 on $\pm 15$ V supplies (take the guaranteed output swing as $\pm 12$ V). Input 1 is a $100\ \text{Hz}$ sine wave and input 2 is a $+5$ V DC source. (a) In the inverting summer (each input through $10\ \text{k}\Omega$ to the inverting input, $10\ \text{k}\Omega$ feedback), $v_{in1}$ measured $2.17$ V peak. Calculate the maximum and minimum output voltages and describe the output waveform. (b) The measured output ran from $-2.65$ V to $-6.75$ V. Show that both extremes are low by the same factor, and deduce which resistor is off and by how much. (c) In the difference amplifier ($v_{in1}$ on the noninverting path, $V_{in2}$ on the inverting path), $v_{in1}$ swung from $-5.4$ V to $+5.2$ V. Calculate the output range. (d) For each of the circuits in (a) and (c), find the largest DC value of $V_{in2}$ for which the output stays within $\pm 12$ V. (20 points)]
+
+:::tip{collapsible title="答案與詳解"}
+**答案**：(a) 輸出在 $-2.83$ V 到 $-7.17$ V 之間，是一個 $4.34\ \text{V}_{pp}$、與 $v_{in1}$ 反相的正弦波，騎在 $-5$ V 的直流位階上；(b) 兩端都是理論的 $0.94$ 倍，兩路共用的只有回授電阻 $R_3$，推斷 $R_3 \approx 9.4\ \text{k}\Omega$（低約 $6\%$）；(c) 輸出在 $-10.4$ V 到 $+0.2$ V 之間；(d) 反相加法器 $V_{in2} \le 9.83$ V、減法器 $V_{in2} \le 6.6$ V。
+
+**核心觀念**：加法器與減法器對直流和交流一視同仁，所以「一路交流＋一路直流」照樣驗證得了加法關係，而且**交流部分來自 $v_{in1}$、直流位階來自 $V_{in2}$**，兩路的貢獻在同一張波形上分得開。誤差分析則看「兩端是不是同一個比例」：同比例代表兩路共用的元件出問題。
+
+**公式**：
+
+- 反相加法器：$V_{out} = -\left(\dfrac{R_3}{R_1}v_{in1} + \dfrac{R_3}{R_2}V_{in2}\right)$（$R_3$ 是回授）
+- 減法器（四顆相等）：$V_{out} = v_{in1} - V_{in2}$
+- 擺幅限制：$-12\ \text{V} \le V_{out} \le +12\ \text{V}$
+
+**常數**：
+
+- 實測：$v_{in1}$ 在反相加法器中 $\pm 2.17$ V，在減法器中 $-5.4 \sim +5.2$ V；$V_{in2} = +5$ V 直流；四顆電阻標稱 $10\ \text{k}\Omega$
+- 規格書：uA741 在 $\pm 15$ V 下最小輸出擺幅 $\pm 12$ V
+- 物理常數：無
+
+**計算**：(a) 三顆相等時權重都是 1，代入 $v_{in1}$ 的兩個極值：
+
+$$
+\begin{aligned}
+v_{in1} = +2.17\ \text{V}: \quad V_{out} &= -(2.17 + 5) = -7.17\ \text{V}\\[4pt]
+v_{in1} = -2.17\ \text{V}: \quad V_{out} &= -(-2.17 + 5) = -2.83\ \text{V}
+\end{aligned}
+$$
+
+輸出的直流中心是 $-5$ V（來自 $V_{in2}$）、交流部分是 $4.34\ \text{V}_{pp}$（來自 $v_{in1}$），$v_{in1}$ 在正峰時輸出在最低點，所以兩者反相。
+
+(b) 實測除以理論：
+
+$$
+\frac{-2.65}{-2.83} = 0.936, \qquad \frac{-6.75}{-7.17} = 0.941
+$$
+
+兩端都約 $0.94$。波峰那一端由 $v_{in1}$ 的負半週與 $V_{in2}$ 決定、波谷那一端由正半週與 $V_{in2}$ 決定，兩路一起被同一個因子縮小，表示
+
+$$
+\frac{R_3}{R_1} \approx \frac{R_3}{R_2} \approx 0.94
+\quad\Longrightarrow\quad
+R_3 \approx 0.94 \times 10\ \text{k}\Omega = 9.4\ \text{k}\Omega
+$$
+
+兩條權重共用的分子只有回授電阻 $R_3$，所以是它偏低約 $6\%$。
+
+(c) 減法器的直流位階符號反過來：
+
+$$
+\begin{aligned}
+v_{in1} = +5.2\ \text{V}: \quad V_{out} &= 5.2 - 5 = +0.2\ \text{V}\\[4pt]
+v_{in1} = -5.4\ \text{V}: \quad V_{out} &= -5.4 - 5 = -10.4\ \text{V}
+\end{aligned}
+$$
+
+輸出與 $v_{in1}$ 同相、直流中心在 $-5$ V 附近。
+
+(d) 兩個電路的危險端都是輸出的最低點：
+
+$$
+\begin{aligned}
+\text{反相加法器：}\quad -(2.17 + V_{in2}) \ge -12 &\Longrightarrow V_{in2} \le 9.83\ \text{V}\\[4pt]
+\text{減法器：}\quad -5.4 - V_{in2} \ge -12 &\Longrightarrow V_{in2} \le 6.6\ \text{V}
+\end{aligned}
+$$
+
+**檢查**：把 $R_3 = 9.4\ \text{k}\Omega$ 代回 (a)：$-0.94(2.17+5) = -6.74$ V、$-0.94(-2.17+5) = -2.66$ V，與實測 $-6.75$、$-2.65$ V 相差不到 $0.4\%$。減法器實測是 $-10.3 \sim +0.2$ V，與 (c) 差 $1\%$ 以內——那一組換了另一塊板的四顆電阻，所以準。(c) 的最低點 $-10.4$ V 離 $-12$ V 只剩 $1.6$ V，這也是 (d) 裡減法器的上限比較低的原因。
+
+**總結**：同一張波形上直流與交流分得開，就能一次看到兩路各自的權重；兩端偏差同比例時，去找兩路共用的那顆電阻。
+
+**陷阱**：第一，(c) 照反相加法器的習慣寫成 $-(v_{in1} + V_{in2})$。減法器的 $v_{in1}$ 走的是非反相那一路，正號；$V_{in2}$ 走反相那一路，負號。第二，(b) 把 $6\%$ 歸給「示波器誤差」或「電阻公差 $\pm 5\%$」而不定位。兩端比例相同這個證據足以指出是 $R_3$；這個推論還要用電表量 $R_3$ 才算確認。
+:::
+
+### D5　Lab 6 BJT 相移振盪器
+
+> Lab 6 的 BJT 相移振盪器以 2N2222 接成共射極級（$V_{CC} = 12$ V、$R_C = 2\ \text{k}\Omega$、$R_E = 1\ \text{k}\Omega$ 並聯旁路電容 $C_E = 1\ \mu\text{F}$），回授是三級 RC 階梯，每級 $C = 1\ \text{nF}$、$R = 6.34\ \text{k}\Omega + 160\ \Omega$。(a) 以 $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$ 計算振盪頻率。(b) 階梯在 $f_0$ 的衰減是 $\dfrac{1}{29}$，推導這個值，說明放大器增益為什麼至少要 29，並以 $I_C = 0.669\ \text{mA}$ 檢查 $g_m R_C$ 是否足夠。(c) 三顆階梯電容都換成 $2\ \text{nF}$，求新的頻率；所需的增益會變嗎？(d) 說明放大器為什麼必須是共射極組態，若改用射極隨耦器會怎樣。（20 分）
+> :en[The Lab 6 BJT phase-shift oscillator uses a 2N2222 in a common-emitter stage ($V_{CC} = 12$ V, $R_C = 2\ \text{k}\Omega$, $R_E = 1\ \text{k}\Omega$ bypassed by $C_E = 1\ \mu\text{F}$) with a three-section RC ladder as the feedback network, each section having $C = 1\ \text{nF}$ and $R = 6.34\ \text{k}\Omega + 160\ \Omega$. (a) Calculate the oscillation frequency from $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$. (b) At $f_0$ the ladder attenuates by $\dfrac{1}{29}$. Derive this value, explain why the amplifier gain must be at least 29, and check whether $g_m R_C$ is sufficient for $I_C = 0.669\ \text{mA}$. (c) All three ladder capacitors are replaced by $2\ \text{nF}$. Find the new frequency. Does the required gain change? (d) Explain why the amplifier must be a common-emitter stage, and what would happen with an emitter follower. (20 points)]
+
+:::tip{collapsible title="答案與詳解"}
+**答案**：(a) $f_0 = 9.996\ \text{kHz}$（約 $10.0\ \text{kHz}$）；(b) $\beta(j\omega_0) = -\dfrac{1}{29}$，迴路增益 $\lvert A\beta \rvert \ge 1$ 要求 $\lvert A \rvert \ge 29$；$g_mR_C = 51.5$，未接負載時足夠；(c) $f_0 = 4.998\ \text{kHz}$（約 $5.00\ \text{kHz}$），29 不變；(d) 階梯在 $f_0$ 提供 $180°$，放大器必須再補 $180°$ 才湊得到 $360°$，只有反相的共射極級做得到；射極隨耦器相位 $0°$、增益小於 1，兩個條件都不滿足，不會振盪。
+
+**核心觀念**：振盪器是**刻意做出來的不穩定回授**。巴克豪森判據（Barkhausen criterion）有兩個條件：迴路相位 $\angle A\beta = 360°$ 選出頻率，迴路增益 $\lvert A\beta \rvert \ge 1$ 決定會不會起振。三級 RC 階梯只在一個頻率剛好轉 $180°$，那個頻率就是 $f_0$；在那一點它把訊號衰減成 $\dfrac{1}{29}$，放大器就得補回 29 倍。
+
+**公式**：
+
+- 振盪頻率：$f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$
+- 三級階梯的轉移函數：$\beta = \dfrac{1}{1 + 6a + 5a^2 + a^3}$，$a = \dfrac{1}{j\omega RC}$
+- 巴克豪森判據：$\angle A\beta = 360°$、$\lvert A\beta \rvert \ge 1$
+- BJT 轉導：$g_m = \dfrac{I_C}{V_T}$，室溫 $V_T \approx 26\ \text{mV}$
+- CE 增益（$R_E$ 被旁路）：$A = -g_m(R_C \parallel R_{\text{負載}})$
+
+**常數**：
+
+- 實驗元件：$R = 6.34\ \text{k}\Omega + 160\ \Omega = 6.5\ \text{k}\Omega$、$C = 1\ \text{nF}$、$R_C = 2\ \text{k}\Omega$、$R_E = 1\ \text{k}\Omega$、$C_E = 1\ \mu\text{F}$、$V_{CC} = 12$ V
+- 偏壓：$I_C = 0.669\ \text{mA}$（LTspice，由 $V_E / R_E$ 算）
+- 物理常數：$V_T \approx 26\ \text{mV}$（室溫）
+
+**計算**：(a)
+
+$$
+\begin{aligned}
+RC &= 6.5\ \text{k}\Omega \times 1\ \text{nF} = 6.5\ \mu\text{s}\\[4pt]
+f_0 &= \frac{1}{2\pi \times 6.5\ \mu\text{s} \times \sqrt{6}} = \frac{1}{2\pi \times 6.5\ \mu\text{s} \times 2.449} = \frac{1}{100.0\ \mu\text{s}} = 9.996\ \text{kHz}
+\end{aligned}
+$$
+
+(b) 令 $u = \omega RC$，則 $a = \dfrac{1}{ju} = \dfrac{-j}{u}$，$a^2 = -\dfrac{1}{u^2}$，$a^3 = \dfrac{j}{u^3}$。代入分母，分成實部與虛部：
+
+$$
+\begin{aligned}
+1 + 6a + 5a^2 + a^3 &= \left(1 - \frac{5}{u^2}\right) + j\left(\frac{1}{u^3} - \frac{6}{u}\right)\\[4pt]
+\text{虛部} = 0 &\Longrightarrow u^2 = \frac{1}{6} \Longrightarrow \omega_0 = \frac{1}{\sqrt{6}\,RC}\\[4pt]
+\text{實部} &= 1 - 5 \times 6 = -29 \Longrightarrow \beta(j\omega_0) = -\frac{1}{29}
+\end{aligned}
+$$
+
+虛部為零的那個頻率就是相位剛好 $180°$（$\beta$ 為負實數）的頻率，也就是 (a) 的公式。迴路增益要不小於 1：
+
+$$
+\lvert A \rvert \cdot \frac{1}{29} \ge 1 \Longrightarrow \lvert A \rvert \ge 29
+$$
+
+檢查放大器：
+
+$$
+\begin{aligned}
+g_m &= \frac{I_C}{V_T} = \frac{0.669\ \text{mA}}{26\ \text{mV}} = 25.7\ \text{mA/V}\\[4pt]
+g_m R_C &= (25.7\ \text{mA/V})(2\ \text{k}\Omega) = 51.5 \ge 29
+\end{aligned}
+$$
+
+這是集極沒有負載時的上限；實際上階梯的輸入阻抗並在 $R_C$ 上，增益會再低一些。
+
+(c) $f_0 \propto \dfrac{1}{C}$，電容加倍、頻率減半：
+
+$$
+f_0' = \frac{9.996\ \text{kHz}}{2} = 4.998\ \text{kHz}
+$$
+
+所需增益仍是 29。$-\dfrac{1}{29}$ 是在 $u = \dfrac{1}{\sqrt{6}}$ 這一點算出來的，只和「三級、每級相同」這個結構有關，與 $R$、$C$ 的實際值無關。
+
+(d) 迴路相位要湊滿 $360°$，階梯在 $f_0$ 已經給了 $180°$，放大器必須再給 $180°$——也就是反相放大。共射極級的增益是 $-g_mR_C$，負號就是那 $180°$。射極隨耦器（共集極）輸出與輸入同相（$0°$），迴路相位只有 $180°$，等於負回授，不會振盪；而且它的增益小於 1，連 29 倍的振幅條件也達不到。
+
+**檢查**：LTspice 用實際的 2N2222 模型算出 $9.935\ \text{kHz}$，與 (a) 只差 $0.6\%$。它給的放大器實際增益是 $26.2$，比 29 小卻照樣振盪，因為實際階梯的衰減也不是 $\dfrac{1}{29}$ 而是 $\dfrac{1}{26.2}$（第三級的對地電阻做成 $12.67\ \text{k}\Omega$，並上 $R_B$ 與電晶體輸入電阻後才拉回 $6.5\ \text{k}\Omega$ 附近），兩邊一起偏、乘起來仍是 1。(c) 的因次也對：$RC$ 的單位是 $\Omega \cdot \text{F} = \text{s}$，倒數是 Hz。
+
+**總結**：相位條件決定頻率、振幅條件決定能不能起振；三級階梯固定要求 29 倍，與 $R$、$C$ 的值無關，而反相 $180°$ 只有共射極級給得出來。
+
+**陷阱**：第一，把 29 當成會隨 $R$、$C$ 改變的數——它是結構常數。第二，以為「電阻加倍」和「電容加倍」效果一樣。電容加倍時，電路裡的電阻比例都沒變，等於把整個網路的頻率軸平移，頻率確實減半；電阻加倍時 $R_C$、$R_B$ 與電晶體輸入電阻卻沒有跟著加倍，負載比例改變，Lab 6 的 LTspice 掃描給的是 $5.80\ \text{kHz}$ 而不是 $5.00\ \text{kHz}$。第三，把 $R$ 只寫成 $6.34\ \text{k}\Omega$，忘了串聯的 $160\ \Omega$——那樣會算出 $10.25\ \text{kHz}$。
+:::
+
 ## 出處與誠實說明
 
-- **三套 15 題全部是自創練習題**，不是教授公布的考古題，也不是投影片上的原題。
+- **四套 20 題全部是自創練習題**，不是教授公布的考古題，也不是投影片上的原題。D 卷的方向依據教授在 2026-12 口頭透露的考法，題目本身仍是自創。
 - 題目的**結構**刻意沿用投影片與實驗講義的題型：A2 比照投影片 Example 6-6（CS 級的偏壓與小訊號增益，換了數字）、A5 與 B5 比照 Example 12-4／12-5（靈敏度與增益頻寬乘積）、C5 (c) 用的是 Example 12-38 的結論 $g_mR_D<2$。
 - **A3 (c) 與 C3 的檢查段用的是 Lab 4 當天的真實讀值**（輸入 $8.6\ \text{V}_{pp}$、非反相輸出 $24.7\ \text{V}_{pp}$、反相輸出 $16.7\ \text{V}_{pp}$），那是同學的實測數據，不是我自己量的——來源與完整分析見 [Lab 4 筆記](/notes/電子學實作系列第10週-lab4運放放大器實驗#同學當天的實測結果補做前的參考)。
 - **B4 的共模增益模型**（單顆電阻失配 $\varepsilon$ → $A_{cm}\approx\varepsilon/2$）取自 [Lab 5 筆記](/notes/電子學實作系列第11週-lab5加法與減法放大器實驗#問題-1共模輸出為什麼不是-0) 的 LTspice 掃描表，算出的 $46\ \text{dB}$ 與該表一致。
+- **D 卷的數字來源**：D1、D2 用 Lab 4 講義的元件（$100\ \text{k}\Omega$、$200\ \text{k}\Omega$、$\pm 15$ V、4 V 峰值）與同學的反相實測讀值；D4 用 11/21 自己量的 Lab 5 讀值（$\pm 2.17$ V、$-2.65 \sim -6.75$ V、$-5.4 \sim +5.2$ V、$+5$ V 直流），「$R_3 \approx 9.4\ \text{k}\Omega$」是由兩端同比例推出來的，[Lab 5 筆記](/notes/電子學實作系列第11週-lab5加法與減法放大器實驗)也列為待用電表確認；D5 的 $R = 6.5\ \text{k}\Omega$、$C = 1\ \text{nF}$ 來自講義元件表，但 $V_{CC} = 12$ V 與 $R_B$／$R_C$／$R_E$ 的位置是 [Lab 6 筆記](/notes/電子學實作系列第13週-lab6bjt相移振盪器實驗)的推定，$I_C = 0.669\ \text{mA}$、$9.935\ \text{kHz}$、增益 $26.2$ 是 LTspice 預報值，不是實測。
 - 所有數值都用 Python 重算過，答案、計算、檢查三段彼此一致。
