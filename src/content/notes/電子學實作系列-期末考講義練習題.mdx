@@ -27,7 +27,7 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 | 面 | 內容 |
 | --- | --- |
-| 第一面 | 電路符號、運放訊號接 ＋／− 端、Lab 6 相移振盪器，以及講義例題與 Lab 6 的電路卡：每張是電路圖加上該題要寫的核心公式 |
+| 第一面 | 電路符號、[解題模板](#解題模板)（四類題的步驟＋英文句型），以及講義例題與 Lab 6 的電路卡：每張是電路圖、題目英文關鍵句與該題要寫的核心公式 |
 | 第二面 | 公式總表：CH4、CH6、CH7、CH8、CH12 與 Lab 5、Lab 6 共 59 條，每條附中文與英文名稱和用到它的例題，最後是常數與四種放大器的拓撲表（內容和下面的[公式總表](#公式總表)相同） |
 
 ## 題目總覽
@@ -624,6 +624,56 @@ $$
 :::
 
 {/* FORMULAS:BEGIN（由 docs/cheatsheets/build-ec-formulas.py 產生，不要手改） */}
+
+## 解題模板
+
+助教是部分給分，所以每一步都寫出來。四類題各四步：先寫中文的動作與式子，後面是可以直接抄到考卷上的英文句子。同一份內容印在 [A4 小抄](#a4-小抄)第一面的 §B。
+
+### ① BJT 偏壓／小訊號
+
+對應：4-5、4-7、4-10、4-11、Lab 6
+
+| 步驟 | 要寫的式子／判斷 | 英文句型 |
+| --- | --- | --- |
+| 1 | 假設主動區 | *Assume $Q_1$ operates in the active region.* |
+| 2 | $I_C=I_Se^{V_{BE}/V_T}$、$I_B=\frac{I_C}{\beta}$ | *The collector current is $I_C=I_S\exp(V_{BE}/V_T)=\dots$* |
+| 3 | $V_X=V_{CC}-I_CR_C$，驗 $V_X\ge V_{BE}$；不成立 → 飽和 | *Since $V_{BC}\le0$, the assumption is valid.*<br />*$Q_1$ is in saturation.* |
+| 4 | $g_m=\frac{I_C}{V_T}$、$r_\pi=\frac{\beta}{g_m}$、$A_V=-g_mR_C$ | *The small-signal gain is $A_V=-g_mR_C=\dots$* |
+
+### ② MOS
+
+對應：6-6、Lab 3
+
+| 步驟 | 要寫的式子／判斷 | 英文句型 |
+| --- | --- | --- |
+| 1 | 假設飽和 | *Assume $M_1$ operates in saturation.* |
+| 2 | 平方律求 $I_D$ | *$I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2=\dots$* |
+| 3 | $V_{DS}=V_{DD}-I_DR_D$，驗 $V_{DS}\ge V_{GS}-V_{TH}$；不成立 → 三極管區重算 | *Since $V_{GD}\lt V_{TH}$, $M_1$ is indeed in saturation.*<br />*$M_1$ is in the triode region; recompute $I_D$.* |
+| 4 | $g_m=\frac{2I_D}{V_{ov}}$ | *The drain voltage changes by $\Delta V_D\approx-g_mR_D\,\Delta V_G=\dots$* |
+
+### ③ 運放
+
+對應：8-3、8-4、Lab 4、Lab 5
+
+| 步驟 | 要寫的式子／判斷 | 英文句型 |
+| --- | --- | --- |
+| 1 | 回授接 − 端＝負回授 → 虛短路；接 ＋ 端或沒回授 → 比較器、輸出到 $\pm V_{sat}$ | *With negative feedback, $v_-=v_+$ (virtual short).*<br />*Without negative feedback, the output saturates at $\pm V_{sat}$.* |
+| 2 | 在 − 端寫 KCL | *Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.* |
+| 3 | 解出增益 | *Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).* |
+| 4 | 檢查擺幅／有限 $A_0$ | *Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.*<br />*The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.* |
+
+### ④ 回授與振盪
+
+對應：12-37、12-38、Lab 6
+
+| 步驟 | 要寫的式子／判斷 | 英文句型 |
+| --- | --- | --- |
+| 1 | 找 $A_1$、$K$ | *The feedback factor is $K=\dots$, so the loop gain is $KA_1=\dots$* |
+| 2 | 閉迴路 | *The closed-loop gain is $H=\frac{A_1}{1+KA_1}\approx\frac1K$.* |
+| 3 | 找 $\omega_{PX}$（$\angle KH=-180°$）看 $\lvert KH\rvert$ | *At $\omega_{PX}$, $\lvert KH\rvert\gt1$, so the system oscillates.*<br />*$\lvert KH\rvert\lt1$, so it is stable.* |
+| 4 | 振盪器 | *The circuit satisfies the Barkhausen criterion, $\lvert A\beta\rvert\ge1$ and $\angle A\beta=360°$, and oscillates at $f_0=\frac{1}{2\pi RC\sqrt6}$.* |
+
+收尾一律寫 *Therefore, … = (數值＋單位).*；用了近似要說 *assuming $\lambda=0$ / $A_0\to\infty$.*
 
 ## 公式總表
 

@@ -112,6 +112,35 @@ CIRCUITS = [  # (欄, 標題, 圖, 公式 id, 題目英文關鍵句：判斷考�
     (1, 'Lab 6 相移振盪器', IMG + 'ec-week13-handout/lab6-schematic.png', ['osc-cond', 'osc-f0', 'osc-gain'], r'BJT <b>phase-shift oscillator</b>: <b>oscillation frequency</b>, Barkhausen'),
 ]
 
+# 解題模板：四類題的步驟（中文動作＋要寫的式子）與可以直接抄的英文句型；小抄第一面 §B 與筆記「解題模板」同一份
+TEMPLATES = [
+    ('① BJT 偏壓／小訊號', '4-5、4-7、4-10、4-11、Lab 6', [
+        ('假設主動區', [r'Assume $Q_1$ operates in the active region.']),
+        (r'$I_C=I_Se^{V_{BE}/V_T}$、$I_B=\frac{I_C}{\beta}$', [r'The collector current is $I_C=I_S\exp(V_{BE}/V_T)=\dots$']),
+        (r'$V_X=V_{CC}-I_CR_C$，驗 $V_X\ge V_{BE}$；不成立 → 飽和', [r'Since $V_{BC}\le0$, the assumption is valid.', r'$Q_1$ is in saturation.']),
+        (r'$g_m=\frac{I_C}{V_T}$、$r_\pi=\frac{\beta}{g_m}$、$A_V=-g_mR_C$', [r'The small-signal gain is $A_V=-g_mR_C=\dots$']),
+    ]),
+    ('② MOS', '6-6、Lab 3', [
+        ('假設飽和', [r'Assume $M_1$ operates in saturation.']),
+        (r'平方律求 $I_D$', [r'$I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2=\dots$']),
+        (r'$V_{DS}=V_{DD}-I_DR_D$，驗 $V_{DS}\ge V_{GS}-V_{TH}$；不成立 → 三極管區重算', [r'Since $V_{GD}\lt V_{TH}$, $M_1$ is indeed in saturation.', r'$M_1$ is in the triode region; recompute $I_D$.']),
+        (r'$g_m=\frac{2I_D}{V_{ov}}$', [r'The drain voltage changes by $\Delta V_D\approx-g_mR_D\,\Delta V_G=\dots$']),
+    ]),
+    ('③ 運放', '8-3、8-4、Lab 4、Lab 5', [
+        (r'回授接 − 端＝負回授 → 虛短路；接 ＋ 端或沒回授 → 比較器、輸出到 $\pm V_{sat}$', [r'With negative feedback, $v_-=v_+$ (virtual short).', r'Without negative feedback, the output saturates at $\pm V_{sat}$.']),
+        ('在 − 端寫 KCL', [r'Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.']),
+        ('解出增益', [r'Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).']),
+        (r'檢查擺幅／有限 $A_0$', [r'Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.', r'The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.']),
+    ]),
+    ('④ 回授與振盪', '12-37、12-38、Lab 6', [
+        (r'找 $A_1$、$K$', [r'The feedback factor is $K=\dots$, so the loop gain is $KA_1=\dots$']),
+        ('閉迴路', [r'The closed-loop gain is $H=\frac{A_1}{1+KA_1}\approx\frac1K$.']),
+        (r'找 $\omega_{PX}$（$\angle KH=-180°$）看 $\lvert KH\rvert$', [r'At $\omega_{PX}$, $\lvert KH\rvert\gt1$, so the system oscillates.', r'$\lvert KH\rvert\lt1$, so it is stable.']),
+        ('振盪器', [r'The circuit satisfies the Barkhausen criterion, $\lvert A\beta\rvert\ge1$ and $\angle A\beta=360°$, and oscillates at $f_0=\frac{1}{2\pi RC\sqrt6}$.']),
+    ]),
+]
+TEMPLATE_END = (r'Therefore, … = (數值＋單位).', r'assuming $\lambda=0$ / $A_0\to\infty$.')
+
 # 講義練習題的每一題用到哪些公式
 EXAMPLES = [
     ('6-6', '偏壓電流與小訊號放大', ['mos-sat', 'mos-region', 'mos-gm', 'cs']),
@@ -212,9 +241,38 @@ def circuits_block():
     return '\n'.join(out)
 
 
+def templates_html():
+    out = ['<!-- TEMPLATES:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->',
+           '  <section>\n    <h2><span class="n">B</span>解題模板：步驟＋英文句型（部分給分，每步都寫）</h2>']
+    for title, ex, steps in TEMPLATES:
+        out.append(f'    <h3>{title}（{ex}）</h3>\n    <ol class="tp">')
+        for zh, ens in steps:
+            out.append(f'      <li>{zh} ' + ' '.join(f'<i>{e}</i>' for e in ens) + '</li>')
+        out.append('    </ol>')
+    a, b = TEMPLATE_END
+    out.append(f'    <p class="muted">收尾一律 <i>{a}</i>　近似要說 <i>{b}</i></p>\n  </section>')
+    out.append('<!-- TEMPLATES:END -->')
+    return '\n'.join(out)
+
+
+def templates_mdx():
+    o = ['## 解題模板', '',
+         '助教是部分給分，所以每一步都寫出來。四類題各四步：先寫中文的動作與式子，'
+         '後面是可以直接抄到考卷上的英文句子。同一份內容印在 [A4 小抄](#a4-小抄)第一面的 §B。', '']
+    for title, ex, steps in TEMPLATES:
+        o += [f'### {title}', '', f'對應：{ex}', '', '| 步驟 | 要寫的式子／判斷 | 英文句型 |', '| --- | --- | --- |']
+        for i, (zh, ens) in enumerate(steps, 1):
+            o.append(f'| {i} | {zh} | ' + '<br />'.join(f'*{e}*' for e in ens) + ' |')
+        o.append('')
+    a, b = TEMPLATE_END
+    o += [f'收尾一律寫 *{a}*；用了近似要說 *{b}*', '']
+    return o
+
+
 def mdx_block():
-    o = ['{/* FORMULAS:BEGIN（由 docs/cheatsheets/build-ec-formulas.py 產生，不要手改） */}', '',
-         '## 公式總表', '',
+    o = ['{/* FORMULAS:BEGIN（由 docs/cheatsheets/build-ec-formulas.py 產生，不要手改） */}', '']
+    o += templates_mdx()
+    o += ['## 公式總表', '',
          '期末範圍各章講義筆記「公式」一節的全部公式（[第 4 週](/notes/電子學實作系列第4週-bjt雙極性電晶體) CH4、'
          '[第 7 週](/notes/電子學實作系列第7週-mos電晶體與cs放大器) CH6、'
          '[第 10 週](/notes/電子學實作系列第10週-mos放大器組態與運放電路) CH7／CH8、'
@@ -249,6 +307,7 @@ def splice(path, begin_pat, end_pat, block):
 
 if __name__ == '__main__':
     splice(HTML, r'<!-- FORMULAS:BEGIN', r'<!-- FORMULAS:END -->', html_block())
+    splice(HTML, r'<!-- TEMPLATES:BEGIN', r'<!-- TEMPLATES:END -->', templates_html())
     splice(HTML, r'<!-- CIRCUITS:BEGIN', r'<!-- CIRCUITS:END -->', circuits_block())
     splice(NOTE, r'\{/\* FORMULAS:BEGIN', r'\{/\* FORMULAS:END \*/\}', mdx_block())
     n = sum(len(r) for _, _, r in CHAPTERS)

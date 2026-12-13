@@ -139,20 +139,21 @@
     <p class="muted">畫實驗電路：先畫運放三角形、標 ＋／−，再接回授電阻（輸出→哪一端），最後接輸入、接地、電源。</p>
   </section>
 
+<!-- TEMPLATES:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->
   <section>
     <h2><span class="n">B</span>解題模板：步驟＋英文句型（部分給分，每步都寫）</h2>
     <h3>① BJT 偏壓／小訊號（4-5、4-7、4-10、4-11、Lab 6）</h3>
     <ol class="tp">
       <li>假設主動區 <i>Assume $Q_1$ operates in the active region.</i></li>
       <li>$I_C=I_Se^{V_{BE}/V_T}$、$I_B=\frac{I_C}{\beta}$ <i>The collector current is $I_C=I_S\exp(V_{BE}/V_T)=\dots$</i></li>
-      <li>$V_X=V_{CC}-I_CR_C$，驗 $V_X\ge V_{BE}$ <i>Since $V_{BC}\le0$, the assumption is valid.</i> 不成立 → <i>$Q_1$ is in saturation.</i></li>
+      <li>$V_X=V_{CC}-I_CR_C$，驗 $V_X\ge V_{BE}$；不成立 → 飽和 <i>Since $V_{BC}\le0$, the assumption is valid.</i> <i>$Q_1$ is in saturation.</i></li>
       <li>$g_m=\frac{I_C}{V_T}$、$r_\pi=\frac{\beta}{g_m}$、$A_V=-g_mR_C$ <i>The small-signal gain is $A_V=-g_mR_C=\dots$</i></li>
     </ol>
     <h3>② MOS（6-6、Lab 3）</h3>
     <ol class="tp">
       <li>假設飽和 <i>Assume $M_1$ operates in saturation.</i></li>
       <li>平方律求 $I_D$ <i>$I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2=\dots$</i></li>
-      <li>$V_{DS}=V_{DD}-I_DR_D$，驗 $V_{DS}\ge V_{GS}-V_{TH}$ <i>Since $V_{GD}\lt V_{TH}$, $M_1$ is indeed in saturation.</i> 不成立 → <i>$M_1$ is in the triode region; recompute $I_D$.</i></li>
+      <li>$V_{DS}=V_{DD}-I_DR_D$，驗 $V_{DS}\ge V_{GS}-V_{TH}$；不成立 → 三極管區重算 <i>Since $V_{GD}\lt V_{TH}$, $M_1$ is indeed in saturation.</i> <i>$M_1$ is in the triode region; recompute $I_D$.</i></li>
       <li>$g_m=\frac{2I_D}{V_{ov}}$ <i>The drain voltage changes by $\Delta V_D\approx-g_mR_D\,\Delta V_G=\dots$</i></li>
     </ol>
     <h3>③ 運放（8-3、8-4、Lab 4、Lab 5）</h3>
@@ -160,17 +161,18 @@
       <li>回授接 − 端＝負回授 → 虛短路；接 ＋ 端或沒回授 → 比較器、輸出到 $\pm V_{sat}$ <i>With negative feedback, $v_-=v_+$ (virtual short).</i> <i>Without negative feedback, the output saturates at $\pm V_{sat}$.</i></li>
       <li>在 − 端寫 KCL <i>Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.</i></li>
       <li>解出增益 <i>Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).</i></li>
-      <li>檢查擺幅／有限 $A_0$ <i>Since $|V_{out}|\gt V_{sat}$, the output is clipped.</i> <i>The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.</i></li>
+      <li>檢查擺幅／有限 $A_0$ <i>Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.</i> <i>The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.</i></li>
     </ol>
     <h3>④ 回授與振盪（12-37、12-38、Lab 6）</h3>
     <ol class="tp">
       <li>找 $A_1$、$K$ <i>The feedback factor is $K=\dots$, so the loop gain is $KA_1=\dots$</i></li>
       <li>閉迴路 <i>The closed-loop gain is $H=\frac{A_1}{1+KA_1}\approx\frac1K$.</i></li>
-      <li>找 $\omega_{PX}$（$\angle KH=-180°$）看 $|KH|$ <i>At $\omega_{PX}$, $|KH|\gt1$, so the system oscillates</i>／<i>$|KH|\lt1$, so it is stable.</i></li>
-      <li>振盪器 <i>The circuit satisfies the Barkhausen criterion, $|A\beta|\ge1$ and $\angle A\beta=360°$, and oscillates at $f_0=\frac{1}{2\pi RC\sqrt6}$.</i></li>
+      <li>找 $\omega_{PX}$（$\angle KH=-180°$）看 $\lvert KH\rvert$ <i>At $\omega_{PX}$, $\lvert KH\rvert\gt1$, so the system oscillates.</i> <i>$\lvert KH\rvert\lt1$, so it is stable.</i></li>
+      <li>振盪器 <i>The circuit satisfies the Barkhausen criterion, $\lvert A\beta\rvert\ge1$ and $\angle A\beta=360°$, and oscillates at $f_0=\frac{1}{2\pi RC\sqrt6}$.</i></li>
     </ol>
     <p class="muted">收尾一律 <i>Therefore, … = (數值＋單位).</i>　近似要說 <i>assuming $\lambda=0$ / $A_0\to\infty$.</i></p>
   </section>
+<!-- TEMPLATES:END -->
 
   </div>
 
