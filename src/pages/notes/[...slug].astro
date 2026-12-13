@@ -1,4 +1,5 @@
 ---
+import { cleanTocLabel, inlineMathSources } from "@/lib/toc-math-label";
 import { withBase } from "@/lib/base";
 import { render } from "astro:content";
 import WorkbenchLayout from "@/layouts/WorkbenchLayout.astro";
@@ -138,9 +139,10 @@ const applySrc = applyNotePaint.toString();
 
 // 目錄收 h1–h3，id 直接用 Astro 幫標題產生的 slug（與內文標題同一個函式，不會對不上）。
 // 嵌入的標題（::include）id 是 inc-<defId>-<slug>，TOC 前面加 icon（define-ref §6.1）
+const mathSources = inlineMathSources(note.body ?? "");
 const toc = headings
   .filter((h) => h.depth <= 3)
-  .map((h) => ({ id: h.slug, label: h.text, lv: h.depth as 1 | 2 | 3, ...(h.slug.startsWith("inc-") ? { inc: true } : {}) }));
+  .map((h) => ({ id: h.slug, label: cleanTocLabel(h.text, mathSources), lv: h.depth as 1 | 2 | 3, ...(h.slug.startsWith("inc-") ? { inc: true } : {}) }));
 ---
 {redirectTo ? (
   <NoteSlugRedirect destination={withBase(`/notes/${encodeURIComponent(redirectTo)}`)} />
