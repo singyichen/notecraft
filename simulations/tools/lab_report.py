@@ -51,6 +51,9 @@ def omml(latex, display=False):
     display=True 包成 <m:oMathPara>，Word 會當獨立的置中方程式；否則是行內方程式。"""
     xml = _m2o.convert(_l2m.convert(latex))
     xml = xml.replace('<m:oMath>', f'<m:oMath xmlns:m="{OMML_NS}">', 1)
+    # mathml2omml 的平方根沒有 <m:deg>：Word 照畫，LibreOffice 轉 PDF 會把後面的內容吃進根指數，
+    # 整個式子變成「√□」。補上隱藏的空根指數（2026-12-13，Lab 6 的 RC√6）。
+    xml = xml.replace('<m:rad><m:e>', '<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>')
     if display:
         xml = f'<m:oMathPara xmlns:m="{OMML_NS}">{xml}</m:oMathPara>'
     return parse_xml(xml)

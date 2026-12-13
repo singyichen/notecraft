@@ -33,6 +33,16 @@ with open(os.path.join(HERE, 'ltspice-pred.json'), encoding='utf-8') as fh:
     P = json.load(fh)
 
 F3, F2, F1, PCT = '0.000', '0.00', '0.0', '0.0%'
+
+# 12/5 實測（從示波器與電源供應器照片判讀）。f 與 T 沒有 Freq 讀值，是照片格線估讀（約 5.1 格 × 20 µs）。
+# 相位是 CH1 固定夾集極、CH2 依序換點，用示波器「相位移動(1→2)」量的累計值；第 2 級的單級值 = 98.72 − 45.94。
+# 基極那一點 CH2 停在 500 mV/div、DC 耦合，示波器顯示「低信號」，沒量到。
+MEAS = {
+    'vcc': 12.09,
+    'vpp': 2.27, 'f': 9800, 'T': 102.0,
+    'stage_lead': [45.94, 98.72 - 45.94, None],
+    'stage_pre_pp': [2.27, None, None],
+}
 M, OP, ID = P['main'], P['op'], P['ideal']
 BLUE = rx.BLUE
 
@@ -54,7 +64,7 @@ def sheet_bias(wb):
     first = r
     for lab, _, pred, tk, how, why in rows:
         rx.put(ws, r, 1, lab, font=rx.BOLD)
-        rx.put(ws, r, 2, None, fill=rx.FILL_IN, fmt=F3)
+        rx.put(ws, r, 2, MEAS['vcc'] if lab == 'V_CC' else None, fill=rx.FILL_IN, fmt=F3)
         rx.put(ws, r, 3, pred, font=BLUE, fmt=F3)
         rx.put(ws, r, 4, tk, fmt=F3)
         rx.put(ws, r, 5, rx.dev(f'B{r}', f'C{r}'), fmt=PCT)
@@ -105,20 +115,30 @@ def sheet_freq(wb):
         ('V_pp (V)', M['c_pp'], M['c_pp'], '講義沒有 V_pp 的公式，「理論值」欄沿用 LTspice 值。量 Vout 要等 Co 的直流漂移穩下來'),
         ('f_measured (Hz)', f0, M['f'], '理論 = 1/(2πRC√6)，R = 6.34 k + 160 = 6.5 kΩ、C = 1 nF → 10.0 kHz'),
         ('週期 T (µs)', 1e6 / f0, 1e6 / M['f'], '用游標量一個完整週期；1/T 要和上一列的 Freq 讀值一致'),
+        ('V_pp 集極 (V)', M['c_pp'], M['c_pp'], '驗算用：CH 切 AC 耦合夾集極（Co 前面），應和 Vout 差不到 2%（Co 1 nF 對 ×10 探棒約 15 pF 的分壓）'),
     ]
-    for lab, th, lt, why in items:
+    meas = [MEAS['vpp'], MEAS['f'], MEAS['T'], None]
+    for (lab, th, lt, why), mv in zip(items, meas):
         rx.put(ws, r, 1, lab, font=rx.BOLD)
         rx.put(ws, r, 2, th, fmt='0' if th and th > 100 else F2)
         rx.put(ws, r, 3, lt, font=BLUE, fmt='0' if lt > 100 else F2)
-        rx.put(ws, r, 4, None, fill=rx.FILL_IN, fmt=F2)
+        rx.put(ws, r, 4, mv, fill=rx.FILL_IN, fmt='0' if mv and mv > 1000 else F2)
         rx.put(ws, r, 5, rx.dev(f'D{r}', f'B{r}') if th else '', fmt=PCT)
         rx.put(ws, r, 6, rx.dev(f'D{r}', f'C{r}'), fmt=PCT)
         rx.put(ws, r, 7, why, font=rx.NOTE)
         r += 1
     rx.put(ws, r, 1, '1 / T (Hz)', font=rx.BOLD)
-    rx.put(ws, r, 4, f'=IF(D{r - 1}="","",1E6/D{r - 1})', fmt='0')
-    rx.put(ws, r, 7, '由週期換算的頻率，和 f_measured 互相驗證', font=rx.NOTE)
+    rx.put(ws, r, 4, f'=IF(D{r - 2}="","",1E6/D{r - 2})', fmt='0')
+    rx.put(ws, r, 5, rx.dev(f'D{r}', f'B{r - 3}'), fmt=PCT)
+    rx.put(ws, r, 6, rx.dev(f'D{r}', f'D{r - 3}'), fmt=PCT)
+    rx.put(ws, r, 7, '由週期換算的頻率；F 欄是它和 Freq 讀值的差，超過 1% 表示游標沒對準同方向過零', font=rx.NOTE)
+    r += 1
+    rx.put(ws, r, 1, '示波器設定', font=rx.BOLD)
+    rx.put(ws, r, 4, '500 mV/div、20 µs/div、N2142A 10:1、DC', fill=rx.FILL_IN)
+    rx.put(ws, r, 7, '抄下 V/div、時基、探棒倍率、耦合（例：500 mV/div、20 µs/div、×10、AC），結報要寫', font=rx.NOTE)
     r += 2
+    rx.note(ws, r - 1, '12/5 實測：V_pp 是示波器 Pk-Pk(1) 讀值 2.27 V；當天沒有加 Freq 量測，f 與 T 是從照片格線估讀'
+            '（一個週期約 5.1 格 × 20 µs/div），誤差約 ±3%。')
     rx.note(ws, r, f'集極波形上下不對稱是正常的：LTspice 頂端到 {M["c_max"]:.2f} V（快碰到 V_CC，電晶體接近截止），'
             f'底端 {M["c_min"]:.2f} V；總諧波失真約 {P["thd"] * 100:.0f}%。')
     rx.note(ws, r + 1, '頻率比理論低幾 % 是預期內：R_C = 2 kΩ 對第一級的負載、基極輸入電阻並在第三級上，都讓實際電路偏離理想階梯。')
@@ -137,15 +157,16 @@ def sheet_phase(wb):
             ('R2-C2', '第 1 級 → 第 2 級節點', M['n2_pp'], ID['lead'][1], M['lead2']),
             ('R3-C3', '第 2 級 → 基極', M['b_pp'], ID['lead'][2], M['lead3'])]
     first = r
-    for st, where, pp, ideal, lt in rows:
+    for i, (st, where, pp, ideal, lt) in enumerate(rows):
         rx.put(ws, r, 1, st, font=rx.BOLD)
         rx.put(ws, r, 2, where, font=rx.NOTE)
-        rx.put(ws, r, 3, None, fill=rx.FILL_IN, fmt=F3)
+        rx.put(ws, r, 3, MEAS['stage_pre_pp'][i], fill=rx.FILL_IN, fmt=F3)
         rx.put(ws, r, 4, None, fill=rx.FILL_IN, fmt=F3)
         rx.put(ws, r, 5, pp, font=BLUE, fmt=F3)
         rx.put(ws, r, 6, None, fill=rx.FILL_IN, fmt=F2)
         rx.put(ws, r, 7, None, fill=rx.FILL_IN, fmt=F2)
-        rx.put(ws, r, 8, f'=IF(OR(F{r}="",G{r}=""),"",F{r}/G{r}*360)', fmt=F1)
+        lead = MEAS['stage_lead'][i]
+        rx.put(ws, r, 8, lead if lead is not None else f'=IF(OR(F{r}="",G{r}=""),"",F{r}/G{r}*360)', fmt=F1)
         rx.put(ws, r, 9, 60, fmt=F1)
         rx.put(ws, r, 10, ideal, fmt=F1)
         rx.put(ws, r, 11, lt, font=BLUE, fmt=F1)
@@ -190,6 +211,9 @@ def sheet_phase(wb):
     r = rr + 2
     rx.note(ws, r, '講義說每級 60°，但三級階梯互相負載，理想狀況下就是 55.8° / 56.4° / 67.8°（合計 180°）；'
             '實際電路第三級還並著電晶體的輸入電阻，LTspice 變成約 51° / 56° / 81°。實測照抄，不要硬湊 60°。')
+    rx.note(ws, r + 2, '12/5 實測：CH1 固定夾集極、CH2 依序換點，用示波器「相位移動(1→2)」直接讀（不是 ΔT/T），讀到的是累計值：'
+            '集極→第 1 級 −45.94°、集極→第 2 級 −98.72°（負號＝CH2 超前）；H 欄第 2 級填的是相減後的 52.78°。'
+            '基極那一點 CH2 停在 500 mV/div、DC 耦合，顯示「低信號」，第 3 級沒量到。')
     rx.note(ws, r + 1, '基極那一點只有約 0.1 V_pp，示波器 CH2 要切到 20–50 mV/div 才看得清楚；×1 探棒夾在基極會讓振幅掉 7%。')
     rx.printable(ws, 11, r + 2)
 
