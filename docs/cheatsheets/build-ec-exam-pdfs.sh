@@ -32,6 +32,7 @@ python3 docs/cheatsheets/build-ec-key-terms.py
 pdf docs/cheatsheets/ec-key-terms.html "$OUT_DIR/電子學關鍵定義與公式總表.pdf"
 
 echo "[3/3] A4 雙面小抄"
+python3 docs/cheatsheets/build-ec-formulas.py   # 公式總表（第二面）與講義練習題筆記同一份資料
 pdf docs/cheatsheets/ec-final-a4.html "$OUT_DIR/電子學期末A4小抄.pdf"
 # 小抄塞爆時右下角會印出紅色 OVERFLOW 方塊，列印版面與螢幕不一致，只能這樣驗
 python3 - "$OUT_DIR/電子學期末A4小抄.pdf" <<'PY'

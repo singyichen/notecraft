@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""電子學期末「公式總表」的唯一資料來源，同時寫到兩個地方：
+
+1. A4 小抄第二面：docs/cheatsheets/ec-final-a4.html 的 <!-- FORMULAS:BEGIN --> … <!-- FORMULAS:END -->
+2. 期末考講義練習題筆記：{/* FORMULAS:BEGIN */} … {/* FORMULAS:END */}
+   （各章公式總表＋例題用到哪些公式）
+
+公式取自各週講義筆記的「公式」一節（第 4 週 CH4、第 7 週 CH6、第 10 週 CH8、第 11 週 CH12），
+再加上小抄原本就有的單級放大器（CH7）、Lab 5 加減法、Lab 6 相移振盪器。
+每條寫中文名稱與英文名稱（題目是英文，看英文名稱對得上題幹），標籤是用到它的講義例題或 Lab。
+
+用法：python3 docs/cheatsheets/build-ec-formulas.py，接著 npm run build-ec-pdfs 重印小抄。
+數學式裡的 < > 一律寫 \\lt \\gt（HTML），絕對值寫 \\lvert \\rvert（Markdown 表格的 | 會斷欄）。
+"""
+import html
+import os
+import re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+HTML = os.path.join(ROOT, 'docs', 'cheatsheets', 'ec-final-a4.html')
+NOTE = os.path.join(ROOT, 'src', 'content', 'notes', '電子學實作系列-期末考講義練習題.mdx')
+
+# (章節代號, 章節標題, [(id, 中文, English, LaTeX, 標籤)])
+CHAPTERS = [
+    ('CH4', 'CH4 BJT（Lab 6 的放大器）', [
+        ('bjt-ic', '集極電流', 'collector current', r'I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)，I_S=\frac{A_EqD_nn_i^2}{N_BW_B}', '4-5、4-6、4-7、4-10'),
+        ('bjt-terms', '三隻腳的電流', 'base / emitter current', r'I_B=\frac{I_C}{\beta}，I_E=\frac{\beta+1}{\beta}I_C，I_C=\alpha I_E，\alpha=\frac{\beta}{\beta+1}', '4-6、4-7'),
+        ('bjt-dvbe', '$V_{BE}$ 差', '$V_{BE}$ difference', r'\Delta V_{BE}=V_T\ln10\approx60\text{ mV}（I_C\times10）；V_T\ln\frac{A_{E1}}{A_{E2}}（面積比）', ''),
+        ('bjt-active', '主動區條件／$R_C$ 上限', 'active region; max $R_C$', r'V_X=V_{CC}-I_CR_C\ge V_{BE}，R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}', '4-5、4-7、4-11'),
+        ('bjt-softsat', '軟飽和／深飽和', 'soft / deep saturation', r'V_{BC}\le0.4\text{ V}⇔V_{CC}\ge I_CR_C+V_{BE}-0.4；V_{CE,sat}\approx0.2\text{ V}', ''),
+        ('bjt-forced', '飽和區的 $\\beta$', 'forced beta', r'\beta_{forced}=\frac{I_C}{I_B}\lt\beta', ''),
+        ('bjt-gm', '轉導', 'transconductance', r'g_m=\frac{I_C}{V_T}（\text{S}）；i_c=g_mv_{be}', '4-10、4-11'),
+        ('bjt-rpi', '基極輸入電阻／射極電阻', 'input resistance $r_\\pi$; $r_e$', r'r_\pi=\frac{\beta}{g_m}=\frac{V_T}{I_B}；r_e=\frac{1}{g_m}', '4-10、Lab 6'),
+        ('bjt-early', '爾利效應', 'Early effect', r'I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right)，r_o=\frac{V_A}{I_C}，g_mr_o=\frac{V_A}{V_T}', ''),
+        ('bjt-av', '共射極電壓增益', 'CE voltage gain', r'A_V=-g_m(R_C\parallel r_o\parallel R_L)；忽略 r_o：-g_mR_C', '4-11、Lab 6'),
+        ('bjt-pnp', 'PNP 電流', 'PNP current', r'I_C=I_S\exp\!\left(\frac{V_{EB}}{V_T}\right)\left(1+\frac{V_{EC}}{V_A}\right)', ''),
+    ]),
+    ('CH6', 'CH6 MOS 電晶體（Lab 3）', [
+        ('mos-cox', '閘極氧化層電容', 'gate-oxide capacitance', r'C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}，\varepsilon_{ox}=3.45\times10^{-13}\text{ F/cm}', ''),
+        ('mos-q', '通道電荷與電流', 'channel charge', r'Q=WC_{ox}(V_{GS}-V_{TH})，I=Q\cdot v，v=\mu_n\frac{dV}{dx}', ''),
+        ('mos-triode', '三極管區電流', 'triode-region current', r'I_D=\frac12\mu_nC_{ox}\frac WL\left[2(V_{GS}-V_{TH})V_{DS}-V_{DS}^2\right]', 'Lab 3'),
+        ('mos-sat', '飽和區電流（平方律）', 'saturation current, square law', r'I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2(1+\lambda V_{DS})', '6-6、Lab 3'),
+        ('mos-region', '工作區判準', 'region of operation', r'V_{GS}\gt V_{TH} 才導通；V_{DS}\ge V_{GS}-V_{TH}（V_{GD}\le V_{TH}）飽和，否則三極管', '6-6、Lab 3'),
+        ('mos-ron', '導通電阻／開關衰減', 'on-resistance', r'R_{on}=\frac{1}{\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})}；\frac{V_{out}}{V_{in}}=\frac{R_L}{R_L+R_{on}}', ''),
+        ('mos-gm', 'MOS 轉導（三式）', 'MOS transconductance', r'g_m=\mu_nC_{ox}\frac WLV_{ov}=\sqrt{2\mu_nC_{ox}\frac WLI_D}=\frac{2I_D}{V_{ov}}', '6-6'),
+        ('mos-ro', '輸出電阻／本質增益', 'output resistance; intrinsic gain', r'r_o\approx\frac{1}{\lambda I_D}，g_mr_o=\frac{2}{\lambda V_{ov}}', ''),
+        ('mos-body', '體效應', 'body effect', r'V_{TH}=V_{TH0}+\gamma\left(\sqrt{2\phi_F+V_{SB}}-\sqrt{2\phi_F}\right)', ''),
+        ('mos-pmos', 'PMOS 電流', 'PMOS current', r'I_D=\frac12\mu_pC_{ox}\frac WL(\lvert V_{GS}\rvert-\lvert V_{TH}\rvert)^2(1+\lambda\lvert V_{DS}\rvert)', ''),
+        ('mos-vth2', '兩點求臨界電壓', '$V_{TH}$ from two points', r'\sqrt{\frac{I_{D2}}{I_{D1}}}=\frac{V_{GS2}-V_{TH}}{V_{GS1}-V_{TH}}', 'Lab 3'),
+    ]),
+    ('CH7', 'CH7 單級放大器（Lab 3 第二部分）', [
+        ('cs', '共源級', 'common-source (CS)', r'A_v=-g_m(R_D\parallel r_o)，R_{in}=\infty，R_{out}=R_D\parallel r_o', '6-6、Lab 3'),
+        ('cs-load', '共源級的主動負載', 'current-source / diode-connected load', r'-g_m(r_{o1}\parallel r_{o2})；-\frac{g_{m1}}{g_{m2}}=-\sqrt{\frac{(W/L)_1}{(W/L)_2}}', ''),
+        ('diode', '二極體連接', 'diode-connected device', r'\frac{1}{g_m}\parallel r_o\approx\frac{1}{g_m}', ''),
+        ('cg', '共閘級', 'common-gate (CG)', r'A_v=+g_mR_D，R_{in}=\frac{1}{g_m}，R_{out}=R_D', ''),
+        ('sf', '源極隨耦器', 'source follower (SF)', r'A_v=\frac{R_L}{R_L+1/g_m}，R_{out}=\frac{1}{g_m}', ''),
+    ]),
+    ('CH8', 'CH8 運算放大器（Lab 4）', [
+        ('oa-def', '運放定義', 'op-amp definition', r'V_{out}=A_0(V_{in1}-V_{in2})', 'Lab 4'),
+        ('oa-vs', '虛短路', 'virtual short', r'V_{in1}-V_{in2}=\frac{V_{out}}{A_0}\to0', 'Lab 4、Lab 5'),
+        ('oa-buf', '單位增益放大器', 'unity-gain buffer (voltage follower)', r'A_v=\frac{A_0}{1+A_0}\approx1', ''),
+        ('oa-noninv', '非反相放大器', 'noninverting amplifier', r'A_v=1+\frac{R_1}{R_2}（R_2 接地）', '8-3、Lab 4'),
+        ('oa-finite', '有限開路增益', 'finite open-loop gain', r'A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}', '8-3'),
+        ('oa-err', '增益誤差', 'gain error', r'\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}', '8-3、8-4'),
+        ('oa-inv', '反相放大器／輸入阻抗', 'inverting amplifier; input impedance', r'A_v=-\frac{R_1}{R_2}，R_{in}=R_2', '8-4、Lab 4'),
+        ('oa-inv-f', '反相（有限 $A_0$）', 'inverting, finite $A_0$', r'A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]', '8-4'),
+        ('oa-rs', '訊號源內阻', 'source resistance', r'\lvert A_v\rvert=\frac{R_1}{R_s+R_2}（反相）', 'Lab 4'),
+        ('oa-swing', '輸出擺幅', 'output swing / clipping', r'V_{EE}\lt V_{out}\lt V_{CC}；V_{in,pp,max}=\frac{2V_{sat}}{\lvert A_v\rvert}', 'Lab 4'),
+    ]),
+    ('Lab5', 'Lab 5 加法與減法', [
+        ('sum-inv', '反相加法器', 'inverting summing amplifier', r'V_{out}=-\sum_k\frac{R_f}{R_k}V_k', 'Lab 5'),
+        ('sum-non', '同相加法器', 'noninverting summing amplifier', r'V_+=\frac{V_1+V_2}{2}，V_{out}=\left(1+\frac{R_f}{R_g}\right)V_+', 'Lab 5'),
+        ('diff', '減法器', 'difference amplifier', r'V_{out}=\frac{R_3}{R_1+R_3}\left(1+\frac{R_4}{R_2}\right)V_1-\frac{R_4}{R_2}V_2；四顆相等：V_1-V_2', 'Lab 5'),
+        ('cmrr', '共模拒斥比', 'CMRR', r'\text{CMRR}=\frac{A_d}{A_{cm}}\approx\frac{2}{\varepsilon}（單顆失配 \varepsilon），\text{dB}=20\log', 'Lab 5'),
+    ]),
+    ('CH12', 'CH12 回授', [
+        ('fb-h', '閉迴路增益', 'closed-loop gain', r'H=\frac{A_1}{1+KA_1}\approx\frac1K，K=\frac{X_F}{Y}', ''),
+        ('fb-e', '比較誤差', 'error signal', r'E=\frac{X}{1+KA_1}', ''),
+        ('fb-loop', '迴路增益的量法', 'loop gain measurement', r'KA_1=-\frac{V_N}{V_{test}}', ''),
+        ('fb-sens', '增益靈敏度', 'gain desensitization', r'\frac{\Delta H}{H}=\frac{1}{1+KA_1}\cdot\frac{\Delta A_1}{A_1}', ''),
+        ('fb-bw', '頻寬延展', 'bandwidth extension', r'\omega_{-3\text{dB}}=(1+KA_0)\omega_0；A_0f_0=A_{cl}f_{-3\text{dB}}（GBW 不變）；f_{GX}=K\cdot\text{GBW}', ''),
+        ('fb-lin', '線性化', 'linearization', r'\frac{A_i}{1+KA_i}\to\frac1K', ''),
+        ('fb-vv', '電壓–電壓回授', 'voltage-voltage (series-shunt)', r'\frac{A_0}{1+KA_0}，R_{in}\times(1+KA_0)，R_{out}\div(1+KA_0)', ''),
+        ('fb-vc', '電壓–電流回授', 'voltage-current (shunt-shunt)', r'\frac{V_{out}}{I_{in}}=\frac{R_0}{1+KR_0}，R_{in}、R_{out}\div(1+KR_0)', ''),
+        ('fb-osc', '不穩定（振盪）條件', 'instability / Barkhausen', r'KH(j\omega_1)=-1；\angle KH=-180° 處 \lvert KH\rvert\ge1 就振盪', '12-37、Lab 6'),
+        ('fb-pole', '單一極點的響應', 'single pole response', r'-20\text{ dB/dec}，\omega_p 處 -45°，10\omega_p 約 -90°', '12-38'),
+        ('fb-pm', '相位邊限', 'phase margin', r'\text{PM}=\angle H(\omega_{GX})+180°；穩定 ⇔ \omega_{GX}\lt\omega_{PX}，\text{PM}\gt60° 佳', ''),
+        ('fb-3st', '三級相同共源的穩定條件', 'three-stage stability', r'\omega_{PX}=\sqrt3\,\omega_p，\lvert H(\omega_{PX})\rvert=\frac{(g_mR_D)^3}{8}\lt1⇒g_mR_D\lt2', '12-38'),
+        ('fb-comp', '頻率補償', 'frequency compensation', r'\text{PM}=45°：\omega_p\prime=\frac{\omega_{p2}}{KA_0}', ''),
+        ('fb-miller', '米勒等效電容', 'Miller compensation', r'C_{eq}=\left[1+g_{m5}(r_{O5}\parallel r_{O6})\right]C_c', ''),
+    ]),
+    ('Lab6', 'Lab 6 相移振盪器', [
+        ('osc-cond', '正回授振盪條件', 'Barkhausen criterion', r'\lvert A\beta\rvert\ge1，\angle A\beta=360°', 'Lab 6'),
+        ('osc-f0', '振盪頻率', 'oscillation frequency', r'f_0=\frac{1}{2\pi RC\sqrt6}（\sqrt6=2.449）', 'Lab 6'),
+        ('osc-gain', '所需增益', 'required amplifier gain', r'\beta(j\omega_0)=-\frac{1}{29}⇒\lvert A\rvert\ge29', 'Lab 6'),
+        ('osc-phase', '時間差換相位', 'phase from time delay', r'\Delta\phi=\frac{\Delta T}{T}\times360°', 'Lab 6'),
+    ]),
+]
+
+# 小抄第一面的例題電路卡：圖（相對於 docs/cheatsheets/）＋該題的核心公式（EXAMPLES 的 id）
+IMG = '../../public/note-images/'
+CIRCUITS = [  # (欄, 標題, 圖, 公式 id, 題目英文關鍵句：判斷考哪個領域)
+    (0, '6-6 CS 偏壓與小訊號', IMG + 'ec-week7-ch6/20-example-6-6-circuit.png', ['mos-sat', 'mos-region', 'mos-gm', 'cs'], r'Calculate the <b>bias current</b>…gate voltage increases by 10 mV, <b>change in the drain voltage</b>?'),
+    (0, '4-5 簡單偏壓級', IMG + 'ec-week4-ch4/09-example-4-5-simple-stage.png', ['bjt-ic', 'bjt-active'], r'Simple stage with <b>biasing</b>: determine the <b>output voltage</b> (given $I_S$)'),
+    (0, '4-7 主動區與集極電阻上限（4-6 同電路、β 變動）', IMG + 'ec-week4-ch4/13-example-4-7-circuit-and-vx-vs-rc.png', ['bjt-ic', 'bjt-terms', 'bjt-active'], r'Determine <b>terminal currents</b>, verify <b>active mode</b>; <b>max $R_C$</b>｜4-6: <b>β varies</b> 50–200'),
+    (0, '4-10 小訊號參數', IMG + 'ec-week4-ch4/23-example-4-10-circuit-and-model.png', ['bjt-gm', 'bjt-rpi'], r'$v_1$ from a <b>microphone</b>…determine the <b>small-signal parameters</b>'),
+    (0, '4-11 CE 電壓增益', IMG + 'ec-week4-ch4/24-example-4-11-circuit.png', ['bjt-active', 'bjt-av'], r'$R_C$ converts collector current to a voltage…<b>output signal</b> for 1 mV?'),
+    (1, '8-3 非反相放大器', IMG + 'ec-week10-ch8/03-virtual-short.png', ['oa-noninv', 'oa-finite', 'oa-err'], r'<b>noninverting</b> amplifier, op amp gain 1000…<b>gain error</b> for gain 5 / 50'),
+    (1, '8-4 反相放大器', 'img/ex8-4-inverting.png', ['oa-inv', 'oa-err', 'oa-inv-f'], r'<b>Design</b> the <b>inverting</b> amplifier: gain 4, gain error 0.1%, <b>input impedance</b> ≥ 10 kΩ'),
+    (1, '12-37 會不會振盪', IMG + 'ec-week11-ch12/41-example-oscillation.png', ['fb-osc'], r'A <b>three-pole feedback system</b>…Does this system <b>oscillate</b>?'),
+    (1, '12-38 三級 CS、K = 1', IMG + 'ec-week11-ch12/45-three-stage-amp.png', ['fb-pole', 'fb-3st'], r'Negative feedback <b>K = 1</b> around a <b>three-stage amplifier</b>…<b>condition for stability</b>'),
+    (1, 'Lab 6 相移振盪器', IMG + 'ec-week13-handout/lab6-schematic.png', ['osc-cond', 'osc-f0', 'osc-gain'], r'BJT <b>phase-shift oscillator</b>: <b>oscillation frequency</b>, Barkhausen'),
+]
+
+# 講義練習題的每一題用到哪些公式
+EXAMPLES = [
+    ('6-6', '偏壓電流與小訊號放大', ['mos-sat', 'mos-region', 'mos-gm', 'cs']),
+    ('8-3', '增益誤差隨閉迴路增益變大', ['oa-noninv', 'oa-finite', 'oa-err']),
+    ('8-4', '反設計一個反相放大器', ['oa-inv', 'oa-err', 'oa-inv-f']),
+    ('4-5', '簡單偏壓級的輸出電壓', ['bjt-ic', 'bjt-active']),
+    ('4-6', '$\\beta$ 變動時三隻腳的電流範圍', ['bjt-ic', 'bjt-terms']),
+    ('4-7', '驗證主動區與集極電阻上限', ['bjt-ic', 'bjt-terms', 'bjt-active']),
+    ('4-10', '麥克風訊號的小訊號參數', ['bjt-ic', 'bjt-gm', 'bjt-rpi']),
+    ('4-11', '加上集極電阻後的電壓增益', ['bjt-active', 'bjt-gm', 'bjt-av']),
+    ('12-37', '三極點系統會不會振盪', ['fb-osc']),
+    ('12-38', '三級放大器要穩定的條件', ['fb-pole', 'fb-3st']),
+]
+
+# 常數表：(中文, English, 值或常數公式, 用在哪裡)
+CONSTS = [
+    ('熱電壓', 'thermal voltage', r'V_T=\frac{kT}{q}\approx26\text{ mV}，T=300\text{ K}', r'I_C、g_m、r_\pi'),
+    ('波茲曼常數', 'Boltzmann constant', r'k=1.38\times10^{-23}\text{ J/K}', r'V_T'),
+    ('電子電荷', 'electron charge', r'q=1.6\times10^{-19}\text{ C}', r'V_T'),
+    ('電流十倍的 $V_{BE}$ 差', 'per decade', r'V_T\ln10=60\text{ mV}', r'\Delta V_{BE}'),
+    ('氧化層介電常數', 'oxide permittivity', r'\varepsilon_{ox}=3.45\times10^{-13}\text{ F/cm}', r'C_{ox}'),
+    ('軟飽和邊界', 'soft-saturation limit', r'V_{BC}\le400\text{ mV}', '主動區判斷'),
+    ('uA741 開路增益', 'open-loop gain', r'A_0=2\times10^5', '增益誤差'),
+    ('uA741 增益頻寬積', 'GBW', r'\approx1\text{ MHz}', r'f_{-3\text{dB}}'),
+    ('uA741 迴轉率', 'slew rate', r'0.5\text{ V/}\mu\text{s}', '大訊號失真'),
+    ('uA741 輸出擺幅', 'output swing', r'\pm15\text{ V} 供電 \approx\pm14\text{ V}', '削平'),
+    ('相移振盪器常數', 'phase-shift constants', r'\sqrt6=2.449，\beta=-\frac{1}{29}', 'Lab 6'),
+]
+
+BY_ID = {fid: (zh, en) for _, _, rows in CHAPTERS for fid, zh, en, _, _ in rows}
+TEX = {fid: tex for _, _, rows in CHAPTERS for fid, _, _, tex, _ in rows}
+
+
+CJK = re.compile(r'([\u3000-\u9fff\uff00-\uffef]+)')
+
+
+def mix(tex):
+    """把式子裡的中文與全形標點切到數學式外面：KaTeX 的數學模式放不了中文。"""
+    tex = tex.replace('⇔', r'\Leftrightarrow ').replace('⇒', r'\Rightarrow ').replace(r'\prime', "'")
+    out = []
+    for part in CJK.split(tex):
+        if not part:
+            continue
+        if CJK.fullmatch(part) or not part.strip():
+            out.append(part)
+        else:
+            out.append(f'${part.strip()}$' if part.strip() else part)
+    return ''.join(out)
+
+
+def cell(t):
+    """常數表的格子：已經寫好 $…$ 或純文字就原樣，含 LaTeX 指令或上下標才交給 mix。"""
+    return t if ('$' in t or not re.search(r'[\\_^]', t)) else mix(t)
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def html_block():
+    out = ['<!-- FORMULAS:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->']
+    cols = [['CH4', 'CH6', 'CH7'], ['CH8', 'Lab5', 'Lab6'], ['CH12']]
+    chap = {c[0]: c for c in CHAPTERS}
+    for keys in cols:
+        out.append('  <div class="col">')
+        for k in keys:
+            _, title, rows = chap[k]
+            out.append(f'  <section>\n    <h2>{esc(title)}</h2>\n    <table class="fx">')
+            for _, zh, en, tex, tag in rows:
+                t = f'<span class="ex">{esc(tag)}</span>' if tag else ''
+                out.append(f'      <tr><td><b>{esc(zh)}</b> <i>{esc(en)}</i>{t}<br>{mix(tex)}</td></tr>')
+            out.append('    </table>\n  </section>')
+        if keys == ['CH12']:
+            rows = ''.join(f'<tr><td><b>{zh}</b> <i>{esc(en)}</i></td><td>{mix(v)}</td><td>{cell(u)}</td></tr>'
+                           for zh, en, v, u in CONSTS)
+            out.append(f'  <section>\n    <h2>常數</h2>\n    <table class="fx ct"><tr><th>常數</th><th>值／公式</th><th>用在</th></tr>{rows}</table>\n  </section>')
+        out.append('  </div>')
+    out.append('<!-- FORMULAS:END -->')
+    return '\n'.join(out)
+
+
+def circuits_block():
+    out = ['<!-- CIRCUITS:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->']
+    for col in (0, 1):
+        out.append('  <div class="col">')
+        if col == 0:
+            out.append('  <section>\n    <h2><span class="n">C</span>講義例題電路 → 核心公式</h2>')
+        else:
+            out.append('  <section>')
+        for c, title, img, ids, en in CIRCUITS:
+            if c != col:
+                continue
+            lis = ''.join(f'<li><b>{esc(BY_ID[i][0])}</b> {mix(TEX[i])}</li>' for i in ids)
+            out.append(f'    <figure class="cc"><figcaption>{esc(title)}</figcaption><p class="en">{en}</p>'
+                       f'<img src="{img}" alt="{esc(title)}"><ul>{lis}</ul></figure>')
+        out.append('  </section>\n  </div>')
+    out.append('<!-- CIRCUITS:END -->')
+    return '\n'.join(out)
+
+
+def mdx_block():
+    o = ['{/* FORMULAS:BEGIN（由 docs/cheatsheets/build-ec-formulas.py 產生，不要手改） */}', '',
+         '## 公式總表', '',
+         '期末範圍各章講義筆記「公式」一節的全部公式（[第 4 週](/notes/電子學實作系列第4週-bjt雙極性電晶體) CH4、'
+         '[第 7 週](/notes/電子學實作系列第7週-mos電晶體與cs放大器) CH6、'
+         '[第 10 週](/notes/電子學實作系列第10週-mos放大器組態與運放電路) CH7／CH8、'
+         '[第 11 週](/notes/電子學實作系列第11週-回授) CH12），加上 Lab 5、Lab 6 的實驗公式。'
+         '每條附英文名稱，對照英文題幹就能判斷要用哪一條；助教是部分給分，公式寫出來就有分數。'
+         '同一份內容印在 [A4 小抄](#a4-小抄)的第二面。', '']
+    for _, title, rows in CHAPTERS:
+        o += [f'### {title}', '', '| 公式名稱 | 式子 | 例題／實驗 |', '| --- | --- | --- |']
+        for _, zh, en, tex, tag in rows:
+            o.append(f'| {zh}（{en}） | {mix(tex)} | {tag or "—"} |')
+        o.append('')
+    o += ['### 常數', '', '| 常數 | 值／公式 | 用在 |', '| --- | --- | --- |']
+    o += [f'| {zh}（{en}） | {mix(v)} | {cell(u)} |' for zh, en, v, u in CONSTS]
+    o += ['', '## 例題用到的公式', '',
+          '上面 10 題各自要寫出的公式。答題時先把這幾條寫上去，再代數字。', '',
+          '| 例題 | 用到的公式 |', '| --- | --- |']
+    for ex, name, ids in EXAMPLES:
+        names = '、'.join(f'{BY_ID[i][0]}（{BY_ID[i][1]}）' for i in ids)
+        o.append(f'| Example {ex}：{name} | {names} |')
+    o += ['', '{/* FORMULAS:END */}']
+    return '\n'.join(o)
+
+
+def splice(path, begin_pat, end_pat, block):
+    s = open(path, encoding='utf-8').read()
+    m = re.search(begin_pat + r'.*?' + end_pat, s, flags=re.S)
+    if not m:
+        raise SystemExit(f'{path} 找不到 FORMULAS 標記')
+    s = s[:m.start()] + block + s[m.end():]
+    open(path, 'w', encoding='utf-8').write(s)
+
+
+if __name__ == '__main__':
+    splice(HTML, r'<!-- FORMULAS:BEGIN', r'<!-- FORMULAS:END -->', html_block())
+    splice(HTML, r'<!-- CIRCUITS:BEGIN', r'<!-- CIRCUITS:END -->', circuits_block())
+    splice(NOTE, r'\{/\* FORMULAS:BEGIN', r'\{/\* FORMULAS:END \*/\}', mdx_block())
+    n = sum(len(r) for _, _, r in CHAPTERS)
+    print(f'公式 {n} 條、例題 {len(EXAMPLES)} 題，已寫入小抄與筆記')

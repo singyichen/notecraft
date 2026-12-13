@@ -27,8 +27,8 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 | 面 | 內容 |
 | --- | --- |
-| 第一面 | 電路符號、運放訊號接 ＋／− 端、看圖認電路、運放與加減法計算、MOS 三區與小訊號、Lab 6 相移振盪器，以及「公式 → 要用到的常數」對照表 |
-| 第二面 | CH12 回授的公式、英文題幹關鍵詞與動詞對照 |
+| 第一面 | 電路符號、運放訊號接 ＋／− 端、Lab 6 相移振盪器，以及講義例題與 Lab 6 的電路卡：每張是電路圖加上該題要寫的核心公式 |
+| 第二面 | 公式總表：CH4、CH6、CH7、CH8、CH12 與 Lab 5、Lab 6 共 59 條，每條附中文與英文名稱和用到它的例題，最後是常數與四種放大器的拓撲表（內容和下面的[公式總表](#公式總表)相同） |
 
 ## 題目總覽
 
@@ -623,18 +623,140 @@ $$
 - 要的是 $g_m R_D < 2$（每一級），不是 $(g_m R_D)^3 < 2$。
 :::
 
-## 考前速記：Lab 3–6 用到的公式
+{/* FORMULAS:BEGIN（由 docs/cheatsheets/build-ec-formulas.py 產生，不要手改） */}
 
-| 章 | 公式 | 用在哪幾題 |
+## 公式總表
+
+期末範圍各章講義筆記「公式」一節的全部公式（[第 4 週](/notes/電子學實作系列第4週-bjt雙極性電晶體) CH4、[第 7 週](/notes/電子學實作系列第7週-mos電晶體與cs放大器) CH6、[第 10 週](/notes/電子學實作系列第10週-mos放大器組態與運放電路) CH7／CH8、[第 11 週](/notes/電子學實作系列第11週-回授) CH12），加上 Lab 5、Lab 6 的實驗公式。每條附英文名稱，對照英文題幹就能判斷要用哪一條；助教是部分給分，公式寫出來就有分數。同一份內容印在 [A4 小抄](#a4-小抄)的第二面。
+
+### CH4 BJT（Lab 6 的放大器）
+
+| 公式名稱 | 式子 | 例題／實驗 |
 | --- | --- | --- |
-| 4 | $I_C = I_S \exp\!\left(\frac{V_{BE}}{V_T}\right)$、$I_B = \dfrac{I_C}{\beta}$、$I_E = \left(1 + \dfrac{1}{\beta}\right)I_C$ | 4-5、4-6、4-7 |
-| 4 | 軟飽和 $V_{CC} \ge I_C R_C + (V_{BE} - 400\ \text{mV})$ | 4-7 |
-| 4 | $g_m = \dfrac{I_C}{V_T}$、$r_\pi = \dfrac{\beta}{g_m}$、$A_V = -g_m R_C$ | 4-10、4-11 |
-| 6 | $I_D = \dfrac{1}{2}\mu_n C_{ox}\dfrac{W}{L}(V_{GS}-V_{TH})^2$；飽和區 $V_{GS} > V_{TH}$ 且 $V_{GD} < V_{TH}$；$g_m = \dfrac{2I_D}{V_{GS}-V_{TH}}$ | 6-6 |
-| 8 | 非反相 $A_v = 1+\dfrac{R_1}{R_2}$；反相 $A_v = -\dfrac{R_1}{R_2}$、$R_{in} = R_2$；增益誤差 $\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}$ | 8-3、8-4 |
-| 12 | 振盪：$\angle KH = -180°$ 處 $\lvert KH \rvert \ge 1$；三重極點 $\omega_{PX} = \sqrt{3}\,\omega_p$、$\lvert H(\omega_{PX}) \rvert = \dfrac{(g_m R_D)^3}{8}$ | 12-37、12-38 |
+| 集極電流（collector current） | $I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$，$I_S=\frac{A_EqD_nn_i^2}{N_BW_B}$ | 4-5、4-6、4-7、4-10 |
+| 三隻腳的電流（base / emitter current） | $I_B=\frac{I_C}{\beta}$，$I_E=\frac{\beta+1}{\beta}I_C$，$I_C=\alpha I_E$，$\alpha=\frac{\beta}{\beta+1}$ | 4-6、4-7 |
+| $V_{BE}$ 差（$V_{BE}$ difference） | $\Delta V_{BE}=V_T\ln10\approx60\text{ mV}$（$I_C\times10$）；$V_T\ln\frac{A_{E1}}{A_{E2}}$（面積比） | — |
+| 主動區條件／$R_C$ 上限（active region; max $R_C$） | $V_X=V_{CC}-I_CR_C\ge V_{BE}$，$R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}$ | 4-5、4-7、4-11 |
+| 軟飽和／深飽和（soft / deep saturation） | $V_{BC}\le0.4\text{ V}\Leftrightarrow V_{CC}\ge I_CR_C+V_{BE}-0.4$；$V_{CE,sat}\approx0.2\text{ V}$ | — |
+| 飽和區的 $\beta$（forced beta） | $\beta_{forced}=\frac{I_C}{I_B}\lt\beta$ | — |
+| 轉導（transconductance） | $g_m=\frac{I_C}{V_T}$（$\text{S}$）；$i_c=g_mv_{be}$ | 4-10、4-11 |
+| 基極輸入電阻／射極電阻（input resistance $r_\pi$; $r_e$） | $r_\pi=\frac{\beta}{g_m}=\frac{V_T}{I_B}$；$r_e=\frac{1}{g_m}$ | 4-10、Lab 6 |
+| 爾利效應（Early effect） | $I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right)$，$r_o=\frac{V_A}{I_C}$，$g_mr_o=\frac{V_A}{V_T}$ | — |
+| 共射極電壓增益（CE voltage gain） | $A_V=-g_m(R_C\parallel r_o\parallel R_L)$；忽略$r_o$：$-g_mR_C$ | 4-11、Lab 6 |
+| PNP 電流（PNP current） | $I_C=I_S\exp\!\left(\frac{V_{EB}}{V_T}\right)\left(1+\frac{V_{EC}}{V_A}\right)$ | — |
 
-速算：$V_T = 26\ \text{mV}$；$V_T\ln 10 = 60\ \text{mV}$（電流每 10 倍，$V_{BE}$ 多 60 mV）；電壓增益的 dB 用 $20\log_{10}$。
+### CH6 MOS 電晶體（Lab 3）
+
+| 公式名稱 | 式子 | 例題／實驗 |
+| --- | --- | --- |
+| 閘極氧化層電容（gate-oxide capacitance） | $C_{ox}=\frac{\varepsilon_{ox}}{t_{ox}}$，$\varepsilon_{ox}=3.45\times10^{-13}\text{ F/cm}$ | — |
+| 通道電荷與電流（channel charge） | $Q=WC_{ox}(V_{GS}-V_{TH})$，$I=Q\cdot v$，$v=\mu_n\frac{dV}{dx}$ | — |
+| 三極管區電流（triode-region current） | $I_D=\frac12\mu_nC_{ox}\frac WL\left[2(V_{GS}-V_{TH})V_{DS}-V_{DS}^2\right]$ | Lab 3 |
+| 飽和區電流（平方律）（saturation current, square law） | $I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2(1+\lambda V_{DS})$ | 6-6、Lab 3 |
+| 工作區判準（region of operation） | $V_{GS}\gt V_{TH}$才導通；$V_{DS}\ge V_{GS}-V_{TH}$（$V_{GD}\le V_{TH}$）飽和，否則三極管 | 6-6、Lab 3 |
+| 導通電阻／開關衰減（on-resistance） | $R_{on}=\frac{1}{\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})}$；$\frac{V_{out}}{V_{in}}=\frac{R_L}{R_L+R_{on}}$ | — |
+| MOS 轉導（三式）（MOS transconductance） | $g_m=\mu_nC_{ox}\frac WLV_{ov}=\sqrt{2\mu_nC_{ox}\frac WLI_D}=\frac{2I_D}{V_{ov}}$ | 6-6 |
+| 輸出電阻／本質增益（output resistance; intrinsic gain） | $r_o\approx\frac{1}{\lambda I_D}$，$g_mr_o=\frac{2}{\lambda V_{ov}}$ | — |
+| 體效應（body effect） | $V_{TH}=V_{TH0}+\gamma\left(\sqrt{2\phi_F+V_{SB}}-\sqrt{2\phi_F}\right)$ | — |
+| PMOS 電流（PMOS current） | $I_D=\frac12\mu_pC_{ox}\frac WL(\lvert V_{GS}\rvert-\lvert V_{TH}\rvert)^2(1+\lambda\lvert V_{DS}\rvert)$ | — |
+| 兩點求臨界電壓（$V_{TH}$ from two points） | $\sqrt{\frac{I_{D2}}{I_{D1}}}=\frac{V_{GS2}-V_{TH}}{V_{GS1}-V_{TH}}$ | Lab 3 |
+
+### CH7 單級放大器（Lab 3 第二部分）
+
+| 公式名稱 | 式子 | 例題／實驗 |
+| --- | --- | --- |
+| 共源級（common-source (CS)） | $A_v=-g_m(R_D\parallel r_o)$，$R_{in}=\infty$，$R_{out}=R_D\parallel r_o$ | 6-6、Lab 3 |
+| 共源級的主動負載（current-source / diode-connected load） | $-g_m(r_{o1}\parallel r_{o2})$；$-\frac{g_{m1}}{g_{m2}}=-\sqrt{\frac{(W/L)_1}{(W/L)_2}}$ | — |
+| 二極體連接（diode-connected device） | $\frac{1}{g_m}\parallel r_o\approx\frac{1}{g_m}$ | — |
+| 共閘級（common-gate (CG)） | $A_v=+g_mR_D$，$R_{in}=\frac{1}{g_m}$，$R_{out}=R_D$ | — |
+| 源極隨耦器（source follower (SF)） | $A_v=\frac{R_L}{R_L+1/g_m}$，$R_{out}=\frac{1}{g_m}$ | — |
+
+### CH8 運算放大器（Lab 4）
+
+| 公式名稱 | 式子 | 例題／實驗 |
+| --- | --- | --- |
+| 運放定義（op-amp definition） | $V_{out}=A_0(V_{in1}-V_{in2})$ | Lab 4 |
+| 虛短路（virtual short） | $V_{in1}-V_{in2}=\frac{V_{out}}{A_0}\to0$ | Lab 4、Lab 5 |
+| 單位增益放大器（unity-gain buffer (voltage follower)） | $A_v=\frac{A_0}{1+A_0}\approx1$ | — |
+| 非反相放大器（noninverting amplifier） | $A_v=1+\frac{R_1}{R_2}$（$R_2$接地） | 8-3、Lab 4 |
+| 有限開路增益（finite open-loop gain） | $A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}$ | 8-3 |
+| 增益誤差（gain error） | $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$ | 8-3、8-4 |
+| 反相放大器／輸入阻抗（inverting amplifier; input impedance） | $A_v=-\frac{R_1}{R_2}$，$R_{in}=R_2$ | 8-4、Lab 4 |
+| 反相（有限 $A_0$）（inverting, finite $A_0$） | $A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]$ | 8-4 |
+| 訊號源內阻（source resistance） | $\lvert A_v\rvert=\frac{R_1}{R_s+R_2}$（反相） | Lab 4 |
+| 輸出擺幅（output swing / clipping） | $V_{EE}\lt V_{out}\lt V_{CC}$；$V_{in,pp,max}=\frac{2V_{sat}}{\lvert A_v\rvert}$ | Lab 4 |
+
+### Lab 5 加法與減法
+
+| 公式名稱 | 式子 | 例題／實驗 |
+| --- | --- | --- |
+| 反相加法器（inverting summing amplifier） | $V_{out}=-\sum_k\frac{R_f}{R_k}V_k$ | Lab 5 |
+| 同相加法器（noninverting summing amplifier） | $V_+=\frac{V_1+V_2}{2}$，$V_{out}=\left(1+\frac{R_f}{R_g}\right)V_+$ | Lab 5 |
+| 減法器（difference amplifier） | $V_{out}=\frac{R_3}{R_1+R_3}\left(1+\frac{R_4}{R_2}\right)V_1-\frac{R_4}{R_2}V_2$；四顆相等：$V_1-V_2$ | Lab 5 |
+| 共模拒斥比（CMRR） | $\text{CMRR}=\frac{A_d}{A_{cm}}\approx\frac{2}{\varepsilon}$（單顆失配$\varepsilon$），$\text{dB}=20\log$ | Lab 5 |
+
+### CH12 回授
+
+| 公式名稱 | 式子 | 例題／實驗 |
+| --- | --- | --- |
+| 閉迴路增益（closed-loop gain） | $H=\frac{A_1}{1+KA_1}\approx\frac1K$，$K=\frac{X_F}{Y}$ | — |
+| 比較誤差（error signal） | $E=\frac{X}{1+KA_1}$ | — |
+| 迴路增益的量法（loop gain measurement） | $KA_1=-\frac{V_N}{V_{test}}$ | — |
+| 增益靈敏度（gain desensitization） | $\frac{\Delta H}{H}=\frac{1}{1+KA_1}\cdot\frac{\Delta A_1}{A_1}$ | — |
+| 頻寬延展（bandwidth extension） | $\omega_{-3\text{dB}}=(1+KA_0)\omega_0$；$A_0f_0=A_{cl}f_{-3\text{dB}}$（$GBW$不變）；$f_{GX}=K\cdot\text{GBW}$ | — |
+| 線性化（linearization） | $\frac{A_i}{1+KA_i}\to\frac1K$ | — |
+| 電壓–電壓回授（voltage-voltage (series-shunt)） | $\frac{A_0}{1+KA_0}$，$R_{in}\times(1+KA_0)$，$R_{out}\div(1+KA_0)$ | — |
+| 電壓–電流回授（voltage-current (shunt-shunt)） | $\frac{V_{out}}{I_{in}}=\frac{R_0}{1+KR_0}$，$R_{in}$、$R_{out}\div(1+KR_0)$ | — |
+| 不穩定（振盪）條件（instability / Barkhausen） | $KH(j\omega_1)=-1$；$\angle KH=-180°$處$\lvert KH\rvert\ge1$就振盪 | 12-37、Lab 6 |
+| 單一極點的響應（single pole response） | $-20\text{ dB/dec}$，$\omega_p$處$-45°$，$10\omega_p$約$-90°$ | 12-38 |
+| 相位邊限（phase margin） | $\text{PM}=\angle H(\omega_{GX})+180°$；穩定$\Leftrightarrow  \omega_{GX}\lt\omega_{PX}$，$\text{PM}\gt60°$佳 | — |
+| 三級相同共源的穩定條件（three-stage stability） | $\omega_{PX}=\sqrt3\,\omega_p$，$\lvert H(\omega_{PX})\rvert=\frac{(g_mR_D)^3}{8}\lt1\Rightarrow g_mR_D\lt2$ | 12-38 |
+| 頻率補償（frequency compensation） | $\text{PM}=45°$：$\omega_p'=\frac{\omega_{p2}}{KA_0}$ | — |
+| 米勒等效電容（Miller compensation） | $C_{eq}=\left[1+g_{m5}(r_{O5}\parallel r_{O6})\right]C_c$ | — |
+
+### Lab 6 相移振盪器
+
+| 公式名稱 | 式子 | 例題／實驗 |
+| --- | --- | --- |
+| 正回授振盪條件（Barkhausen criterion） | $\lvert A\beta\rvert\ge1$，$\angle A\beta=360°$ | Lab 6 |
+| 振盪頻率（oscillation frequency） | $f_0=\frac{1}{2\pi RC\sqrt6}$（$\sqrt6=2.449$） | Lab 6 |
+| 所需增益（required amplifier gain） | $\beta(j\omega_0)=-\frac{1}{29}\Rightarrow \lvert A\rvert\ge29$ | Lab 6 |
+| 時間差換相位（phase from time delay） | $\Delta\phi=\frac{\Delta T}{T}\times360°$ | Lab 6 |
+
+### 常數
+
+| 常數 | 值／公式 | 用在 |
+| --- | --- | --- |
+| 熱電壓（thermal voltage） | $V_T=\frac{kT}{q}\approx26\text{ mV}$，$T=300\text{ K}$ | $I_C$、$g_m$、$r_\pi$ |
+| 波茲曼常數（Boltzmann constant） | $k=1.38\times10^{-23}\text{ J/K}$ | $V_T$ |
+| 電子電荷（electron charge） | $q=1.6\times10^{-19}\text{ C}$ | $V_T$ |
+| 電流十倍的 $V_{BE}$ 差（per decade） | $V_T\ln10=60\text{ mV}$ | $\Delta V_{BE}$ |
+| 氧化層介電常數（oxide permittivity） | $\varepsilon_{ox}=3.45\times10^{-13}\text{ F/cm}$ | $C_{ox}$ |
+| 軟飽和邊界（soft-saturation limit） | $V_{BC}\le400\text{ mV}$ | 主動區判斷 |
+| uA741 開路增益（open-loop gain） | $A_0=2\times10^5$ | 增益誤差 |
+| uA741 增益頻寬積（GBW） | $\approx1\text{ MHz}$ | $f_{-3\text{dB}}$ |
+| uA741 迴轉率（slew rate） | $0.5\text{ V/}\mu\text{s}$ | 大訊號失真 |
+| uA741 輸出擺幅（output swing） | $\pm15\text{ V}$供電$\approx\pm14\text{ V}$ | 削平 |
+| 相移振盪器常數（phase-shift constants） | $\sqrt6=2.449$，$\beta=-\frac{1}{29}$ | Lab 6 |
+
+## 例題用到的公式
+
+上面 10 題各自要寫出的公式。答題時先把這幾條寫上去，再代數字。
+
+| 例題 | 用到的公式 |
+| --- | --- |
+| Example 6-6：偏壓電流與小訊號放大 | 飽和區電流（平方律）（saturation current, square law）、工作區判準（region of operation）、MOS 轉導（三式）（MOS transconductance）、共源級（common-source (CS)） |
+| Example 8-3：增益誤差隨閉迴路增益變大 | 非反相放大器（noninverting amplifier）、有限開路增益（finite open-loop gain）、增益誤差（gain error） |
+| Example 8-4：反設計一個反相放大器 | 反相放大器／輸入阻抗（inverting amplifier; input impedance）、增益誤差（gain error）、反相（有限 $A_0$）（inverting, finite $A_0$） |
+| Example 4-5：簡單偏壓級的輸出電壓 | 集極電流（collector current）、主動區條件／$R_C$ 上限（active region; max $R_C$） |
+| Example 4-6：$\beta$ 變動時三隻腳的電流範圍 | 集極電流（collector current）、三隻腳的電流（base / emitter current） |
+| Example 4-7：驗證主動區與集極電阻上限 | 集極電流（collector current）、三隻腳的電流（base / emitter current）、主動區條件／$R_C$ 上限（active region; max $R_C$） |
+| Example 4-10：麥克風訊號的小訊號參數 | 集極電流（collector current）、轉導（transconductance）、基極輸入電阻／射極電阻（input resistance $r_\pi$; $r_e$） |
+| Example 4-11：加上集極電阻後的電壓增益 | 主動區條件／$R_C$ 上限（active region; max $R_C$）、轉導（transconductance）、共射極電壓增益（CE voltage gain） |
+| Example 12-37：三極點系統會不會振盪 | 不穩定（振盪）條件（instability / Barkhausen） |
+| Example 12-38：三級放大器要穩定的條件 | 單一極點的響應（single pole response）、三級相同共源的穩定條件（three-stage stability） |
+
+{/* FORMULAS:END */}
 
 ## 附錄：期中範圍的講義例題
 
