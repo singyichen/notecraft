@@ -1,9 +1,9 @@
 ---
 title: "電子學實作系列：期末考 - 講義練習題總整理"
-description: "期末考範圍確認為講義裡的全部練習題。把 CH1–CH4、CH6 投影片的 39 道 Example 逐題整理：題目中英對照、原題圖片與講義頁碼連結，答案與詳解放在可收合的區塊，預設展開（PNP 一節教授未教，已排除）。"
+description: "期末考範圍是期中考之後的 Lab 3／4／5／6 四個實驗。這一頁只留和這四個實驗直接相關的講義 Example：Lab 3 對 CH6 的 Example 6-6，Lab 4／5 對 CH8 的 Example 8-3、8-4，Lab 6 對 CH4 的 Example 4-5、4-6、4-7、4-10、4-11 與 CH12 的 Example 12-37、12-38，共 10 題，每題附「和實驗的關係」。期中範圍的其他 33 題收在文末的收合區。"
 tags: ["電子學實作系列"]
 createdAt: "2026-10-17"
-updatedAt: "2026-11-16"
+updatedAt: "2026-12-13"
 ---
 
 import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
@@ -12,31 +12,626 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 *Final Exam — Worked Examples from the Lecture Slides*
 
-:::warning{title="範圍已更新（2026-11-16）"}
-教授後來改了期末考的形式：**全部選擇題、考觀念**，範圍是期中考之後的 CH6、CH8、CH12。
-所以這一頁不再是期末的主線——請以[期末考觀念選擇題題庫](/notes/電子學實作系列-期末考題庫)為準。
-
-這一頁仍然有用：**CH6 那一段還在範圍內**，CH1–CH4 則當作複習與交叉檢查。
-下面「範圍與用法」那一段寫的「期末考題目就是講義裡的練習題」是舊方向，保留是為了留下當時的判斷依據。
+:::warning{title="範圍：只留和 Lab 3–6 相關的題目（2026-12-13）"}
+期末考範圍是期中考之後的四個實驗：Lab 3 MOSFET（11/7）、Lab 4 運放（11/14）、Lab 5 加法與減法放大器（11/21）、Lab 6 BJT 相移振盪器（12/5）。
+這一頁只留和這四個實驗直接相關的講義 Example，每題多一段「和實驗的關係」。CH1–CH3 與 CH4 其他題目屬於期中範圍，原文完整收在文末的[期中範圍的講義例題](#附錄期中範圍的講義例題)，預設收合。
+觀念選擇題與計算題的主線仍是[期末考題庫](/notes/電子學實作系列-期末考題庫)與[計算題模擬卷](/notes/電子學實作系列-期末考計算題模擬卷)。
 :::
 
-> **範圍與用法**：教授確認期末考題目就是講義裡的練習題。這篇把 CH1–CH4、CH6 投影片出現的每一道 Example 依章節順序收齊。每題先放題目（中文在上、英文原文在下），原題有圖的直接嵌入，標題下的頁碼 chip 點開就是講義該頁。**答案與詳解放在可收合的區塊**，預設展開，想先自己算時點標題收起來，裡面依序是答案、核心觀念、公式、常數、計算、檢查、總結、陷阱。CH4 的 PNP 一節（4.6，Example 4-17、4-18、4-20）教授沒有教，不收。投影片在部分例題後面附的 Exercise 也一併列為「延伸練習」，答案同樣放在可收合區塊，是我自己算的，講義沒有給。CH5、CH7、CH8 的講義還沒收進來，這三章暫缺。
-> 看不懂名詞、電路圖或英文題幹時，先查[讀題工具](/notes/電子學實作系列-期末考讀題工具)（名詞卡、讀圖五步、題幹解碼表、假設 → 求解 → 驗證流程）。
-> 概念說明請回各週筆記：[第 1 週](/notes/電子學實作系列第1週-半導體物理基礎)（CH1、CH2）、[第 2 週](/notes/電子學實作系列第2週-二極體與eda模擬)（CH3）、[第 4 週](/notes/電子學實作系列第4週-bjt雙極性電晶體)（CH4）、[第 7 週](/notes/電子學實作系列第7週-mos電晶體與cs放大器)（CH6）。
+> **用法**：每題先放題目（中文在上、英文原文在下），原題有圖的直接嵌入，標題下的頁碼 chip 點開就是講義該頁。**答案與詳解放在可收合的區塊**，預設展開，想先自己算時點標題收起來，裡面依序是答案、核心觀念、公式、常數、計算、檢查、總結、陷阱。
+> 看不懂名詞、電路圖或英文題幹時，先查[讀題工具](/notes/電子學實作系列-期末考讀題工具)。概念說明請回各週筆記：[第 4 週](/notes/電子學實作系列第4週-bjt雙極性電晶體)（CH4）、[第 7 週](/notes/電子學實作系列第7週-mos電晶體與cs放大器)（CH6）、[第 10 週](/notes/電子學實作系列第10週-mos放大器組態與運放電路)（CH8）、[第 11 週](/notes/電子學實作系列第11週-回授)（CH12）。
 
 ## 題目總覽
 
-| 章節 | 題數 | 題號 | 核心公式 |
+| 實驗 | 章節 | 題號 | 核心公式 |
 | --- | --- | --- | --- |
-| CH1 微電子學導論 | 4 | 1-1、1-2、1-3、1-4 | $A_V(\text{dB}) = 20\log_{10}\frac{v_{out}}{v_{in}}$ |
-| CH2 半導體物理 | 15 | 2-1、2-3、2-5、2-6、2-7、2-8、2-9、2-13、2-14、2-15、2-16、2-17、2-18、2-19、2-21 | $n_i(T)$、$np = n_i^2$、$v = \mu E$、$J = qD\frac{dn}{dx}$、$V_0$、$C_j$、$I_S$、二極體方程式 |
-| CH3 二極體模型與電路 | 8 | 3-1、3-13、3-18、3-19、3-27、3-28、3-31、3-33 | $r_d = \frac{V_T}{I_D}$、$V_R \approx \frac{I_L}{C f_{in}}$、$I_p$、線／負載調整率 |
-| CH4 BJT | 11 | 4-3、4-4、4-5、4-6、4-7、4-8、4-10、4-11、4-13、4-14、4-16 | $I_C = I_S \exp\!\left(\frac{V_{BE}}{V_T}\right)$、$g_m = \frac{I_C}{V_T}$、$r_\pi$、$r_o$、軟飽和判準 |
-| CH6 MOS 電晶體 | 1 | 6-6 | $I_D = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{TH})^2$、$g_m = \frac{2I_D}{V_{GS}-V_{TH}}$、飽和區判準 |
+| Lab 3 MOSFET | CH6 | 6-6 | $I_D = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{TH})^2$、$g_m = \frac{2I_D}{V_{GS}-V_{TH}}$、飽和區判準 |
+| Lab 4、Lab 5 運放 | CH8 | 8-3、8-4 | $A_v = 1+\frac{R_1}{R_2}$、$A_v = -\frac{R_1}{R_2}$、增益誤差 $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$、$R_{in} = R_2$ |
+| Lab 6 BJT 相移振盪器 | CH4 | 4-5、4-6、4-7、4-10、4-11 | $I_C = I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$、$g_m = \frac{I_C}{V_T}$、$r_\pi = \frac{\beta}{g_m}$、$A_V = -g_m R_C$ |
+| Lab 6 BJT 相移振盪器 | CH12 | 12-37、12-38 | 在 $\angle KH = -180°$ 處 $\lvert KH \rvert \ge 1$ 就振盪；三重極點 $\omega_{PX} = \sqrt{3}\,\omega_p$ |
 
-數字以講義為準：講義和按計算機的結果不同時，答案與計算寫講義的數字，重算值放在「註記」。講義的明顯筆誤例外，會在註記或陷阱說明更正。
+數字以講義為準：講義和按計算機的結果不同時，答案與計算寫講義的數字，重算值放在「註記」。常數只用到 $V_T = 26\ \text{mV}$（300 K），其他元件參數題目都會給。
 
-常數（矽，300 K）：$V_T = 26\ \text{mV}$、$n_i = 1.08\times10^{10}\ \text{cm}^{-3}$、$\mu_n = 1350$、$\mu_p = 480\ \text{cm}^2/(\text{V}\cdot\text{s})$、$D_n = 34$、$D_p = 12\ \text{cm}^2/\text{s}$、$q = 1.6\times10^{-19}\ \text{C}$、$\varepsilon_{si} = 11.7\times8.85\times10^{-14}\ \text{F/cm}$、$E_g = 1.12\ \text{eV}$、$k = 1.38\times10^{-23}\ \text{J/K}$。每題的「常數」段會再列出該題用到的值。
+## Lab 3 MOSFET：CH6 MOS 電晶體
+
+### Example 6-6：偏壓電流與小訊號放大（第 23–25 頁）
+
+{/* @ai-reference
+id: ex-6-6
+file: _references/電子學實作系列/第七週/Ch 6 - Physics of MOS Transistors.pdf
+page: 23
+status: suggested
+excerpt: Calculate the bias current. Assume mu_n Cox = 100 uA/V2 and VTH = 0.4 V. If the gate voltage increases by 10 mV, what is the change in the drain voltage?
+*/}
+<PdfRefChip file="_references/電子學實作系列/第七週/Ch 6 - Physics of MOS Transistors.pdf" page={23} status="suggested" excerpt={"Calculate the bias current. Assume mu_n Cox = 100 uA/V2 and VTH = 0.4 V. If the gate voltage increases by 10 mV, what is the change in the drain voltage?"} client:visible />
+
+> 電路中 $V_{DD} = 1.8\ \text{V}$，汲極電阻 $R_D = 5\ \text{k}\Omega$，閘極接 $1\ \text{V}$ 的電壓源，源極接地，元件 $\frac{W}{L} = \frac{2}{0.18}$。假設 $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$、$V_{TH} = 0.4\ \text{V}$，求偏壓電流。若閘極電壓升高 $10\ \text{mV}$，汲極電壓變化多少？
+> :en[Calculate the bias current. Assume $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$ and $V_{TH} = 0.4\ \text{V}$. If the gate voltage increases by $10\ \text{mV}$, what is the change in the drain voltage?]
+
+![Example 6-6 的電路：1.8 V 電源經 5 kΩ 汲極電阻接到 M1 的汲極 X，閘極接 1 V 電壓源，源極接地，寬長比為 2 比 0.18](/note-images/ec-week7-ch6/20-example-6-6-circuit.png)
+
+**和實驗的關係**：Lab 3 量的 $I_D$–$V_{GS}$ 轉移曲線就是這一題的平方律；第二問「閘極升 10 mV、汲極降 35 mV」是 Lab 3 第二部分共源級放大器的小訊號增益。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：偏壓電流 $I_D = 200\ \mu\text{A}$。閘極升高 $10\ \text{mV}$ 時，汲極電壓下降 $35\ \text{mV}$。
+
+**核心觀念**：工作區要先假設、再驗證。閘極直接接定電壓，$V_{GS}$ 已知，所以假設飽和區後可以直接代平方律求 $I_D$，再由 $R_D$ 的壓降求 $V_{DS}$，最後回頭驗證假設。第二問把閘極電壓換掉，重算一次工作點再相減。
+
+**公式**：
+
+- $I_D = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{TH})^2$：飽和區的平方律
+- $V_{DS} = V_{DD} - I_D R_D$：$R_D$ 的壓降
+- $V_{GD} = V_{GS} - V_{DS}$
+- 飽和區判準：$V_{GS} > V_{TH}$ 且 $V_{GD} < V_{TH}$
+- $\Delta V_{DS} = V_{DS}' - V_{DS}$：兩個工作點相減
+- 檢查用：$g_m = \frac{2I_D}{V_{GS}-V_{TH}}$、$|\Delta V_{DS}| \approx g_m R_D\,\Delta V_{GS}$
+
+**常數**：
+
+- 物理常數：無，製程參數題目都給了
+- 題目給定：$\mu_n C_{ox} = 100\ \mu\text{A/V}^2$、$V_{TH} = 0.4\ \text{V}$、$\frac{W}{L} = \frac{2}{0.18}$、$V_{DD} = 1.8\ \text{V}$、$R_D = 5\ \text{k}\Omega$、$V_{GS} = 1\ \text{V}$、$\Delta V_{GS} = 10\ \text{mV}$
+
+**計算**：(a) 源極接地，所以 $V_{GS}$ 就是閘極電壓 $1\ \text{V}$。假設飽和區，代入平方律，再驗證。
+
+$$
+\begin{aligned}
+I_D &= \frac{1}{2}\left(100\times10^{-6}\right)\frac{2}{0.18}(1-0.4)^2 = 200\ \mu\text{A}\\
+V_{DS} &= 1.8 - \left(200\times10^{-6}\right)\left(5\times10^{3}\right) = 0.8\ \text{V}\\
+V_{GD} &= V_{GS} - V_{DS} = 1 - 0.8 = 0.2\ \text{V} < V_{TH}
+\end{aligned}
+$$
+
+$V_{GS} = 1\ \text{V} > V_{TH}$ 且 $V_{GD} < V_{TH}$，假設成立，$M_1$ 在飽和區。
+
+(b) 閘極改成 $1.01\ \text{V}$，用同樣步驟重算。
+
+$$
+\begin{aligned}
+I_D' &= \frac{1}{2}\left(100\times10^{-6}\right)\frac{2}{0.18}(1.01-0.4)^2 = 207\ \mu\text{A}\\
+V_{DS}' &= 1.8 - \left(207\times10^{-6}\right)\left(5\times10^{3}\right) = 0.765\ \text{V}\\
+V_{GD}' &= 1.01 - 0.765 = 0.245\ \text{V} < V_{TH}\\
+\Delta V_{DS} &= 0.765 - 0.8 = -35\ \text{mV}
+\end{aligned}
+$$
+
+**註記**：$35\ \text{mV}$ 來自講義先把電流捨入成 $207\ \mu\text{A}$。下一步是兩個接近的數相減，所以捨入影響明顯：電流多留幾位是 $206.72\ \mu\text{A}$，$V_{DS}' = 0.7664\ \text{V}$，$\Delta V_{DS} = -33.6\ \text{mV}$。
+
+**檢查**：改用小訊號公式估。$g_m = \dfrac{2I_D}{V_{GS}-V_{TH}} = \dfrac{2\times200\ \mu\text{A}}{0.6\ \text{V}} = 667\ \mu\text{S}$，所以 $|\Delta V_{DS}| \approx g_m R_D\,\Delta V_{GS} = 3.33\times10\ \text{mV} = 33.3\ \text{mV}$，和講義的 $35\ \text{mV}$ 差 5%，主因是上面的電流捨入；和註記的 $33.6\ \text{mV}$ 只差 1%，這 $0.3\ \text{mV}$ 是平方律的二次項，小訊號公式只取切線，所以沒算到。
+
+**總結**：輸入升 $10\ \text{mV}$、輸出降 $35\ \text{mV}$，這個電路把訊號放大約 3.5 倍，而且反相。
+
+**陷阱**：
+
+- 講義第 25 頁寫 $V_{GD} = 1 - 0.765 = 0.235$，這是筆誤，$V_{GS}$ 應該是新的 $1.01\ \text{V}$，所以上面寫 $0.245\ \text{V}$。結論不變，仍在飽和區。
+- 汲極電壓是下降，不是上升。電流變大，$R_D$ 的壓降變大，$V_{DS}$ 就變小。
+:::
+
+## Lab 4、Lab 5 運放：CH8 運算放大器
+
+### Example 8-3：增益誤差隨閉迴路增益變大（第 12 頁）
+
+{/* @ai-reference
+id: ex-8-3
+file: _references/電子學實作系列/第九週/Ch 8 - Operational Amplifier as A Black Box.pdf
+page: 12
+status: suggested
+excerpt: A noninverting amplifier incorporates an op amp having a gain of 1000. Determine the gain error if the circuit is to provide a nominal gain of (a) 5, or (b) 50.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 8 - Operational Amplifier as A Black Box.pdf" page={12} status="suggested" excerpt={"A noninverting amplifier incorporates an op amp having a gain of 1000. Determine the gain error if the circuit is to provide a nominal gain of (a) 5, or (b) 50."} client:visible />
+
+> 一個非反相放大器使用開路增益為 1000 的運放。若電路的標稱增益要做成 (a) 5、(b) 50，增益誤差各是多少？
+> :en[A noninverting amplifier incorporates an op amp having a gain of 1000. Determine the gain error if the circuit is to provide a nominal gain of (a) 5, or (b) 50.]
+
+![非反相放大器：Vin 進非反相端，輸出經 R1 與 R2 分壓後接回反相端，R2 的另一端接地](/note-images/ec-week10-ch8/03-virtual-short.png)
+
+**和實驗的關係**：Lab 4 實驗一就是這個電路（標稱增益 3）。uA741 的 $A_0 \approx 2\times10^5$，誤差只有 $3/(2\times10^5) = 0.0015\%$，示波器量不出來；Lab 4 量到的偏差要從別的地方找，不是有限 $A_0$。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) $0.5\%$；(b) $5\%$。
+
+**核心觀念**：$A_0$ 有限時，非反相放大器的增益比理想值 $G = 1 + \frac{R_1}{R_2}$ 小一點，相對偏差就是增益誤差，近似等於 $G/A_0$。誤差和閉迴路增益成正比：增益設得越大，越不準。
+
+**公式**：
+
+- $A_v = \dfrac{A_0}{1 + \frac{R_2}{R_1+R_2}A_0}$：有限 $A_0$ 的非反相放大器（$R_2$ 是接地那顆）
+- $A_v \approx \left(1+\dfrac{R_1}{R_2}\right)\left[1 - \left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}\right]$：$\varepsilon \ll 1$ 時的近似
+- 增益誤差 $= \left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0} = \dfrac{G}{A_0}$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$A_0 = 1000$、標稱增益 $G = 5$ 或 $50$
+
+**計算**：標稱增益就是 $1 + \frac{R_1}{R_2}$，直接代入誤差式。
+
+$$
+\begin{aligned}
+\text{(a)}\quad 1+\frac{R_1}{R_2} = 5 &\;\Rightarrow\; \text{gain error} = 5\times\frac{1}{1000} = 0.5\% \\
+\text{(b)}\quad 1+\frac{R_1}{R_2} = 50 &\;\Rightarrow\; \text{gain error} = 50\times\frac{1}{1000} = 5\%
+\end{aligned}
+$$
+
+**檢查**：用不近似的式子算。分壓比是 $1/G$，所以 $A_v = \dfrac{A_0}{1 + A_0/G}$。
+
+$$
+\begin{aligned}
+\text{(a)}\quad A_v &= \frac{1000}{1 + 200} = 4.975, \qquad \frac{5 - 4.975}{5} = 0.50\% \\
+\text{(b)}\quad A_v &= \frac{1000}{1 + 20} = 47.62, \qquad \frac{50 - 47.62}{50} = 4.76\%
+\end{aligned}
+$$
+
+(a) 完全吻合；(b) 的精確值是 $4.76\%$，比近似的 $5\%$ 略小，因為 $\varepsilon = 0.05$ 已經不算很小，$(1+\varepsilon)^{-1} \approx 1-\varepsilon$ 開始失準。
+
+**總結**：標稱增益放大 10 倍，誤差也放大 10 倍，高增益一定犧牲精度。
+
+**陷阱**：
+
+- 分壓比是 $\frac{R_2}{R_1+R_2}$（接地那顆在分子），不是 $\frac{R_1}{R_2}$。
+- 誤差式裡的 $G$ 是**閉迴路**增益 $1+\frac{R_1}{R_2}$，不是 $\frac{R_1}{R_2}$。
+:::
+
+### Example 8-4：反設計一個反相放大器（第 17 頁）
+
+{/* @ai-reference
+id: ex-8-4
+file: _references/電子學實作系列/第九週/Ch 8 - Operational Amplifier as A Black Box.pdf
+page: 17
+status: suggested
+excerpt: Design the inverting amplifier for a nominal gain of 4, a gain error of 0.1%, and an input impedance of at least 10 kohm.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 8 - Operational Amplifier as A Black Box.pdf" page={17} status="suggested" excerpt={"Design the inverting amplifier for a nominal gain of 4, a gain error of 0.1%, and an input impedance of at least 10 kohm."} client:visible />
+
+> 設計一個反相放大器，標稱增益 4、增益誤差 0.1%，輸入阻抗至少 10 kΩ。
+> :en[Design the inverting amplifier for a nominal gain of 4, a gain error of 0.1%, and an input impedance of at least 10 kΩ.]
+
+![反相放大器：Vin 經 R2 進節點 X，R1 跨在 X 與 Vout 之間，非反相端接地，X 是虛接地](/note-images/ec-week10-ch8/08-inverting-amp-virtual-ground.png)
+
+**和實驗的關係**：Lab 4 實驗二是反相放大器；Lab 5 的反相加法器是同一個骨架多接一路輸入，每一路的輸入阻抗就是自己那顆 10 kΩ，因為節點 X 是虛接地。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$\dfrac{R_1}{R_2} = 4$，運放需要 $A_0 \ge 5000$，取 $R_2 = 10\ \text{k}\Omega$、$R_1 = 40\ \text{k}\Omega$。
+
+**核心觀念**：三個規格各鎖住一個自由度。標稱增益鎖住電阻**比值**，增益誤差鎖住運放的 $A_0$，輸入阻抗鎖住電阻的**絕對值**。順序不能換：前兩個規格只給比值與選件條件，第三個規格才把電阻數值定下來。
+
+**公式**：
+
+- $A_v = -\dfrac{R_1}{R_2}$：理想反相放大器
+- 增益誤差 $= \left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}$：和非反相組態的誤差項相同，因為迴路相同
+- $R_{in} = R_2$：訊號源看進去，$R_2$ 的另一端是虛接地
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：標稱增益 4、增益誤差 $0.1\%$、$R_{in} \ge 10\ \text{k}\Omega$
+
+**計算**：
+
+$$
+\begin{aligned}
+\frac{R_1}{R_2} &= 4 \\
+\left(1+4\right)\frac{1}{A_0} &= 0.1\% \;\Rightarrow\; A_0 = \frac{5}{0.001} = 5000 \\
+R_{in} = R_2 &= 10\ \text{k}\Omega, \qquad R_1 = 4R_2 = 40\ \text{k}\Omega
+\end{aligned}
+$$
+
+**檢查**：$A_0 = 5000$ 時，反相放大器的精確增益是 $\dfrac{-4}{1 + 5/5000} = -3.996$，偏差 $0.1\%$，符合規格。
+
+**總結**：先定比值、再選運放、最後由輸入阻抗定電阻大小。
+
+**陷阱**：
+
+- 誤差項是 $1 + \frac{R_1}{R_2} = 5$，不是 $\frac{R_1}{R_2} = 4$；寫成 4 會算出 $A_0 = 4000$，不夠。
+- 輸入阻抗是 $R_2$（接訊號那顆），不是 $R_1$。題目說「至少」10 kΩ，取最小值 $R_2 = 10\ \text{k}\Omega$，電阻越大雜訊與寄生效應越明顯，沒有理由再加大。
+:::
+
+## Lab 6 BJT 相移振盪器：CH4 與 CH12
+
+Lab 6 的放大器是共射極 BJT，偏壓與增益用 CH4 的公式；振盪條件是 CH12 回授那一章的 Barkhausen 判據。
+
+### Example 4-5：簡單偏壓級的輸出電壓（第 17 頁）
+
+{/* @ai-reference
+id: ex-4-5
+file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
+page: 17
+status: suggested
+excerpt: Example 4-5 Simple stage with biasing: determine the output voltage if IS = 5e-16 A.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={17} status="suggested" excerpt={"Example 4-5 Simple stage with biasing: determine the output voltage if IS = 5e-16 A."} client:visible />
+
+> 基極接 750 mV、集極經 $R_L = 1\ \text{k}\Omega$ 接 3 V。若 $I_S = 5\times10^{-16}\ \text{A}$，求輸出電壓。
+> :en[Simple stage with biasing: determine the output voltage if $I_S = 5\times10^{-16}\ \text{A}$.]
+
+![Example 4-5 電路：基極 750 mV，集極經 RL = 1 kΩ 接 3 V，輸出取集極電壓](/note-images/ec-week4-ch4/09-example-4-5-simple-stage.png)
+
+**和實驗的關係**：Lab 6 的偏壓就是這一題的形狀：$V_C = V_{CC} - I_C R_C$。LTspice 的 $I_C = 0.669$ mA、$R_C = 2$ kΩ，所以 $V_C = 12 - 1.34 = 10.66$ V。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$V_{out} = 1.31\ \text{V}$。
+
+**核心觀念**：先假設主動區，用指數式算 $I_C$，再用 $R_L$ 的壓降算輸出，最後回頭驗證假設。集極電流只看 $V_{BE}$，與集極電壓無關，所以它像定電流源。
+
+**公式**：
+
+- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
+- $V_{out} = V_{CC} - I_C R_L$：$R_L$ 的壓降
+- 主動區判準：$V_{out} > V_B$，B–C 接面逆偏
+- 檢查用：$V_{BE} = V_T\ln\frac{I_C}{I_S}$
+
+**常數**：
+
+- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
+- 題目給定：$V_B = 750\ \text{mV}$、射極接地所以 $V_{BE} = 750\ \text{mV}$、$V_{CC} = 3\ \text{V}$、$R_L = 1\ \text{k}\Omega$、$I_S = 5\times10^{-16}\ \text{A}$
+
+**計算**：基極接 $750\ \text{mV}$、射極接地，所以 $V_{BE} = 750\ \text{mV}$。代入指數式，再扣掉 $R_L$ 的壓降。
+
+$$
+\begin{aligned}
+I_C &= I_S \exp\!\left(\frac{V_{BE}}{V_T}\right) = 5\times10^{-16}\ \text{A}\times \exp\!\left(\frac{750}{26}\right) = 1.69\ \text{mA}\\
+V_{out} &= V_{CC} - I_C R_L = 3\ \text{V} - 1.69\ \text{mA}\times1\ \text{k}\Omega = 1.31\ \text{V}.
+\end{aligned}
+$$
+
+$V_{out} = 1.31\ \text{V} > V_B = 0.75\ \text{V}$，B–C 接面逆偏，假設成立。
+
+**註記**：$I_C$ 多留一位是 $1.685\ \text{mA}$，此時 $V_{out} = 1.315\ \text{V}$。
+
+**檢查**：反過來由電流算電壓：$V_T\ln\frac{I_C}{I_S} = 26\ \text{mV}\times\ln\frac{1.69\times10^{-3}}{5\times10^{-16}} = 750\ \text{mV}$，回到題目的 $V_{BE}$。
+
+**總結**：$I_C$ 由 $V_{BE}$ 決定，$R_L$ 把它變成約 1.7 V 的壓降，輸出留下約 1.3 V。
+
+**陷阱**：算完要回頭驗證主動區假設，否則公式不成立。
+:::
+
+### Example 4-6：$\beta$ 變動時三隻腳的電流範圍（第 23 頁）
+
+{/* @ai-reference
+id: ex-4-6
+file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
+page: 23
+status: suggested
+excerpt: A bipolar transistor having IS = 5e-16 A is biased in the forward active region with VBE = 750 mV. If the current gain varies from 50 to 200 due to manufacturing variations, calculate the minimum and maximum terminal currents of the device.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={23} status="suggested" excerpt={"A bipolar transistor having IS = 5e-16 A is biased in the forward active region with VBE = 750 mV. If the current gain varies from 50 to 200 due to manufacturing variations, calculate the minimum and maximum terminal currents of the device."} client:visible />
+
+> $I_S = 5\times10^{-16}\ \text{A}$ 的電晶體以 $V_{BE} = 750\ \text{mV}$ 偏壓在主動區。若製程使 $\beta$ 在 50 到 200 之間變動，求三隻腳電流的最小與最大值。
+> :en[A bipolar transistor having $I_S = 5\times10^{-16}\ \text{A}$ is biased in the forward active region with $V_{BE} = 750\ \text{mV}$. If the current gain varies from 50 to 200 due to manufacturing variations, calculate the minimum and maximum terminal currents of the device.]
+
+**和實驗的關係**：Lab 6 的振幅對 $\beta$ 很敏感。LTspice 把 2N2222 的 $\beta$ 從 100 掃到 300，集極 $V_{pp}$ 從 0.82 V 變成 2.59 V；實測的 2.27 V 比 $\beta = 200$ 的預報小 7%，$\beta$ 個體差是可能原因之一。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：
+
+| 電流 | 最小 | 最大 |
+| --- | --- | --- |
+| $I_C$ | $1.685\ \text{mA}$ | $1.685\ \text{mA}$（不變） |
+| $I_B$ | $8.43\ \mu\text{A}$ | $33.7\ \mu\text{A}$ |
+| $I_E$ | $1.69\ \text{mA}$ | $1.719\ \text{mA}$ |
+
+**核心觀念**：$V_{BE}$ 已固定，$I_C$ 由指數式決定，公式裡沒有 $\beta$。$\beta$ 只影響基極要多抽多少電流。
+
+**公式**：
+
+- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區，題目已給定
+- $I_B = \frac{I_C}{\beta}$
+- $I_E = \left(1 + \frac{1}{\beta}\right)I_C$
+- 檢查用：$I_E = I_C + I_B$
+
+**常數**：
+
+- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
+- 題目給定：$I_S = 5\times10^{-16}\ \text{A}$、$V_{BE} = 750\ \text{mV}$、$50 \le \beta \le 200$
+
+**計算**：先算不含 $\beta$ 的 $I_C$，再把 $\beta$ 的兩端代入。$\beta$ 越大，$I_B$ 與 $I_E$ 都越小。
+
+$$
+\begin{aligned}
+I_C &= 5\times10^{-16}\times \exp\!\left(\frac{750}{26}\right) = 1.685\ \text{mA}\\
+\frac{I_C}{200} < I_B &< \frac{I_C}{50} \;\Rightarrow\; 8.43\ \mu\text{A} < I_B < 33.7\ \mu\text{A}\\
+I_C\left(1 + \tfrac{1}{200}\right) < I_E &< I_C\left(1 + \tfrac{1}{50}\right) \;\Rightarrow\; 1.69\ \text{mA} < I_E < 1.719\ \text{mA}.
+\end{aligned}
+$$
+
+**註記**：下限多留一位是 $1.694\ \text{mA}$。
+
+**檢查**：改用 $I_E = I_C + I_B$ 算：$1.6854 + 0.0084 = 1.694\ \text{mA} \approx 1.69\ \text{mA}$，$1.6854 + 0.0337 = 1.719\ \text{mA}$，和上面相同。
+
+**總結**：$\beta$ 變四倍，$I_C$ 不動，$I_E$ 只差約 1.5%，只有 $I_B$ 差四倍。
+
+**陷阱**：把 $I_C = \beta I_B$ 讀成「$I_C$ 跟著 $\beta$ 跑」，那只在用電流源驅動基極時成立。
+:::
+
+### Example 4-7：驗證主動區與集極電阻上限（第 25–27 頁）
+
+{/* @ai-reference
+id: ex-4-7
+file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
+page: 25
+status: suggested
+excerpt: Consider the circuit shown in below, where IS,Q1 = 5e-17 A and VBE = 800 mV. Assume β = 100. (a) Determine the transistor terminal currents and voltages and verify that the device indeed operates in the active mode, (b) Determine the maximum value of RC that permits operation in the active mode.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={25} status="suggested" excerpt={"Consider the circuit shown in below, where IS,Q1 = 5e-17 A and VBE = 800 mV. Assume beta = 100. (a) Determine the transistor terminal currents and voltages and verify that the device indeed operates in the active mode, (b) Determine the maximum value of RC that permits operation in the active mode."} client:visible />
+
+> 圖中 $I_{S} = 5\times10^{-17}\ \text{A}$、$V_{BE} = 800\ \text{mV}$、$\beta = 100$、$R_C = 500\ \Omega$、$V_{CC} = 2\ \text{V}$。(a) 求端電流與電壓並驗證在主動區；(b) 求能維持主動區的最大 $R_C$。
+> :en[Consider the circuit shown below, where $I_{S,Q1} = 5\times10^{-17}\ \text{A}$ and $V_{BE} = 800\ \text{mV}$. Assume $\beta = 100$. (a) Determine the transistor terminal currents and voltages and verify that the device indeed operates in the active mode. (b) Determine the maximum value of $R_C$ that permits operation in the active mode.]
+
+![Example 4-7：(a) 基極 VBE、集極經 RC = 500 Ω 接 VCC = 2 V；(b) VX 隨 RC 線性下降，RC = 1041 Ω 時降到 0.8 V](/note-images/ec-week4-ch4/13-example-4-7-circuit-and-vx-vs-rc.png)
+
+**和實驗的關係**：Lab 6 也要先確認電晶體在主動區才會振。LTspice 的 $V_{CE} = 10.66 - 0.672 = 9.99$ V，遠大於飽和的門檻；$R_B$ 換成 33 kΩ 讓 $I_C$ 變大時，$V_C$ 被拉低、波形開始削平，就是這一題 (b) 說的上限。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) $I_C = 1.153\ \text{mA}$、$I_B = 11.53\ \mu\text{A}$、$I_E = 1.165\ \text{mA}$、$V_X = 1.424\ \text{V}$，在主動區。(b) $R_{C,max} = 1041\ \Omega$。
+
+**核心觀念**：$R_C$ 越大，壓降越大，集極電壓 $V_X$ 越低。$V_X$ 降到基極電壓時，B–C 接面不再逆偏，這就是主動區的邊緣，所以 $R_C$ 有上限。
+
+**公式**：
+
+- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
+- $I_B = \frac{I_C}{\beta}$、$I_E = I_C + I_B$
+- $V_X = V_{CC} - I_C R_C$：集極電壓
+- $V_{CB} = V_X - V_B \ge 0$：主動區判準
+- $R_{C,max} = \frac{V_{CC} - V_{BE}}{I_C}$：令 $V_X = V_B = V_{BE}$ 反解
+
+**常數**：
+
+- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
+- 題目給定：$I_S = 5\times10^{-17}\ \text{A}$、$V_{BE} = 800\ \text{mV}$、$\beta = 100$、$R_C = 500\ \Omega$、$V_{CC} = 2\ \text{V}$
+
+**計算**：(a) 由指數式得 $I_C$，再得 $I_B$、$I_E$，用 $R_C$ 的壓降算 $V_X$，和 $V_B$ 比較。(b) 令 $V_X = V_{BE}$，反解 $R_C$。
+
+$$
+\begin{aligned}
+I_C &= 5\times10^{-17}\times\exp\frac{800}{26} = 1.153\ \text{mA}\\
+I_B &= \frac{I_C}{\beta} = 11.53\ \mu\text{A},\qquad I_E = I_C + I_B = 1.165\ \text{mA}\\
+V_X &= V_{CC} - I_C R_C = 2 - 1.153\ \text{mA}\times500\ \Omega = 1.424\ \text{V}\\
+V_{CB} &= V_X - V_B = 1.424 - 0.8 = 0.624\ \text{V} > 0 \;\Rightarrow\; \text{B–C 逆偏，主動區}\\
+\text{(b)}\quad R_{C,max} &= \frac{V_{CC} - V_{BE}}{I_C} = \frac{2 - 0.8}{1.153\ \text{mA}} = 1041\ \Omega .
+\end{aligned}
+$$
+
+**註記**：$I_C$ 不先捨入時 $V_X = 1.423\ \text{V}$，差在末位。
+
+**檢查**：把 $R_C = 1041\ \Omega$ 代回：$V_X = 2 - 1.153\ \text{mA}\times1041\ \Omega = 0.800\ \text{V}$，正好等於 $V_B$，是主動區的邊緣。
+
+**總結**：$R_C = 500\ \Omega$ 時在主動區，而且還有餘裕；$R_C$ 超過 $1041\ \Omega$，電晶體就離開主動區。
+
+**陷阱**：$R_C$ 越大集極電壓越低，不是越高。
+:::
+
+### Example 4-10：麥克風訊號的小訊號參數（第 38–39 頁）
+
+{/* @ai-reference
+id: ex-4-10
+file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
+page: 38
+status: suggested
+excerpt: Consider the circuit shown below, where v1 represents the signal generated by a microphone, IS = 3e-16 A, β = 100, and Q1 operates in the active mode. (a) If v1 = 0, determine the small-signal parameters. (b) If the microphone generates a 1-mV signal, how much change is observed in the collector and base currents?
+*/}
+<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={38} status="suggested" excerpt={"Consider the circuit shown below, where v1 represents the signal generated by a microphone, IS = 3e-16 A, beta = 100, and Q1 operates in the active mode. (a) If v1 = 0, determine the small-signal parameters. (b) If the microphone generates a 1-mV signal, how much change is observed in the collector and base currents?"} client:visible />
+
+> 圖中 $v_1$ 是麥克風訊號，$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$，$Q_1$ 在主動區。(a) $v_1 = 0$ 時求小訊號參數；(b) 麥克風產生 1 mV 時，集極與基極電流各變多少？
+> :en[Consider the circuit shown below, where $v_1$ represents the signal generated by a microphone, $I_S = 3\times10^{-16}\ \text{A}$, $\beta = 100$, and $Q_1$ operates in the active mode. (a) If $v_1 = 0$, determine the small-signal parameters. (b) If the microphone generates a 1-mV signal, how much change is observed in the collector and base currents?]
+
+![Example 4-10：(a) 麥克風 v1 串在 800 mV 偏壓上、集極接 VCC = 1.8 V；(b) 小訊號模型 rπ 與 gm·vπ](/note-images/ec-week4-ch4/23-example-4-10-circuit-and-model.png)
+
+**和實驗的關係**：Lab 6 的 $I_C = 0.669$ mA，$g_m = I_C/V_T = 25.7$ mS；$\beta = 200$ 時 $r_\pi = \beta/g_m \approx 7.8$ kΩ。這個 $r_\pi$ 就並在 RC 階梯的第三級上，所以第三級的對地電阻要故意做得比較大。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) $I_C = 6.92\ \text{mA}$、$g_m = \frac{1}{3.75\ \Omega}$、$r_\pi = 375\ \Omega$。(b) $\Delta I_C = 0.267\ \text{mA}$、$\Delta I_B = 2.67\ \mu\text{A}$。
+
+**核心觀念**：先用大訊號模型算偏壓電流，再換算小訊號參數。跨導（transconductance）$g_m$ 是 $I_C$ 對 $V_{BE}$ 的切線斜率，$r_\pi$ 是基極看進去的小訊號電阻。
+
+**公式**：
+
+- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
+- $g_m = \frac{I_C}{V_T}$：跨導
+- $r_\pi = \frac{\beta}{g_m}$
+- $\Delta I_C = g_m v_1$、$\Delta I_B = \frac{v_1}{r_\pi}$：前提是 $v_1 \ll V_T$，這題 $1\ \text{mV} \ll 26\ \text{mV}$ 成立
+- 檢查用：$\Delta I_B = \frac{\Delta I_C}{\beta}$
+
+**常數**：
+
+- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
+- 題目給定：$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$、$v_1 = 1\ \text{mV}$
+- 圖中給定：$v_1 = 0$ 時 $V_{BE} = 800\ \text{mV}$
+
+**計算**：$v_1 = 0$ 時 $V_{BE} = 800\ \text{mV}$，先得偏壓電流與小訊號參數，再代入 $1\ \text{mV}$ 的訊號。
+
+$$
+\begin{aligned}
+I_C &= 3\times10^{-16}\times\exp\frac{800}{26} = 6.92\ \text{mA}\\
+g_m &= \frac{6.92\ \text{mA}}{26\ \text{mV}} = \frac{1}{3.75\ \Omega},\qquad r_\pi = \frac{\beta}{g_m} = 100\times3.75 = 375\ \Omega\\
+\Delta I_C &= g_m v_1 = \frac{1}{3.75\ \Omega}\times1\ \text{mV} = 0.267\ \text{mA},\qquad \Delta I_B = \frac{v_1}{r_\pi} = \frac{1\ \text{mV}}{375\ \Omega} = 2.67\ \mu\text{A}.
+\end{aligned}
+$$
+
+**註記**：$\frac{26}{6.92} = 3.757$，講義截成 $3.75$。四捨五入成 $3.76$ 時是 $g_m = 266\ \text{mS}$、$r_\pi = 376\ \Omega$、$\Delta I_C = 0.266\ \text{mA}$、$\Delta I_B = 2.66\ \mu\text{A}$，差 0.3%。
+
+**檢查**：改用 $\Delta I_B = \frac{\Delta I_C}{\beta} = \frac{0.267\ \text{mA}}{100} = 2.67\ \mu\text{A}$，和用 $r_\pi$ 算的相同。
+
+**總結**：1 mV 的麥克風訊號，讓集極電流變動約 0.27 mA，基極電流變動約 2.7 µA。
+
+**陷阱**：小訊號參數一定要用偏壓電流 $I_C$ 算，不是用訊號造成的 $\Delta I_C$ 算。
+:::
+
+### Example 4-11：加上集極電阻後的電壓增益（第 40–41 頁）
+
+{/* @ai-reference
+id: ex-4-11
+file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
+page: 40
+status: suggested
+excerpt: Consider the circuit shown below, where resistor Rc converts the collector current to a voltage. (a) Verify that the transistor (IS = 3e-16 A and β = 100) operates in the active mode. (b) Determine the output signal level if the microphone produces a 1-mV signal.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={40} status="suggested" excerpt={"Consider the circuit shown below, where resistor Rc converts the collector current to a voltage. (a) Verify that the transistor (IS = 3e-16 A and beta = 100) operates in the active mode. (b) Determine the output signal level if the microphone produces a 1-mV signal."} client:visible />
+
+> 圖中 $R_C = 100\ \Omega$ 把集極電流變成電壓，$V_{CC} = 1.8\ \text{V}$。(a) 驗證電晶體（$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$）在主動區；(b) 麥克風產生 1 mV 時輸出訊號多大？
+> :en[Consider the circuit shown below, where resistor $R_C$ converts the collector current to a voltage. (a) Verify that the transistor ($I_S = 3\times10^{-16}\ \text{A}$ and $\beta = 100$) operates in the active mode. (b) Determine the output signal level if the microphone produces a 1-mV signal.]
+
+![Example 4-11 電路：v1 串在 800 mV 偏壓上，集極經 RC = 100 Ω 接 VCC = 1.8 V](/note-images/ec-week4-ch4/24-example-4-11-circuit.png)
+
+![Example 4-11 的小訊號等效電路：v1 跨在 rπ 上，受控源 gm·vπ 流過 RC，VCC 接地](/note-images/ec-week4-ch4/25-example-4-11-small-signal-circuit.png)
+
+**和實驗的關係**：Lab 6 的放大器就是這一題的 $A_V = -g_m R_C$。$g_m R_C = 25.7\ \text{mS}\times 2\ \text{k}\Omega \approx 51$，扣掉 RC 階梯並在集極上的負載，LTspice 算出實際只有 26 倍，剛好夠補回階梯的衰減。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) $V_{out} = 1.108\ \text{V} > 0.8\ \text{V}$，在主動區。(b) $v_{out} = -26.7\ \text{mV}$，增益 $A_V = -26.7$。
+
+**核心觀念**：$R_C$ 把集極電流的變動轉成電壓變動。負號表示反相：基極升高，集極電流變大，$R_C$ 壓降變大，集極電壓下降。
+
+**公式**：
+
+- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
+- $V_{out} = V_{CC} - R_C I_C$：集極電壓
+- 主動區判準：$V_{out} > V_B$
+- $g_m = \frac{I_C}{V_T}$：跨導
+- $v_{out} = -R_C\,\Delta I_C = -g_m R_C v_1$：前提是主動區，所以 (a) 要先驗證
+- $A_V = \frac{v_{out}}{v_1} = -g_m R_C$
+- 檢查用：$g_m R_C = \frac{I_C R_C}{V_T}$
+
+**常數**：
+
+- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
+- 題目給定：$R_C = 100\ \Omega$、$V_{CC} = 1.8\ \text{V}$、$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$、$v_1 = 1\ \text{mV}$
+- 沿用 Example 4-10：$V_{BE} = V_B = 800\ \text{mV}$、$I_C = 6.92\ \text{mA}$、$g_m = \frac{1}{3.75\ \Omega}$
+
+**計算**：偏壓電流和 Example 4-10 相同。(a) 算集極電壓，和基極比較。(b) 用 $g_m$ 把訊號換成電流，再乘 $R_C$。
+
+$$
+\begin{aligned}
+V_{out} &= 1.8 - 100\times6.92\times10^{-3} = 1.108\ \text{V} > 0.8\ \text{V} \;\Rightarrow\; \text{主動區}\\
+\Delta I_C &= g_m v_1 = \frac{1}{3.75\ \Omega}\times1\ \text{mV} = 0.267\ \text{mA}\\
+v_{out} &= -R_C\,\Delta I_C = -100\ \Omega\times0.267\ \text{mA} = -26.7\ \text{mV}\\
+A_V &= \frac{v_{out}}{v_1} = -26.7 .
+\end{aligned}
+$$
+
+**註記**：不截位時增益是 $-26.6$，來由見 Example 4-10 的註記。
+
+**檢查**：$g_m R_C = \frac{I_C R_C}{V_T}$，所以增益大小等於 $R_C$ 的直流壓降除以 $V_T$：$\frac{0.692\ \text{V}}{0.026\ \text{V}} = 26.6$，和 $26.7$ 差 0.4%，來自講義把 $3.757$ 截成 $3.75$。
+
+**總結**：1 mV 的輸入變成約 27 mV 的反相輸出，增益由 $R_C$ 的直流壓降決定。
+
+**陷阱**：$R_C$ 不能為了增益無限加大。加倍成 200 Ω 時 $V_{out} = 0.416\ \text{V} < 0.8\ \text{V}$，電晶體進入飽和區，公式失效。
+:::
+
+### Example 12-37：三極點系統會不會振盪（第 56 頁）
+
+{/* @ai-reference
+id: ex-12-37
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 56
+status: suggested
+excerpt: Example 12-37: Oscillation. A three-pole feedback system exhibits the frequency response depicted in Fig. 12.67. Does this system oscillate?
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={56} status="suggested" excerpt={"Example 12-37: Oscillation. A three-pole feedback system exhibits the frequency response depicted in Fig. 12.67. Does this system oscillate?"} client:visible />
+
+> 一個三極點回授系統的頻率響應如圖 12.67。這個系統會振盪嗎？
+> :en[A three-pole feedback system exhibits the frequency response depicted in Fig. 12.67. Does this system oscillate?]
+
+![Example 12-37：三極點系統的 Bode 圖，相位在 ω1 處通過 −180°，而該頻率上的 20log|KH| 仍大於 0 dB](/note-images/ec-week11-ch12/41-example-oscillation.png)
+
+**和實驗的關係**：Lab 6 是刻意把這件事做出來。共射極放大器反相 $180°$，三級 RC 在 $f_0$ 再轉 $180°$，迴路增益大於 1（放大器約 26 倍、階梯衰減約 1/26），所以電路不需要輸入就自己振。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：會振盪。在相位等於 $-180°$ 的那個頻率 $\omega_1$，迴路增益仍大於 1，而且超過振盪所需的最低條件。
+
+**核心觀念**：負回授的加法點本身是減號，迴路再多轉 $180°$，減號就變成加號，訊號每繞一圈被同相疊加一次。這時只要那個頻率的迴路增益 $\ge 1$，振幅就會一圈一圈長大。判斷方法是在 Bode 圖上找相位穿越 $-180°$ 的頻率，看那裡的增益在 0 dB 之上還是之下。
+
+**公式**：
+
+- Barkhausen 判據（負回授寫法）：$|KH(j\omega_1)| \ge 1$ 且 $\angle KH(j\omega_1) = -180°$
+- 判準：在 $\angle KH = -180°$ 處，$|KH| \ge 1$ 不穩定，$|KH| < 1$ 穩定
+
+**常數**：無
+
+**計算**：從圖讀：相位曲線在 $\omega_1$ 通過 $-180°$；同一個頻率上，$20\log|KH|$ 還在 0 dB 之上，即 $|KH(j\omega_1)| > 1$。兩個條件都成立，所以會振盪。
+
+**檢查**：每個極點最多貢獻 $-90°$，三極點最多到 $-270°$，相位一定會在有限頻率穿越 $-180°$；兩極點系統最多 $-180°$，而且只有在 $\omega \to \infty$ 才到達，那時增益已經趨近 0，所以兩極點系統不會振盪（講義第 57 頁的問題）。
+
+**總結**：相位到 $-180°$ 時增益還在 0 dB 以上，這個系統一定振盪。
+
+**陷阱**：
+
+- 不需要在同一個頻率**剛好** $|KH| = 1$；增益大於 1 照樣振盪，振幅會長大到被電路的非線性擋住為止（Lab 6 講義問題 3 的答案）。
+- 正回授寫成 $A\beta = 1$、相位 $0°$；負回授寫成 $KH = -1$、相位 $-180°$。兩種寫法是同一件事，差的負號就是加法點的減號。
+:::
+
+### Example 12-38：三級放大器要穩定的條件（第 60–61 頁）
+
+{/* @ai-reference
+id: ex-12-38
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 60
+status: suggested
+excerpt: We wish to apply negative feedback with K = 1 around the three-stage amplifier. Neglecting other capacitances and assuming identical stages, (a) plot the frequency response of the circuit and (b) determine the condition for stability. Assume lambda = 0.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={60} status="suggested" excerpt={"We wish to apply negative feedback with K = 1 around the three-stage amplifier. Neglecting other capacitances and assuming identical stages, (a) plot the frequency response of the circuit and (b) determine the condition for stability. Assume lambda = 0."} client:visible />
+
+> 對圖 12.69(a) 的三級放大器加上 $K = 1$ 的負回授。忽略其他電容、假設三級完全相同，(a) 畫出電路的頻率響應；(b) 求穩定條件。假設 $\lambda = 0$。
+> :en[We wish to apply negative feedback with $K = 1$ around the three-stage amplifier shown in Fig. 12.69(a). Neglecting other capacitances and assuming identical stages, (a) plot the frequency response of the circuit and (b) determine the condition for stability. Assume $\lambda = 0$.]
+
+![Example 12-38：三級共源放大器，三級共用同樣的 RD 與 C1，單位回授 K = 1](/note-images/ec-week11-ch12/45-three-stage-amp.png)
+
+![Example 12-38 的解：(b) 三重極點的振幅響應（−60 dB/dec）與相位響應（−135°、−270°）；(c) 以 |H(ωPX)| < 1 作為穩定條件的圖解](/note-images/ec-week11-ch12/46-three-stage-bode.png)
+
+**和實驗的關係**：Lab 6 的三級 RC 也是三段相同的 $R$、$C$ 串起來，但目標相反。這題要**避免**振盪，所以每級增益要小於 2；Lab 6 要**刻意**振盪，所以放大器要補回階梯的衰減。兩者的數字不同，是因為這題三級之間有電晶體隔開、互不負載，Lab 6 的 RC 階梯一級拉一級，才會在 $f_0$ 衰減到 $1/29$ 而不是 $1/8$。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) 三重極點 $\omega_p = \dfrac{1}{R_D C_1}$，直流增益 $(g_m R_D)^3$；超過 $\omega_p$ 後振幅以 $-60$ dB/dec 下降，相位在 $\omega_p$ 為 $-135°$、高頻趨近 $-270°$。(b) $g_m R_D < 2$。
+
+**核心觀念**：三個相同極點在同一個頻率各貢獻三分之一的相位，所以相位到 $-180°$ 時每個極點剛好 $-60°$。穩定條件是在那個頻率 $|KH| < 1$；$K = 1$，所以只看 $|H|$。
+
+**公式**：
+
+- 每一級：$\dfrac{-g_m R_D}{1 + s/\omega_p}$，$\omega_p = \dfrac{1}{R_D C_1}$
+- 三級串接的振幅 $|H(j\omega)| = \dfrac{(g_m R_D)^3}{\left(\sqrt{1 + (\omega/\omega_p)^2}\right)^3}$
+- 極點相位 $\angle H = -3\arctan\dfrac{\omega}{\omega_p}$
+- 穩定條件：$|H(\omega_{PX})| < 1$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$K = 1$、三級相同、$\lambda = 0$（$r_o = \infty$）
+
+**計算**：先找相位交越頻率，再代回振幅。
+
+$$
+\begin{aligned}
+-3\arctan\frac{\omega_{PX}}{\omega_p} &= -180° \;\Rightarrow\; \arctan\frac{\omega_{PX}}{\omega_p} = 60° \;\Rightarrow\; \omega_{PX} = \sqrt{3}\,\omega_p \\
+|H(\omega_{PX})| &= \frac{(g_m R_D)^3}{\left(\sqrt{1+3}\right)^3} = \frac{(g_m R_D)^3}{8} < 1 \\
+g_m R_D &< 2
+\end{aligned}
+$$
+
+**檢查**：在 $\omega = \omega_p$ 時每個極點 $-45°$，三個合計 $-135°$，和講義圖上的標示一致。
+
+**總結**：每一級的增益不能超過 2 倍，這個限制非常苛刻，所以多級放大器需要頻率補償。
+
+**陷阱**：
+
+- $\omega_{PX} = \sqrt{3}\,\omega_p$ 時，$\sqrt{1 + (\omega/\omega_p)^2} = \sqrt{4} = 2$，三次方是 8，不是 $3\sqrt{3}$。
+- 要的是 $g_m R_D < 2$（每一級），不是 $(g_m R_D)^3 < 2$。
+:::
+
+## 考前速記：Lab 3–6 用到的公式
+
+| 章 | 公式 | 用在哪幾題 |
+| --- | --- | --- |
+| 4 | $I_C = I_S \exp\!\left(\frac{V_{BE}}{V_T}\right)$、$I_B = \dfrac{I_C}{\beta}$、$I_E = \left(1 + \dfrac{1}{\beta}\right)I_C$ | 4-5、4-6、4-7 |
+| 4 | 軟飽和 $V_{CC} \ge I_C R_C + (V_{BE} - 400\ \text{mV})$ | 4-7 |
+| 4 | $g_m = \dfrac{I_C}{V_T}$、$r_\pi = \dfrac{\beta}{g_m}$、$A_V = -g_m R_C$ | 4-10、4-11 |
+| 6 | $I_D = \dfrac{1}{2}\mu_n C_{ox}\dfrac{W}{L}(V_{GS}-V_{TH})^2$；飽和區 $V_{GS} > V_{TH}$ 且 $V_{GD} < V_{TH}$；$g_m = \dfrac{2I_D}{V_{GS}-V_{TH}}$ | 6-6 |
+| 8 | 非反相 $A_v = 1+\dfrac{R_1}{R_2}$；反相 $A_v = -\dfrac{R_1}{R_2}$、$R_{in} = R_2$；增益誤差 $\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{A_0}$ | 8-3、8-4 |
+| 12 | 振盪：$\angle KH = -180°$ 處 $\lvert KH \rvert \ge 1$；三重極點 $\omega_{PX} = \sqrt{3}\,\omega_p$、$\lvert H(\omega_{PX}) \rvert = \dfrac{(g_m R_D)^3}{8}$ | 12-37、12-38 |
+
+速算：$V_T = 26\ \text{mV}$；$V_T\ln 10 = 60\ \text{mV}$（電流每 10 倍，$V_{BE}$ 多 60 mV）；電壓增益的 dB 用 $20\log_{10}$。
+
+## 附錄：期中範圍的講義例題
+
+期中範圍（CH1–CH3 與 CH4 其他題目）共 33 題，期末不考，原文照舊保留在下面，方便查舊連結與複習。CH4 的 PNP 一節（4.6，Example 4-17、4-18、4-20）教授沒有教，原本就不收。
+
+::::note{collapsible title="展開期中範圍的 33 道例題與當時的公式速記"}
 
 ## CH1：微電子學導論
 
@@ -1414,7 +2009,7 @@ $$
 **陷阱**：齊納的 $r_{D2}$ 是題目給的 5 Ω，不要再用 $\frac{V_T}{I}$ 算。
 :::
 
-## CH4：BJT 雙極性電晶體
+## CH4：BJT 雙極性電晶體（期中範圍）
 
 ### Example 4-3：集極電流差十倍，$V_{BE}$ 差多少（第 14 頁）
 
@@ -1512,170 +2107,6 @@ $$
 **陷阱**：面積小的那顆 $I_S$ 小，同樣電流要更高的 $V_{BE}$，方向別反。
 :::
 
-### Example 4-5：簡單偏壓級的輸出電壓（第 17 頁）
-
-{/* @ai-reference
-id: ex-4-5
-file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
-page: 17
-status: suggested
-excerpt: Example 4-5 Simple stage with biasing: determine the output voltage if IS = 5e-16 A.
-*/}
-<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={17} status="suggested" excerpt={"Example 4-5 Simple stage with biasing: determine the output voltage if IS = 5e-16 A."} client:visible />
-
-> 基極接 750 mV、集極經 $R_L = 1\ \text{k}\Omega$ 接 3 V。若 $I_S = 5\times10^{-16}\ \text{A}$，求輸出電壓。
-> :en[Simple stage with biasing: determine the output voltage if $I_S = 5\times10^{-16}\ \text{A}$.]
-
-![Example 4-5 電路：基極 750 mV，集極經 RL = 1 kΩ 接 3 V，輸出取集極電壓](/note-images/ec-week4-ch4/09-example-4-5-simple-stage.png)
-
-:::tip{collapsible open title="答案與詳解"}
-**答案**：$V_{out} = 1.31\ \text{V}$。
-
-**核心觀念**：先假設主動區，用指數式算 $I_C$，再用 $R_L$ 的壓降算輸出，最後回頭驗證假設。集極電流只看 $V_{BE}$，與集極電壓無關，所以它像定電流源。
-
-**公式**：
-
-- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
-- $V_{out} = V_{CC} - I_C R_L$：$R_L$ 的壓降
-- 主動區判準：$V_{out} > V_B$，B–C 接面逆偏
-- 檢查用：$V_{BE} = V_T\ln\frac{I_C}{I_S}$
-
-**常數**：
-
-- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
-- 題目給定：$V_B = 750\ \text{mV}$、射極接地所以 $V_{BE} = 750\ \text{mV}$、$V_{CC} = 3\ \text{V}$、$R_L = 1\ \text{k}\Omega$、$I_S = 5\times10^{-16}\ \text{A}$
-
-**計算**：基極接 $750\ \text{mV}$、射極接地，所以 $V_{BE} = 750\ \text{mV}$。代入指數式，再扣掉 $R_L$ 的壓降。
-
-$$
-\begin{aligned}
-I_C &= I_S \exp\!\left(\frac{V_{BE}}{V_T}\right) = 5\times10^{-16}\ \text{A}\times \exp\!\left(\frac{750}{26}\right) = 1.69\ \text{mA}\\
-V_{out} &= V_{CC} - I_C R_L = 3\ \text{V} - 1.69\ \text{mA}\times1\ \text{k}\Omega = 1.31\ \text{V}.
-\end{aligned}
-$$
-
-$V_{out} = 1.31\ \text{V} > V_B = 0.75\ \text{V}$，B–C 接面逆偏，假設成立。
-
-**註記**：$I_C$ 多留一位是 $1.685\ \text{mA}$，此時 $V_{out} = 1.315\ \text{V}$。
-
-**檢查**：反過來由電流算電壓：$V_T\ln\frac{I_C}{I_S} = 26\ \text{mV}\times\ln\frac{1.69\times10^{-3}}{5\times10^{-16}} = 750\ \text{mV}$，回到題目的 $V_{BE}$。
-
-**總結**：$I_C$ 由 $V_{BE}$ 決定，$R_L$ 把它變成約 1.7 V 的壓降，輸出留下約 1.3 V。
-
-**陷阱**：算完要回頭驗證主動區假設，否則公式不成立。
-:::
-
-### Example 4-6：$\beta$ 變動時三隻腳的電流範圍（第 23 頁）
-
-{/* @ai-reference
-id: ex-4-6
-file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
-page: 23
-status: suggested
-excerpt: A bipolar transistor having IS = 5e-16 A is biased in the forward active region with VBE = 750 mV. If the current gain varies from 50 to 200 due to manufacturing variations, calculate the minimum and maximum terminal currents of the device.
-*/}
-<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={23} status="suggested" excerpt={"A bipolar transistor having IS = 5e-16 A is biased in the forward active region with VBE = 750 mV. If the current gain varies from 50 to 200 due to manufacturing variations, calculate the minimum and maximum terminal currents of the device."} client:visible />
-
-> $I_S = 5\times10^{-16}\ \text{A}$ 的電晶體以 $V_{BE} = 750\ \text{mV}$ 偏壓在主動區。若製程使 $\beta$ 在 50 到 200 之間變動，求三隻腳電流的最小與最大值。
-> :en[A bipolar transistor having $I_S = 5\times10^{-16}\ \text{A}$ is biased in the forward active region with $V_{BE} = 750\ \text{mV}$. If the current gain varies from 50 to 200 due to manufacturing variations, calculate the minimum and maximum terminal currents of the device.]
-
-:::tip{collapsible open title="答案與詳解"}
-**答案**：
-
-| 電流 | 最小 | 最大 |
-| --- | --- | --- |
-| $I_C$ | $1.685\ \text{mA}$ | $1.685\ \text{mA}$（不變） |
-| $I_B$ | $8.43\ \mu\text{A}$ | $33.7\ \mu\text{A}$ |
-| $I_E$ | $1.69\ \text{mA}$ | $1.719\ \text{mA}$ |
-
-**核心觀念**：$V_{BE}$ 已固定，$I_C$ 由指數式決定，公式裡沒有 $\beta$。$\beta$ 只影響基極要多抽多少電流。
-
-**公式**：
-
-- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區，題目已給定
-- $I_B = \frac{I_C}{\beta}$
-- $I_E = \left(1 + \frac{1}{\beta}\right)I_C$
-- 檢查用：$I_E = I_C + I_B$
-
-**常數**：
-
-- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
-- 題目給定：$I_S = 5\times10^{-16}\ \text{A}$、$V_{BE} = 750\ \text{mV}$、$50 \le \beta \le 200$
-
-**計算**：先算不含 $\beta$ 的 $I_C$，再把 $\beta$ 的兩端代入。$\beta$ 越大，$I_B$ 與 $I_E$ 都越小。
-
-$$
-\begin{aligned}
-I_C &= 5\times10^{-16}\times \exp\!\left(\frac{750}{26}\right) = 1.685\ \text{mA}\\
-\frac{I_C}{200} < I_B &< \frac{I_C}{50} \;\Rightarrow\; 8.43\ \mu\text{A} < I_B < 33.7\ \mu\text{A}\\
-I_C\left(1 + \tfrac{1}{200}\right) < I_E &< I_C\left(1 + \tfrac{1}{50}\right) \;\Rightarrow\; 1.69\ \text{mA} < I_E < 1.719\ \text{mA}.
-\end{aligned}
-$$
-
-**註記**：下限多留一位是 $1.694\ \text{mA}$。
-
-**檢查**：改用 $I_E = I_C + I_B$ 算：$1.6854 + 0.0084 = 1.694\ \text{mA} \approx 1.69\ \text{mA}$，$1.6854 + 0.0337 = 1.719\ \text{mA}$，和上面相同。
-
-**總結**：$\beta$ 變四倍，$I_C$ 不動，$I_E$ 只差約 1.5%，只有 $I_B$ 差四倍。
-
-**陷阱**：把 $I_C = \beta I_B$ 讀成「$I_C$ 跟著 $\beta$ 跑」，那只在用電流源驅動基極時成立。
-:::
-
-### Example 4-7：驗證主動區與集極電阻上限（第 25–27 頁）
-
-{/* @ai-reference
-id: ex-4-7
-file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
-page: 25
-status: suggested
-excerpt: Consider the circuit shown in below, where IS,Q1 = 5e-17 A and VBE = 800 mV. Assume β = 100. (a) Determine the transistor terminal currents and voltages and verify that the device indeed operates in the active mode, (b) Determine the maximum value of RC that permits operation in the active mode.
-*/}
-<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={25} status="suggested" excerpt={"Consider the circuit shown in below, where IS,Q1 = 5e-17 A and VBE = 800 mV. Assume beta = 100. (a) Determine the transistor terminal currents and voltages and verify that the device indeed operates in the active mode, (b) Determine the maximum value of RC that permits operation in the active mode."} client:visible />
-
-> 圖中 $I_{S} = 5\times10^{-17}\ \text{A}$、$V_{BE} = 800\ \text{mV}$、$\beta = 100$、$R_C = 500\ \Omega$、$V_{CC} = 2\ \text{V}$。(a) 求端電流與電壓並驗證在主動區；(b) 求能維持主動區的最大 $R_C$。
-> :en[Consider the circuit shown below, where $I_{S,Q1} = 5\times10^{-17}\ \text{A}$ and $V_{BE} = 800\ \text{mV}$. Assume $\beta = 100$. (a) Determine the transistor terminal currents and voltages and verify that the device indeed operates in the active mode. (b) Determine the maximum value of $R_C$ that permits operation in the active mode.]
-
-![Example 4-7：(a) 基極 VBE、集極經 RC = 500 Ω 接 VCC = 2 V；(b) VX 隨 RC 線性下降，RC = 1041 Ω 時降到 0.8 V](/note-images/ec-week4-ch4/13-example-4-7-circuit-and-vx-vs-rc.png)
-
-:::tip{collapsible open title="答案與詳解"}
-**答案**：(a) $I_C = 1.153\ \text{mA}$、$I_B = 11.53\ \mu\text{A}$、$I_E = 1.165\ \text{mA}$、$V_X = 1.424\ \text{V}$，在主動區。(b) $R_{C,max} = 1041\ \Omega$。
-
-**核心觀念**：$R_C$ 越大，壓降越大，集極電壓 $V_X$ 越低。$V_X$ 降到基極電壓時，B–C 接面不再逆偏，這就是主動區的邊緣，所以 $R_C$ 有上限。
-
-**公式**：
-
-- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
-- $I_B = \frac{I_C}{\beta}$、$I_E = I_C + I_B$
-- $V_X = V_{CC} - I_C R_C$：集極電壓
-- $V_{CB} = V_X - V_B \ge 0$：主動區判準
-- $R_{C,max} = \frac{V_{CC} - V_{BE}}{I_C}$：令 $V_X = V_B = V_{BE}$ 反解
-
-**常數**：
-
-- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
-- 題目給定：$I_S = 5\times10^{-17}\ \text{A}$、$V_{BE} = 800\ \text{mV}$、$\beta = 100$、$R_C = 500\ \Omega$、$V_{CC} = 2\ \text{V}$
-
-**計算**：(a) 由指數式得 $I_C$，再得 $I_B$、$I_E$，用 $R_C$ 的壓降算 $V_X$，和 $V_B$ 比較。(b) 令 $V_X = V_{BE}$，反解 $R_C$。
-
-$$
-\begin{aligned}
-I_C &= 5\times10^{-17}\times\exp\frac{800}{26} = 1.153\ \text{mA}\\
-I_B &= \frac{I_C}{\beta} = 11.53\ \mu\text{A},\qquad I_E = I_C + I_B = 1.165\ \text{mA}\\
-V_X &= V_{CC} - I_C R_C = 2 - 1.153\ \text{mA}\times500\ \Omega = 1.424\ \text{V}\\
-V_{CB} &= V_X - V_B = 1.424 - 0.8 = 0.624\ \text{V} > 0 \;\Rightarrow\; \text{B–C 逆偏，主動區}\\
-\text{(b)}\quad R_{C,max} &= \frac{V_{CC} - V_{BE}}{I_C} = \frac{2 - 0.8}{1.153\ \text{mA}} = 1041\ \Omega .
-\end{aligned}
-$$
-
-**註記**：$I_C$ 不先捨入時 $V_X = 1.423\ \text{V}$，差在末位。
-
-**檢查**：把 $R_C = 1041\ \Omega$ 代回：$V_X = 2 - 1.153\ \text{mA}\times1041\ \Omega = 0.800\ \text{V}$，正好等於 $V_B$，是主動區的邊緣。
-
-**總結**：$R_C = 500\ \Omega$ 時在主動區，而且還有餘裕；$R_C$ 超過 $1041\ \Omega$，電晶體就離開主動區。
-
-**陷阱**：$R_C$ 越大集極電壓越低，不是越高。
-:::
-
 ### Example 4-8：畫出四張特性曲線（第 28–29 頁）
 
 {/* @ai-reference
@@ -1729,119 +2160,6 @@ $$
 **總結**：四張圖都來自同一條指數式，每加 50 mV 電流約 6.8 倍。
 
 **陷阱**：投影片 (c)(d) 標的 0.025 µA、0.169 µA 依公式應為 0.246 µA、1.69 µA，是排版錯誤；講義解答寫的「700 mA」也應為 mV。考試照公式算。
-:::
-
-### Example 4-10：麥克風訊號的小訊號參數（第 38–39 頁）
-
-{/* @ai-reference
-id: ex-4-10
-file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
-page: 38
-status: suggested
-excerpt: Consider the circuit shown below, where v1 represents the signal generated by a microphone, IS = 3e-16 A, β = 100, and Q1 operates in the active mode. (a) If v1 = 0, determine the small-signal parameters. (b) If the microphone generates a 1-mV signal, how much change is observed in the collector and base currents?
-*/}
-<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={38} status="suggested" excerpt={"Consider the circuit shown below, where v1 represents the signal generated by a microphone, IS = 3e-16 A, beta = 100, and Q1 operates in the active mode. (a) If v1 = 0, determine the small-signal parameters. (b) If the microphone generates a 1-mV signal, how much change is observed in the collector and base currents?"} client:visible />
-
-> 圖中 $v_1$ 是麥克風訊號，$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$，$Q_1$ 在主動區。(a) $v_1 = 0$ 時求小訊號參數；(b) 麥克風產生 1 mV 時，集極與基極電流各變多少？
-> :en[Consider the circuit shown below, where $v_1$ represents the signal generated by a microphone, $I_S = 3\times10^{-16}\ \text{A}$, $\beta = 100$, and $Q_1$ operates in the active mode. (a) If $v_1 = 0$, determine the small-signal parameters. (b) If the microphone generates a 1-mV signal, how much change is observed in the collector and base currents?]
-
-![Example 4-10：(a) 麥克風 v1 串在 800 mV 偏壓上、集極接 VCC = 1.8 V；(b) 小訊號模型 rπ 與 gm·vπ](/note-images/ec-week4-ch4/23-example-4-10-circuit-and-model.png)
-
-:::tip{collapsible open title="答案與詳解"}
-**答案**：(a) $I_C = 6.92\ \text{mA}$、$g_m = \frac{1}{3.75\ \Omega}$、$r_\pi = 375\ \Omega$。(b) $\Delta I_C = 0.267\ \text{mA}$、$\Delta I_B = 2.67\ \mu\text{A}$。
-
-**核心觀念**：先用大訊號模型算偏壓電流，再換算小訊號參數。跨導（transconductance）$g_m$ 是 $I_C$ 對 $V_{BE}$ 的切線斜率，$r_\pi$ 是基極看進去的小訊號電阻。
-
-**公式**：
-
-- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
-- $g_m = \frac{I_C}{V_T}$：跨導
-- $r_\pi = \frac{\beta}{g_m}$
-- $\Delta I_C = g_m v_1$、$\Delta I_B = \frac{v_1}{r_\pi}$：前提是 $v_1 \ll V_T$，這題 $1\ \text{mV} \ll 26\ \text{mV}$ 成立
-- 檢查用：$\Delta I_B = \frac{\Delta I_C}{\beta}$
-
-**常數**：
-
-- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
-- 題目給定：$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$、$v_1 = 1\ \text{mV}$
-- 圖中給定：$v_1 = 0$ 時 $V_{BE} = 800\ \text{mV}$
-
-**計算**：$v_1 = 0$ 時 $V_{BE} = 800\ \text{mV}$，先得偏壓電流與小訊號參數，再代入 $1\ \text{mV}$ 的訊號。
-
-$$
-\begin{aligned}
-I_C &= 3\times10^{-16}\times\exp\frac{800}{26} = 6.92\ \text{mA}\\
-g_m &= \frac{6.92\ \text{mA}}{26\ \text{mV}} = \frac{1}{3.75\ \Omega},\qquad r_\pi = \frac{\beta}{g_m} = 100\times3.75 = 375\ \Omega\\
-\Delta I_C &= g_m v_1 = \frac{1}{3.75\ \Omega}\times1\ \text{mV} = 0.267\ \text{mA},\qquad \Delta I_B = \frac{v_1}{r_\pi} = \frac{1\ \text{mV}}{375\ \Omega} = 2.67\ \mu\text{A}.
-\end{aligned}
-$$
-
-**註記**：$\frac{26}{6.92} = 3.757$，講義截成 $3.75$。四捨五入成 $3.76$ 時是 $g_m = 266\ \text{mS}$、$r_\pi = 376\ \Omega$、$\Delta I_C = 0.266\ \text{mA}$、$\Delta I_B = 2.66\ \mu\text{A}$，差 0.3%。
-
-**檢查**：改用 $\Delta I_B = \frac{\Delta I_C}{\beta} = \frac{0.267\ \text{mA}}{100} = 2.67\ \mu\text{A}$，和用 $r_\pi$ 算的相同。
-
-**總結**：1 mV 的麥克風訊號，讓集極電流變動約 0.27 mA，基極電流變動約 2.7 µA。
-
-**陷阱**：小訊號參數一定要用偏壓電流 $I_C$ 算，不是用訊號造成的 $\Delta I_C$ 算。
-:::
-
-### Example 4-11：加上集極電阻後的電壓增益（第 40–41 頁）
-
-{/* @ai-reference
-id: ex-4-11
-file: _references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf
-page: 40
-status: suggested
-excerpt: Consider the circuit shown below, where resistor Rc converts the collector current to a voltage. (a) Verify that the transistor (IS = 3e-16 A and β = 100) operates in the active mode. (b) Determine the output signal level if the microphone produces a 1-mV signal.
-*/}
-<PdfRefChip file="_references/電子學實作系列/第四週/Ch 4 - Physics of Bipolar Transistors.pdf" page={40} status="suggested" excerpt={"Consider the circuit shown below, where resistor Rc converts the collector current to a voltage. (a) Verify that the transistor (IS = 3e-16 A and beta = 100) operates in the active mode. (b) Determine the output signal level if the microphone produces a 1-mV signal."} client:visible />
-
-> 圖中 $R_C = 100\ \Omega$ 把集極電流變成電壓，$V_{CC} = 1.8\ \text{V}$。(a) 驗證電晶體（$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$）在主動區；(b) 麥克風產生 1 mV 時輸出訊號多大？
-> :en[Consider the circuit shown below, where resistor $R_C$ converts the collector current to a voltage. (a) Verify that the transistor ($I_S = 3\times10^{-16}\ \text{A}$ and $\beta = 100$) operates in the active mode. (b) Determine the output signal level if the microphone produces a 1-mV signal.]
-
-![Example 4-11 電路：v1 串在 800 mV 偏壓上，集極經 RC = 100 Ω 接 VCC = 1.8 V](/note-images/ec-week4-ch4/24-example-4-11-circuit.png)
-
-![Example 4-11 的小訊號等效電路：v1 跨在 rπ 上，受控源 gm·vπ 流過 RC，VCC 接地](/note-images/ec-week4-ch4/25-example-4-11-small-signal-circuit.png)
-
-:::tip{collapsible open title="答案與詳解"}
-**答案**：(a) $V_{out} = 1.108\ \text{V} > 0.8\ \text{V}$，在主動區。(b) $v_{out} = -26.7\ \text{mV}$，增益 $A_V = -26.7$。
-
-**核心觀念**：$R_C$ 把集極電流的變動轉成電壓變動。負號表示反相：基極升高，集極電流變大，$R_C$ 壓降變大，集極電壓下降。
-
-**公式**：
-
-- $I_C = I_S\exp\frac{V_{BE}}{V_T}$：集極電流，前提是主動區
-- $V_{out} = V_{CC} - R_C I_C$：集極電壓
-- 主動區判準：$V_{out} > V_B$
-- $g_m = \frac{I_C}{V_T}$：跨導
-- $v_{out} = -R_C\,\Delta I_C = -g_m R_C v_1$：前提是主動區，所以 (a) 要先驗證
-- $A_V = \frac{v_{out}}{v_1} = -g_m R_C$
-- 檢查用：$g_m R_C = \frac{I_C R_C}{V_T}$
-
-**常數**：
-
-- $V_T = 26\ \text{mV}$：室溫（300 K）熱電壓，考卷不給
-- 題目給定：$R_C = 100\ \Omega$、$V_{CC} = 1.8\ \text{V}$、$I_S = 3\times10^{-16}\ \text{A}$、$\beta = 100$、$v_1 = 1\ \text{mV}$
-- 沿用 Example 4-10：$V_{BE} = V_B = 800\ \text{mV}$、$I_C = 6.92\ \text{mA}$、$g_m = \frac{1}{3.75\ \Omega}$
-
-**計算**：偏壓電流和 Example 4-10 相同。(a) 算集極電壓，和基極比較。(b) 用 $g_m$ 把訊號換成電流，再乘 $R_C$。
-
-$$
-\begin{aligned}
-V_{out} &= 1.8 - 100\times6.92\times10^{-3} = 1.108\ \text{V} > 0.8\ \text{V} \;\Rightarrow\; \text{主動區}\\
-\Delta I_C &= g_m v_1 = \frac{1}{3.75\ \Omega}\times1\ \text{mV} = 0.267\ \text{mA}\\
-v_{out} &= -R_C\,\Delta I_C = -100\ \Omega\times0.267\ \text{mA} = -26.7\ \text{mV}\\
-A_V &= \frac{v_{out}}{v_1} = -26.7 .
-\end{aligned}
-$$
-
-**註記**：不截位時增益是 $-26.6$，來由見 Example 4-10 的註記。
-
-**檢查**：$g_m R_C = \frac{I_C R_C}{V_T}$，所以增益大小等於 $R_C$ 的直流壓降除以 $V_T$：$\frac{0.692\ \text{V}}{0.026\ \text{V}} = 26.6$，和 $26.7$ 差 0.4%，來自講義把 $3.757$ 截成 $3.75$。
-
-**總結**：1 mV 的輸入變成約 27 mV 的反相輸出，增益由 $R_C$ 的直流壓降決定。
-
-**陷阱**：$R_C$ 不能為了增益無限加大。加倍成 200 Ω 時 $V_{out} = 0.416\ \text{V} < 0.8\ \text{V}$，電晶體進入飽和區，公式失效。
 :::
 
 ### Example 4-13：有無爾利效應時所需的 $V_{BE}$（第 44 頁）
@@ -1991,78 +2309,6 @@ $$
 **陷阱**：這題要的是關係式，不是數字。題目給數值時才代入。
 :::
 
-## CH6：MOS 電晶體
-
-### Example 6-6：偏壓電流與小訊號放大（第 23–25 頁）
-
-{/* @ai-reference
-id: ex-6-6
-file: _references/電子學實作系列/第七週/Ch 6 - Physics of MOS Transistors.pdf
-page: 23
-status: suggested
-excerpt: Calculate the bias current. Assume mu_n Cox = 100 uA/V2 and VTH = 0.4 V. If the gate voltage increases by 10 mV, what is the change in the drain voltage?
-*/}
-<PdfRefChip file="_references/電子學實作系列/第七週/Ch 6 - Physics of MOS Transistors.pdf" page={23} status="suggested" excerpt={"Calculate the bias current. Assume mu_n Cox = 100 uA/V2 and VTH = 0.4 V. If the gate voltage increases by 10 mV, what is the change in the drain voltage?"} client:visible />
-
-> 電路中 $V_{DD} = 1.8\ \text{V}$，汲極電阻 $R_D = 5\ \text{k}\Omega$，閘極接 $1\ \text{V}$ 的電壓源，源極接地，元件 $\frac{W}{L} = \frac{2}{0.18}$。假設 $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$、$V_{TH} = 0.4\ \text{V}$，求偏壓電流。若閘極電壓升高 $10\ \text{mV}$，汲極電壓變化多少？
-> :en[Calculate the bias current. Assume $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$ and $V_{TH} = 0.4\ \text{V}$. If the gate voltage increases by $10\ \text{mV}$, what is the change in the drain voltage?]
-
-![Example 6-6 的電路：1.8 V 電源經 5 kΩ 汲極電阻接到 M1 的汲極 X，閘極接 1 V 電壓源，源極接地，寬長比為 2 比 0.18](/note-images/ec-week7-ch6/20-example-6-6-circuit.png)
-
-:::tip{collapsible open title="答案與詳解"}
-**答案**：偏壓電流 $I_D = 200\ \mu\text{A}$。閘極升高 $10\ \text{mV}$ 時，汲極電壓下降 $35\ \text{mV}$。
-
-**核心觀念**：工作區要先假設、再驗證。閘極直接接定電壓，$V_{GS}$ 已知，所以假設飽和區後可以直接代平方律求 $I_D$，再由 $R_D$ 的壓降求 $V_{DS}$，最後回頭驗證假設。第二問把閘極電壓換掉，重算一次工作點再相減。
-
-**公式**：
-
-- $I_D = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS}-V_{TH})^2$：飽和區的平方律
-- $V_{DS} = V_{DD} - I_D R_D$：$R_D$ 的壓降
-- $V_{GD} = V_{GS} - V_{DS}$
-- 飽和區判準：$V_{GS} > V_{TH}$ 且 $V_{GD} < V_{TH}$
-- $\Delta V_{DS} = V_{DS}' - V_{DS}$：兩個工作點相減
-- 檢查用：$g_m = \frac{2I_D}{V_{GS}-V_{TH}}$、$|\Delta V_{DS}| \approx g_m R_D\,\Delta V_{GS}$
-
-**常數**：
-
-- 物理常數：無，製程參數題目都給了
-- 題目給定：$\mu_n C_{ox} = 100\ \mu\text{A/V}^2$、$V_{TH} = 0.4\ \text{V}$、$\frac{W}{L} = \frac{2}{0.18}$、$V_{DD} = 1.8\ \text{V}$、$R_D = 5\ \text{k}\Omega$、$V_{GS} = 1\ \text{V}$、$\Delta V_{GS} = 10\ \text{mV}$
-
-**計算**：(a) 源極接地，所以 $V_{GS}$ 就是閘極電壓 $1\ \text{V}$。假設飽和區，代入平方律，再驗證。
-
-$$
-\begin{aligned}
-I_D &= \frac{1}{2}\left(100\times10^{-6}\right)\frac{2}{0.18}(1-0.4)^2 = 200\ \mu\text{A}\\
-V_{DS} &= 1.8 - \left(200\times10^{-6}\right)\left(5\times10^{3}\right) = 0.8\ \text{V}\\
-V_{GD} &= V_{GS} - V_{DS} = 1 - 0.8 = 0.2\ \text{V} < V_{TH}
-\end{aligned}
-$$
-
-$V_{GS} = 1\ \text{V} > V_{TH}$ 且 $V_{GD} < V_{TH}$，假設成立，$M_1$ 在飽和區。
-
-(b) 閘極改成 $1.01\ \text{V}$，用同樣步驟重算。
-
-$$
-\begin{aligned}
-I_D' &= \frac{1}{2}\left(100\times10^{-6}\right)\frac{2}{0.18}(1.01-0.4)^2 = 207\ \mu\text{A}\\
-V_{DS}' &= 1.8 - \left(207\times10^{-6}\right)\left(5\times10^{3}\right) = 0.765\ \text{V}\\
-V_{GD}' &= 1.01 - 0.765 = 0.245\ \text{V} < V_{TH}\\
-\Delta V_{DS} &= 0.765 - 0.8 = -35\ \text{mV}
-\end{aligned}
-$$
-
-**註記**：$35\ \text{mV}$ 來自講義先把電流捨入成 $207\ \mu\text{A}$。下一步是兩個接近的數相減，所以捨入影響明顯：電流多留幾位是 $206.72\ \mu\text{A}$，$V_{DS}' = 0.7664\ \text{V}$，$\Delta V_{DS} = -33.6\ \text{mV}$。
-
-**檢查**：改用小訊號公式估。$g_m = \dfrac{2I_D}{V_{GS}-V_{TH}} = \dfrac{2\times200\ \mu\text{A}}{0.6\ \text{V}} = 667\ \mu\text{S}$，所以 $|\Delta V_{DS}| \approx g_m R_D\,\Delta V_{GS} = 3.33\times10\ \text{mV} = 33.3\ \text{mV}$，和講義的 $35\ \text{mV}$ 差 5%，主因是上面的電流捨入；和註記的 $33.6\ \text{mV}$ 只差 1%，這 $0.3\ \text{mV}$ 是平方律的二次項，小訊號公式只取切線，所以沒算到。
-
-**總結**：輸入升 $10\ \text{mV}$、輸出降 $35\ \text{mV}$，這個電路把訊號放大約 3.5 倍，而且反相。
-
-**陷阱**：
-
-- 講義第 25 頁寫 $V_{GD} = 1 - 0.765 = 0.235$，這是筆誤，$V_{GS}$ 應該是新的 $1.01\ \text{V}$，所以上面寫 $0.245\ \text{V}$。結論不變，仍在飽和區。
-- 汲極電壓是下降，不是上升。電流變大，$R_D$ 的壓降變大，$V_{DS}$ 就變小。
-:::
-
 ## 考前速記：各章公式一頁
 
 | 章 | 公式 | 用在哪幾題 |
@@ -2119,3 +2365,5 @@ $$
 | 長度 | $1\ \mu\text{m} = 10^{-4}\ \text{cm}$ |
 | 面積 | $1\ \mu\text{m}^2 = 10^{-8}\ \text{cm}^2$（Example 2-17 的 $100\ \mu\text{m}^2 = 10^{-6}\ \text{cm}^2$） |
 | dB | 電壓增益用 $20\log_{10}$，功率才用 $10\log_{10}$ |
+
+::::
