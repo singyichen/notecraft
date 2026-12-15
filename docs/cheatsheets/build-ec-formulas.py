@@ -61,7 +61,7 @@ CHAPTERS = [
         ('oa-buf', '單位增益放大器', 'unity-gain buffer (voltage follower)', r'A_v=\frac{A_0}{1+A_0}\approx1', ''),
         ('oa-noninv', '非反相放大器', 'noninverting amplifier', r'A_v=1+\frac{R_1}{R_2}（R_2 接地）', '8-3、Lab 4'),
         ('oa-finite', '有限開路增益', 'finite open-loop gain', r'A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}', '8-3'),
-        ('oa-err', '增益誤差', 'gain error', r'\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}', '8-3、8-4'),
+        ('oa-err', '增益誤差', 'gain error', r'\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}，G=1+\frac{R_1}{R_2}（反相也用這個 G）', '8-3、8-4'),
         ('oa-inv', '反相放大器／輸入阻抗', 'inverting amplifier; input impedance', r'A_v=-\frac{R_1}{R_2}，R_{in}=R_2', '8-4、Lab 4'),
         ('oa-inv-f', '反相（有限 $A_0$）', 'inverting, finite $A_0$', r'A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]', '8-4'),
         ('oa-rs', '訊號源內阻', 'source resistance', r'\lvert A_v\rvert=\frac{R_1}{R_s+R_2}（反相）', 'Lab 4'),
@@ -93,6 +93,7 @@ CHAPTERS = [
         ('osc-cond', '正回授振盪條件', 'Barkhausen criterion', r'\lvert A\beta\rvert\ge1，\angle A\beta=360°', 'Lab 6'),
         ('osc-f0', '振盪頻率', 'oscillation frequency', r'f_0=\frac{1}{2\pi RC\sqrt6}（\sqrt6=2.449）', 'Lab 6'),
         ('osc-gain', '所需增益', 'required amplifier gain', r'\beta(j\omega_0)=-\frac{1}{29}⇒\lvert A\rvert\ge29', 'Lab 6'),
+        ('osc-beta', '三級 RC 階梯（推導 1/29）', 'RC-ladder transfer function', r'\beta=\frac{1}{1+6a+5a^2+a^3}，a=\frac{1}{j\omega RC}；虛部 =0\Rightarrow(\omega RC)^2=\frac16，實部 =1-5\times6=-29', 'Lab 6'),
         ('osc-phase', '時間差換相位', 'phase from time delay', r'\Delta\phi=\frac{\Delta T}{T}\times360°', 'Lab 6'),
     ]),
 ]
@@ -109,8 +110,43 @@ CIRCUITS = [  # (欄, 標題, 圖, 公式 id, 題目英文關鍵句：判斷考�
     (1, '8-4 反相放大器', 'img/ex8-4-inverting.png', ['oa-inv', 'oa-err', 'oa-inv-f'], r'<b>Design</b> the <b>inverting</b> amplifier: gain 4, gain error 0.1%, <b>input impedance</b> ≥ 10 kΩ'),
     (1, '12-37 會不會振盪', IMG + 'ec-week11-ch12/41-example-oscillation.png', ['fb-osc'], r'A <b>three-pole feedback system</b>…Does this system <b>oscillate</b>?'),
     (1, '12-38 三級 CS、K = 1', IMG + 'ec-week11-ch12/45-three-stage-amp.png', ['fb-pole', 'fb-3st'], r'Negative feedback <b>K = 1</b> around a <b>three-stage amplifier</b>…<b>condition for stability</b>'),
-    (1, 'Lab 6 相移振盪器', IMG + 'ec-week13-handout/lab6-schematic.png', ['osc-cond', 'osc-f0', 'osc-gain'], r'BJT <b>phase-shift oscillator</b>: <b>oscillation frequency</b>, Barkhausen'),
 ]
+
+# 卡片最後的綠底提醒：公式以外、考場上會卡住的步驟（鍵是 CIRCUITS 標題開頭的題號）
+CARD_NOTES = {
+    '6-6': r"閘極變動：$V_{GS}'=V_{GS}+\Delta V_G$ → 重算 $I_D'$、再驗飽和 → $\Delta V_D=-R_D(I_D'-I_D)$；$-g_mR_D\Delta V_G$ 當檢查",
+    '4-7': r'4-6：$V_{BE}$ 固定 → $I_C$ 固定；$\beta$ 越大，$I_B$、$I_E$ 越小',
+    '8-4': r'增益 4 → $G=1+4=5$，誤差用 5 算、不是 4',
+    '12-38': r'畫 Bode：$\omega_p=\frac{1}{R_DC_1}$；低頻增益 $(g_mR_D)^3$，過 $\omega_p$ 後 $-60$ dB/dec；相位 $0°$ → $\omega_p$ 處 $-135°$ → 高頻 $-270°$',
+}
+
+
+def _res(x, y, vertical=False):
+    """20 單位長的電阻鋸齒。"""
+    pts = [(0, 0), (2, -3), (5, 3), (8, -3), (11, 3), (14, -3), (17, 3), (20, 0)]
+    return 'M' + ' L'.join(f'{x + b} {y + a}' if vertical else f'{x + a} {y + b}' for a, b in pts)
+
+
+def _svg(paths, dots, texts):
+    amp = 'M62 22V58L92 40ZM92 40H108M54 31H62M54 31V8H62M82 8H98V40M65 31H69M65 49H69M67 47V51'
+    return ('<svg viewBox="0 0 110 86"><path d="' + amp + _res(62, 8) + paths + '"/>'
+            + ''.join(f'<circle class="f" cx="{x}" cy="{y}" r="1.7"/>' for x, y in dots + [(54, 31), (98, 40)])
+            + ''.join(f'<text x="{x}" y="{y}">{t}</text>' for x, y, t in texts + [(90, 53, 'Vout')]) + '</svg>')
+
+
+def lab5_card():
+    gnd = 'M{0} {1}h10M{2} {3}h6M{4} {5}h2'
+    g = lambda x, y: gnd.format(x - 5, y, x - 3, y + 3, x - 1, y + 6)
+    add = _svg('M12 17H18' + _res(18, 17) + 'M38 17H46V45M46 31H54M12 45H18' + _res(18, 45) + 'M38 45H46M62 49H56V62' + g(56, 62),
+               [(46, 31)], [(0, 20, 'V1'), (0, 48, 'V2'), (23, 12, 'R1'), (23, 40, 'R2'), (67, 18, 'Rf')])
+    sub = _svg('M12 31H22' + _res(22, 31) + 'M42 31H54M12 49H22' + _res(22, 49) + 'M42 49H62M54 49V53' + _res(54, 53, True) + 'M54 73V76' + g(54, 76),
+               [(54, 49)], [(0, 34, 'V2'), (0, 52, 'V1'), (27, 26, 'R2'), (27, 61, 'R1'), (60, 67, 'R3'), (67, 18, 'R4')])
+    return ('    <figure class="cc"><figcaption>Lab 5 反相加法器／減法器</figcaption>'
+            '<p class="en"><b>inverting summer</b>｜<b>difference amplifier</b></p>'
+            f'<div class="two"><div>{add}$V_{{out}}=-\\left(\\frac{{R_f}}{{R_1}}V_1+\\frac{{R_f}}{{R_2}}V_2\\right)$</div>'
+            f'<div>{sub}四顆相等：$V_{{out}}=V_1-V_2$<br>（進 ＋ 的減進 − 的）</div></div>'
+            '<p class="nt">一路 AC、一路 DC → 代 AC 的兩個極值，各自檢查有沒有超出擺幅</p></figure>')
+
 
 # 解題模板：四類題的步驟（中文動作＋要寫的式子）與可以直接抄的英文句型；小抄第一面 §B 與筆記「解題模板」同一份
 TEMPLATES = [
@@ -127,7 +163,8 @@ TEMPLATES = [
         (r'$g_m=\frac{2I_D}{V_{ov}}$', [r'The drain voltage changes by $\Delta V_D\approx-g_mR_D\,\Delta V_G=\dots$']),
     ]),
     ('③ 運放', '8-3、8-4、Lab 4、Lab 5', [
-        (r'回授接 − 端＝負回授 → 虛短路；接 ＋ 端或沒回授 → 比較器、輸出到 $\pm V_{sat}$', [r'With negative feedback, $v_-=v_+$ (virtual short).', r'Without negative feedback, the output saturates at $\pm V_{sat}$.']),
+        (r'先看回授接哪端：<br />**接 −（負回授）**：$v_+\approx v_-$，往下寫 KCL<br />**沒回授（比較器）**：$v_+\gt v_-$ → $+V_{sat}$，反之 $-V_{sat}$<br />**接 ＋（正回授）**：$V_{out}$ 分別代 $\pm V_{sat}$，用 $v_+=v_-$ 各解一個翻轉門檻；輸入沒超過門檻就不翻',
+         [r'With negative feedback, $v_-\approx v_+$ (virtual short).', r'Open loop: the output saturates at $\pm V_{sat}$.', r'With positive feedback, the output switches when $v_+=v_-$.']),
         ('在 − 端寫 KCL', [r'Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.']),
         ('解出增益', [r'Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).']),
         (r'檢查擺幅／有限 $A_0$', [r'Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.', r'The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.']),
@@ -174,6 +211,7 @@ BY_ID = {fid: (zh, en) for _, _, rows in CHAPTERS for fid, zh, en, _, _ in rows}
 TEX = {fid: tex for _, _, rows in CHAPTERS for fid, _, _, tex, _ in rows}
 
 
+BOLD = re.compile(r'\*\*(.+?)\*\*')
 CJK = re.compile(r'([\u3000-\u9fff\uff00-\uffef]+)')
 
 
@@ -212,7 +250,11 @@ def html_block():
             for _, zh, en, tex, tag in rows:
                 t = f'<span class="ex">{esc(tag)}</span>' if tag else ''
                 out.append(f'      <tr><td><b>{esc(zh)}</b> <i>{esc(en)}</i>{t}<br>{mix(tex)}</td></tr>')
-            out.append('    </table>\n  </section>')
+            out.append('    </table>')
+            if k == 'Lab6':  # 電路圖放第二面：第一面放不下，這裡也能印大一點
+                out.append(f'    <figure class="cc lab6"><figcaption>Lab 6 電路：CE 放大器（180°）＋三級 RC（180°）</figcaption>'
+                           f'<img src="{IMG}ec-week13-handout/lab6-schematic.png" alt="Lab 6 相移振盪器"></figure>')
+            out.append('  </section>')
         if keys == ['CH12']:
             rows = ''.join(f'<tr><td><b>{zh}</b> <i>{esc(en)}</i></td><td>{mix(v)}</td><td>{cell(u)}</td></tr>'
                            for zh, en, v, u in CONSTS)
@@ -234,8 +276,12 @@ def circuits_block():
             if c != col:
                 continue
             lis = ''.join(f'<li><b>{esc(BY_ID[i][0])}</b> {mix(TEX[i])}</li>' for i in ids)
+            note = CARD_NOTES.get(title.split()[0])
+            nt = f'<p class="nt">{note}</p>' if note else ''
             out.append(f'    <figure class="cc"><figcaption>{esc(title)}</figcaption><p class="en">{en}</p>'
-                       f'<img src="{img}" alt="{esc(title)}"><ul>{lis}</ul></figure>')
+                       f'<img src="{img}" alt="{esc(title)}"><ul>{lis}</ul>{nt}</figure>')
+        if col == 1:
+            out.append(lab5_card())
         out.append('  </section>\n  </div>')
     out.append('<!-- CIRCUITS:END -->')
     return '\n'.join(out)
@@ -247,7 +293,7 @@ def templates_html():
     for title, ex, steps in TEMPLATES:
         out.append(f'    <h3>{title}（{ex}）</h3>\n    <ol class="tp">')
         for zh, ens in steps:
-            out.append(f'      <li>{zh} ' + ' '.join(f'<i>{e}</i>' for e in ens) + '</li>')
+            out.append(f'      <li>{BOLD.sub(r"<b>\1</b>", zh)} ' + ' '.join(f'<i>{e}</i>' for e in ens) + '</li>')
         out.append('    </ol>')
     a, b = TEMPLATE_END
     out.append(f'    <p class="muted">收尾一律 <i>{a}</i>　近似要說 <i>{b}</i></p>\n  </section>')

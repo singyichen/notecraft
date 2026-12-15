@@ -19,6 +19,8 @@
   為騰位置刪了：電流式推導、6-6 數值表（縮成一行）、CH8 例題數字段、CG 輸入極點段。
   2026-12-13（二）：第二面改成「公式總表」，由 build-ec-formulas.py 產生（與講義練習題筆記的公式總表同一份資料），
   每條公式附中文與英文名稱；第一面（A 符號、B 解題模板：四類題的步驟＋英文句型，取代原本的運放 ＋／−、Lab 6 與四種放大器表、C 講義例題電路卡（圖＋該題核心公式，取代看圖認電路表與英文關鍵詞）、E Lab 6、16 四種放大器、G 英文關鍵詞、H 動詞）。
+  2026-12-15：以考生角度逐題試答後補缺口——運放模板拆成負回授／開迴路／正回授三種；卡片加綠底提醒（6-6 重算工作點、4-6 β 趨勢、
+  8-4 的 G=5、12-37 讀圖、12-38 畫 Bode）；加 Lab 5 加法器／減法器電路圖，Lab 6 電路圖移到第二面；增益誤差註明 G=1+R1/R2；Lab 6 補 1/29 的推導起點。
   2026-12-13：§F 改成「公式 → 要用到的常數」對照表（講義例題 4-5～4-11、6-6、8-3、8-4、12-37、12-38 與 Lab 6），原本的常數併進表格；拿掉期末用不到的 ε_si、n_i。
   2026-12-07 改版：教授提示「滿分 110 含兩題難題、基礎題 50–60%、全英文、無選擇題、記得抄基本概念不要都是例題」，
   並點名會考：實驗符號怎麼畫、運放訊號接 ＋／− 端的反應、看圖說出電路用途、OP 電路計算。
@@ -104,6 +106,13 @@
   .cc .en b { color: var(--ink); font-weight: 600; }
   .cc img { display: block; width: 100%; max-height: 24mm; object-fit: contain; margin: .3mm 0; }
   .cc ul { margin: 0; padding-left: 3mm; font-size: 7.8pt; line-height: 1.2; }
+  .col:nth-child(2) .cc img { max-height: 20mm; }
+  .cols .col .cc.lab6 img { max-height: 62mm; }
+  .cc .nt { margin: .3mm 0 0; padding: .2mm .8mm; font-size: 7.6pt; line-height: 1.2; background: var(--green-bg); border-left: 1.2pt solid var(--green); }
+  .cc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm; font-size: 7.4pt; line-height: 1.2; text-align: center; }
+  .cc .two svg { display: block; width: 100%; height: 21mm; fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  .cc .two svg .f { fill: var(--ink); }
+  .cc .two svg text { fill: var(--blue); stroke: none; font: 600 8px "SF Mono", Menlo, monospace; }
   ol.tp { margin: .2mm 0 .6mm; padding-left: 3.6mm; font-size: 7.7pt; line-height: 1.22; }
   ol.tp li { margin-bottom: .35mm; }
   ol.tp i { color: var(--green); }
@@ -158,7 +167,7 @@
     </ol>
     <h3>③ 運放（8-3、8-4、Lab 4、Lab 5）</h3>
     <ol class="tp">
-      <li>回授接 − 端＝負回授 → 虛短路；接 ＋ 端或沒回授 → 比較器、輸出到 $\pm V_{sat}$ <i>With negative feedback, $v_-=v_+$ (virtual short).</i> <i>Without negative feedback, the output saturates at $\pm V_{sat}$.</i></li>
+      <li>先看回授接哪端：<br /><b>接 −（負回授）</b>：$v_+\approx v_-$，往下寫 KCL<br /><b>沒回授（比較器）</b>：$v_+\gt v_-$ → $+V_{sat}$，反之 $-V_{sat}$<br /><b>接 ＋（正回授）</b>：$V_{out}$ 分別代 $\pm V_{sat}$，用 $v_+=v_-$ 各解一個翻轉門檻；輸入沒超過門檻就不翻 <i>With negative feedback, $v_-\approx v_+$ (virtual short).</i> <i>Open loop: the output saturates at $\pm V_{sat}$.</i> <i>With positive feedback, the output switches when $v_+=v_-$.</i></li>
       <li>在 − 端寫 KCL <i>Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.</i></li>
       <li>解出增益 <i>Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).</i></li>
       <li>檢查擺幅／有限 $A_0$ <i>Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.</i> <i>The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.</i></li>
@@ -180,20 +189,20 @@
   <div class="col">
   <section>
     <h2><span class="n">C</span>講義例題電路 → 核心公式</h2>
-    <figure class="cc"><figcaption>6-6 CS 偏壓與小訊號</figcaption><p class="en">Calculate the <b>bias current</b>…gate voltage increases by 10 mV, <b>change in the drain voltage</b>?</p><img src="../../public/note-images/ec-week7-ch6/20-example-6-6-circuit.png" alt="6-6 CS 偏壓與小訊號"><ul><li><b>飽和區電流（平方律）</b> $I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2(1+\lambda V_{DS})$</li><li><b>工作區判準</b> $V_{GS}\gt V_{TH}$才導通；$V_{DS}\ge V_{GS}-V_{TH}$（$V_{GD}\le V_{TH}$）飽和，否則三極管</li><li><b>MOS 轉導（三式）</b> $g_m=\mu_nC_{ox}\frac WLV_{ov}=\sqrt{2\mu_nC_{ox}\frac WLI_D}=\frac{2I_D}{V_{ov}}$</li><li><b>共源級</b> $A_v=-g_m(R_D\parallel r_o)$，$R_{in}=\infty$，$R_{out}=R_D\parallel r_o$</li></ul></figure>
+    <figure class="cc"><figcaption>6-6 CS 偏壓與小訊號</figcaption><p class="en">Calculate the <b>bias current</b>…gate voltage increases by 10 mV, <b>change in the drain voltage</b>?</p><img src="../../public/note-images/ec-week7-ch6/20-example-6-6-circuit.png" alt="6-6 CS 偏壓與小訊號"><ul><li><b>飽和區電流（平方律）</b> $I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2(1+\lambda V_{DS})$</li><li><b>工作區判準</b> $V_{GS}\gt V_{TH}$才導通；$V_{DS}\ge V_{GS}-V_{TH}$（$V_{GD}\le V_{TH}$）飽和，否則三極管</li><li><b>MOS 轉導（三式）</b> $g_m=\mu_nC_{ox}\frac WLV_{ov}=\sqrt{2\mu_nC_{ox}\frac WLI_D}=\frac{2I_D}{V_{ov}}$</li><li><b>共源級</b> $A_v=-g_m(R_D\parallel r_o)$，$R_{in}=\infty$，$R_{out}=R_D\parallel r_o$</li></ul><p class="nt">閘極變動：$V_{GS}'=V_{GS}+\Delta V_G$ → 重算 $I_D'$、再驗飽和 → $\Delta V_D=-R_D(I_D'-I_D)$；$-g_mR_D\Delta V_G$ 當檢查</p></figure>
     <figure class="cc"><figcaption>4-5 簡單偏壓級</figcaption><p class="en">Simple stage with <b>biasing</b>: determine the <b>output voltage</b> (given $I_S$)</p><img src="../../public/note-images/ec-week4-ch4/09-example-4-5-simple-stage.png" alt="4-5 簡單偏壓級"><ul><li><b>集極電流</b> $I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$，$I_S=\frac{A_EqD_nn_i^2}{N_BW_B}$</li><li><b>主動區條件／$R_C$ 上限</b> $V_X=V_{CC}-I_CR_C\ge V_{BE}$，$R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}$</li></ul></figure>
-    <figure class="cc"><figcaption>4-7 主動區與集極電阻上限（4-6 同電路、β 變動）</figcaption><p class="en">Determine <b>terminal currents</b>, verify <b>active mode</b>; <b>max $R_C$</b>｜4-6: <b>β varies</b> 50–200</p><img src="../../public/note-images/ec-week4-ch4/13-example-4-7-circuit-and-vx-vs-rc.png" alt="4-7 主動區與集極電阻上限（4-6 同電路、β 變動）"><ul><li><b>集極電流</b> $I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$，$I_S=\frac{A_EqD_nn_i^2}{N_BW_B}$</li><li><b>三隻腳的電流</b> $I_B=\frac{I_C}{\beta}$，$I_E=\frac{\beta+1}{\beta}I_C$，$I_C=\alpha I_E$，$\alpha=\frac{\beta}{\beta+1}$</li><li><b>主動區條件／$R_C$ 上限</b> $V_X=V_{CC}-I_CR_C\ge V_{BE}$，$R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}$</li></ul></figure>
+    <figure class="cc"><figcaption>4-7 主動區與集極電阻上限（4-6 同電路、β 變動）</figcaption><p class="en">Determine <b>terminal currents</b>, verify <b>active mode</b>; <b>max $R_C$</b>｜4-6: <b>β varies</b> 50–200</p><img src="../../public/note-images/ec-week4-ch4/13-example-4-7-circuit-and-vx-vs-rc.png" alt="4-7 主動區與集極電阻上限（4-6 同電路、β 變動）"><ul><li><b>集極電流</b> $I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$，$I_S=\frac{A_EqD_nn_i^2}{N_BW_B}$</li><li><b>三隻腳的電流</b> $I_B=\frac{I_C}{\beta}$，$I_E=\frac{\beta+1}{\beta}I_C$，$I_C=\alpha I_E$，$\alpha=\frac{\beta}{\beta+1}$</li><li><b>主動區條件／$R_C$ 上限</b> $V_X=V_{CC}-I_CR_C\ge V_{BE}$，$R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}$</li></ul><p class="nt">4-6：$V_{BE}$ 固定 → $I_C$ 固定；$\beta$ 越大，$I_B$、$I_E$ 越小</p></figure>
     <figure class="cc"><figcaption>4-10 小訊號參數</figcaption><p class="en">$v_1$ from a <b>microphone</b>…determine the <b>small-signal parameters</b></p><img src="../../public/note-images/ec-week4-ch4/23-example-4-10-circuit-and-model.png" alt="4-10 小訊號參數"><ul><li><b>轉導</b> $g_m=\frac{I_C}{V_T}$（$\text{S}$）；$i_c=g_mv_{be}$</li><li><b>基極輸入電阻／射極電阻</b> $r_\pi=\frac{\beta}{g_m}=\frac{V_T}{I_B}$；$r_e=\frac{1}{g_m}$</li></ul></figure>
     <figure class="cc"><figcaption>4-11 CE 電壓增益</figcaption><p class="en">$R_C$ converts collector current to a voltage…<b>output signal</b> for 1 mV?</p><img src="../../public/note-images/ec-week4-ch4/24-example-4-11-circuit.png" alt="4-11 CE 電壓增益"><ul><li><b>主動區條件／$R_C$ 上限</b> $V_X=V_{CC}-I_CR_C\ge V_{BE}$，$R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}$</li><li><b>共射極電壓增益</b> $A_V=-g_m(R_C\parallel r_o\parallel R_L)$；忽略$r_o$：$-g_mR_C$</li></ul></figure>
   </section>
   </div>
   <div class="col">
   <section>
-    <figure class="cc"><figcaption>8-3 非反相放大器</figcaption><p class="en"><b>noninverting</b> amplifier, op amp gain 1000…<b>gain error</b> for gain 5 / 50</p><img src="../../public/note-images/ec-week10-ch8/03-virtual-short.png" alt="8-3 非反相放大器"><ul><li><b>非反相放大器</b> $A_v=1+\frac{R_1}{R_2}$（$R_2$接地）</li><li><b>有限開路增益</b> $A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}$</li><li><b>增益誤差</b> $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$</li></ul></figure>
-    <figure class="cc"><figcaption>8-4 反相放大器</figcaption><p class="en"><b>Design</b> the <b>inverting</b> amplifier: gain 4, gain error 0.1%, <b>input impedance</b> ≥ 10 kΩ</p><img src="img/ex8-4-inverting.png" alt="8-4 反相放大器"><ul><li><b>反相放大器／輸入阻抗</b> $A_v=-\frac{R_1}{R_2}$，$R_{in}=R_2$</li><li><b>增益誤差</b> $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$</li><li><b>反相（有限 $A_0$）</b> $A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]$</li></ul></figure>
+    <figure class="cc"><figcaption>8-3 非反相放大器</figcaption><p class="en"><b>noninverting</b> amplifier, op amp gain 1000…<b>gain error</b> for gain 5 / 50</p><img src="../../public/note-images/ec-week10-ch8/03-virtual-short.png" alt="8-3 非反相放大器"><ul><li><b>非反相放大器</b> $A_v=1+\frac{R_1}{R_2}$（$R_2$接地）</li><li><b>有限開路增益</b> $A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}$</li><li><b>增益誤差</b> $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$，$G=1+\frac{R_1}{R_2}$（反相也用這個$G$）</li></ul></figure>
+    <figure class="cc"><figcaption>8-4 反相放大器</figcaption><p class="en"><b>Design</b> the <b>inverting</b> amplifier: gain 4, gain error 0.1%, <b>input impedance</b> ≥ 10 kΩ</p><img src="img/ex8-4-inverting.png" alt="8-4 反相放大器"><ul><li><b>反相放大器／輸入阻抗</b> $A_v=-\frac{R_1}{R_2}$，$R_{in}=R_2$</li><li><b>增益誤差</b> $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$，$G=1+\frac{R_1}{R_2}$（反相也用這個$G$）</li><li><b>反相（有限 $A_0$）</b> $A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]$</li></ul><p class="nt">增益 4 → $G=1+4=5$，誤差用 5 算、不是 4</p></figure>
     <figure class="cc"><figcaption>12-37 會不會振盪</figcaption><p class="en">A <b>three-pole feedback system</b>…Does this system <b>oscillate</b>?</p><img src="../../public/note-images/ec-week11-ch12/41-example-oscillation.png" alt="12-37 會不會振盪"><ul><li><b>不穩定（振盪）條件</b> $KH(j\omega_1)=-1$；$\angle KH=-180°$處$\lvert KH\rvert\ge1$就振盪</li></ul></figure>
-    <figure class="cc"><figcaption>12-38 三級 CS、K = 1</figcaption><p class="en">Negative feedback <b>K = 1</b> around a <b>three-stage amplifier</b>…<b>condition for stability</b></p><img src="../../public/note-images/ec-week11-ch12/45-three-stage-amp.png" alt="12-38 三級 CS、K = 1"><ul><li><b>單一極點的響應</b> $-20\text{ dB/dec}$，$\omega_p$處$-45°$，$10\omega_p$約$-90°$</li><li><b>三級相同共源的穩定條件</b> $\omega_{PX}=\sqrt3\,\omega_p$，$\lvert H(\omega_{PX})\rvert=\frac{(g_mR_D)^3}{8}\lt1\Rightarrow g_mR_D\lt2$</li></ul></figure>
-    <figure class="cc"><figcaption>Lab 6 相移振盪器</figcaption><p class="en">BJT <b>phase-shift oscillator</b>: <b>oscillation frequency</b>, Barkhausen</p><img src="../../public/note-images/ec-week13-handout/lab6-schematic.png" alt="Lab 6 相移振盪器"><ul><li><b>正回授振盪條件</b> $\lvert A\beta\rvert\ge1$，$\angle A\beta=360°$</li><li><b>振盪頻率</b> $f_0=\frac{1}{2\pi RC\sqrt6}$（$\sqrt6=2.449$）</li><li><b>所需增益</b> $\beta(j\omega_0)=-\frac{1}{29}\Rightarrow \lvert A\rvert\ge29$</li></ul></figure>
+    <figure class="cc"><figcaption>12-38 三級 CS、K = 1</figcaption><p class="en">Negative feedback <b>K = 1</b> around a <b>three-stage amplifier</b>…<b>condition for stability</b></p><img src="../../public/note-images/ec-week11-ch12/45-three-stage-amp.png" alt="12-38 三級 CS、K = 1"><ul><li><b>單一極點的響應</b> $-20\text{ dB/dec}$，$\omega_p$處$-45°$，$10\omega_p$約$-90°$</li><li><b>三級相同共源的穩定條件</b> $\omega_{PX}=\sqrt3\,\omega_p$，$\lvert H(\omega_{PX})\rvert=\frac{(g_mR_D)^3}{8}\lt1\Rightarrow g_mR_D\lt2$</li></ul><p class="nt">畫 Bode：$\omega_p=\frac{1}{R_DC_1}$；低頻增益 $(g_mR_D)^3$，過 $\omega_p$ 後 $-60$ dB/dec；相位 $0°$ → $\omega_p$ 處 $-135°$ → 高頻 $-270°$</p></figure>
+    <figure class="cc"><figcaption>Lab 5 反相加法器／減法器</figcaption><p class="en"><b>inverting summer</b>｜<b>difference amplifier</b></p><div class="two"><div><svg viewBox="0 0 110 86"><path d="M62 22V58L92 40ZM92 40H108M54 31H62M54 31V8H62M82 8H98V40M65 31H69M65 49H69M67 47V51M62 8 L64 5 L67 11 L70 5 L73 11 L76 5 L79 11 L82 8M12 17H18M18 17 L20 14 L23 20 L26 14 L29 20 L32 14 L35 20 L38 17M38 17H46V45M46 31H54M12 45H18M18 45 L20 42 L23 48 L26 42 L29 48 L32 42 L35 48 L38 45M38 45H46M62 49H56V62M51 62h10M53 65h6M55 68h2"/><circle class="f" cx="46" cy="31" r="1.7"/><circle class="f" cx="54" cy="31" r="1.7"/><circle class="f" cx="98" cy="40" r="1.7"/><text x="0" y="20">V1</text><text x="0" y="48">V2</text><text x="23" y="12">R1</text><text x="23" y="40">R2</text><text x="67" y="18">Rf</text><text x="90" y="53">Vout</text></svg>$V_{out}=-\left(\frac{R_f}{R_1}V_1+\frac{R_f}{R_2}V_2\right)$</div><div><svg viewBox="0 0 110 86"><path d="M62 22V58L92 40ZM92 40H108M54 31H62M54 31V8H62M82 8H98V40M65 31H69M65 49H69M67 47V51M62 8 L64 5 L67 11 L70 5 L73 11 L76 5 L79 11 L82 8M12 31H22M22 31 L24 28 L27 34 L30 28 L33 34 L36 28 L39 34 L42 31M42 31H54M12 49H22M22 49 L24 46 L27 52 L30 46 L33 52 L36 46 L39 52 L42 49M42 49H62M54 49V53M54 53 L51 55 L57 58 L51 61 L57 64 L51 67 L57 70 L54 73M54 73V76M49 76h10M51 79h6M53 82h2"/><circle class="f" cx="54" cy="49" r="1.7"/><circle class="f" cx="54" cy="31" r="1.7"/><circle class="f" cx="98" cy="40" r="1.7"/><text x="0" y="34">V2</text><text x="0" y="52">V1</text><text x="27" y="26">R2</text><text x="27" y="61">R1</text><text x="60" y="67">R3</text><text x="67" y="18">R4</text><text x="90" y="53">Vout</text></svg>四顆相等：$V_{out}=V_1-V_2$<br>（進 ＋ 的減進 − 的）</div></div><p class="nt">一路 AC、一路 DC → 代 AC 的兩個極值，各自檢查有沒有超出擺幅</p></figure>
   </section>
   </div>
 <!-- CIRCUITS:END -->
@@ -259,7 +268,7 @@
       <tr><td><b>單位增益放大器</b> <i>unity-gain buffer (voltage follower)</i><br>$A_v=\frac{A_0}{1+A_0}\approx1$</td></tr>
       <tr><td><b>非反相放大器</b> <i>noninverting amplifier</i><span class="ex">8-3、Lab 4</span><br>$A_v=1+\frac{R_1}{R_2}$（$R_2$接地）</td></tr>
       <tr><td><b>有限開路增益</b> <i>finite open-loop gain</i><span class="ex">8-3</span><br>$A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}$</td></tr>
-      <tr><td><b>增益誤差</b> <i>gain error</i><span class="ex">8-3、8-4</span><br>$\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$</td></tr>
+      <tr><td><b>增益誤差</b> <i>gain error</i><span class="ex">8-3、8-4</span><br>$\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$，$G=1+\frac{R_1}{R_2}$（反相也用這個$G$）</td></tr>
       <tr><td><b>反相放大器／輸入阻抗</b> <i>inverting amplifier; input impedance</i><span class="ex">8-4、Lab 4</span><br>$A_v=-\frac{R_1}{R_2}$，$R_{in}=R_2$</td></tr>
       <tr><td><b>反相（有限 $A_0$）</b> <i>inverting, finite $A_0$</i><span class="ex">8-4</span><br>$A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]$</td></tr>
       <tr><td><b>訊號源內阻</b> <i>source resistance</i><span class="ex">Lab 4</span><br>$\lvert A_v\rvert=\frac{R_1}{R_s+R_2}$（反相）</td></tr>
@@ -281,8 +290,10 @@
       <tr><td><b>正回授振盪條件</b> <i>Barkhausen criterion</i><span class="ex">Lab 6</span><br>$\lvert A\beta\rvert\ge1$，$\angle A\beta=360°$</td></tr>
       <tr><td><b>振盪頻率</b> <i>oscillation frequency</i><span class="ex">Lab 6</span><br>$f_0=\frac{1}{2\pi RC\sqrt6}$（$\sqrt6=2.449$）</td></tr>
       <tr><td><b>所需增益</b> <i>required amplifier gain</i><span class="ex">Lab 6</span><br>$\beta(j\omega_0)=-\frac{1}{29}\Rightarrow \lvert A\rvert\ge29$</td></tr>
+      <tr><td><b>三級 RC 階梯（推導 1/29）</b> <i>RC-ladder transfer function</i><span class="ex">Lab 6</span><br>$\beta=\frac{1}{1+6a+5a^2+a^3}$，$a=\frac{1}{j\omega RC}$；虛部$=0\Rightarrow(\omega RC)^2=\frac16$，實部$=1-5\times6=-29$</td></tr>
       <tr><td><b>時間差換相位</b> <i>phase from time delay</i><span class="ex">Lab 6</span><br>$\Delta\phi=\frac{\Delta T}{T}\times360°$</td></tr>
     </table>
+    <figure class="cc lab6"><figcaption>Lab 6 電路：CE 放大器（180°）＋三級 RC（180°）</figcaption><img src="../../public/note-images/ec-week13-handout/lab6-schematic.png" alt="Lab 6 相移振盪器"></figure>
   </section>
   </div>
   <div class="col">

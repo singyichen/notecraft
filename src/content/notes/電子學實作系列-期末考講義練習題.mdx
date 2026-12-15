@@ -27,8 +27,8 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 | 面 | 內容 |
 | --- | --- |
-| 第一面 | 電路符號、[解題模板](#解題模板)（四類題的步驟＋英文句型），以及講義例題與 Lab 6 的電路卡：每張是電路圖、題目英文關鍵句與該題要寫的核心公式 |
-| 第二面 | 公式總表：CH4、CH6、CH7、CH8、CH12 與 Lab 5、Lab 6 共 59 條，每條附中文與英文名稱和用到它的例題，最後是常數與四種放大器的拓撲表（內容和下面的[公式總表](#公式總表)相同） |
+| 第一面 | 電路符號、[解題模板](#解題模板)（四類題的步驟＋英文句型），以及講義例題與 Lab 5 的電路卡：每張是電路圖、題目英文關鍵句、該題要寫的核心公式與容易卡住的步驟 |
+| 第二面 | 公式總表：CH4、CH6、CH7、CH8、CH12 與 Lab 5、Lab 6 共 60 條，每條附中文與英文名稱和用到它的例題，另有 Lab 6 電路圖與常數表（內容和下面的[公式總表](#公式總表)相同） |
 
 ## 題目總覽
 
@@ -657,7 +657,7 @@ $$
 
 | 步驟 | 要寫的式子／判斷 | 英文句型 |
 | --- | --- | --- |
-| 1 | 回授接 − 端＝負回授 → 虛短路；接 ＋ 端或沒回授 → 比較器、輸出到 $\pm V_{sat}$ | *With negative feedback, $v_-=v_+$ (virtual short).*<br />*Without negative feedback, the output saturates at $\pm V_{sat}$.* |
+| 1 | 先看回授接哪端：<br />**接 −（負回授）**：$v_+\approx v_-$，往下寫 KCL<br />**沒回授（比較器）**：$v_+\gt v_-$ → $+V_{sat}$，反之 $-V_{sat}$<br />**接 ＋（正回授）**：$V_{out}$ 分別代 $\pm V_{sat}$，用 $v_+=v_-$ 各解一個翻轉門檻；輸入沒超過門檻就不翻 | *With negative feedback, $v_-\approx v_+$ (virtual short).*<br />*Open loop: the output saturates at $\pm V_{sat}$.*<br />*With positive feedback, the output switches when $v_+=v_-$.* |
 | 2 | 在 − 端寫 KCL | *Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.* |
 | 3 | 解出增益 | *Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).* |
 | 4 | 檢查擺幅／有限 $A_0$ | *Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.*<br />*The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.* |
@@ -730,7 +730,7 @@ $$
 | 單位增益放大器（unity-gain buffer (voltage follower)） | $A_v=\frac{A_0}{1+A_0}\approx1$ | — |
 | 非反相放大器（noninverting amplifier） | $A_v=1+\frac{R_1}{R_2}$（$R_2$接地） | 8-3、Lab 4 |
 | 有限開路增益（finite open-loop gain） | $A_v=\frac{A_0}{1+\frac{R_2}{R_1+R_2}A_0}=\frac{G}{1+G/A_0}$ | 8-3 |
-| 增益誤差（gain error） | $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$ | 8-3、8-4 |
+| 增益誤差（gain error） | $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}=\frac{G}{A_0}$，$G=1+\frac{R_1}{R_2}$（反相也用這個$G$） | 8-3、8-4 |
 | 反相放大器／輸入阻抗（inverting amplifier; input impedance） | $A_v=-\frac{R_1}{R_2}$，$R_{in}=R_2$ | 8-4、Lab 4 |
 | 反相（有限 $A_0$）（inverting, finite $A_0$） | $A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]$ | 8-4 |
 | 訊號源內阻（source resistance） | $\lvert A_v\rvert=\frac{R_1}{R_s+R_2}$（反相） | Lab 4 |
@@ -771,6 +771,7 @@ $$
 | 正回授振盪條件（Barkhausen criterion） | $\lvert A\beta\rvert\ge1$，$\angle A\beta=360°$ | Lab 6 |
 | 振盪頻率（oscillation frequency） | $f_0=\frac{1}{2\pi RC\sqrt6}$（$\sqrt6=2.449$） | Lab 6 |
 | 所需增益（required amplifier gain） | $\beta(j\omega_0)=-\frac{1}{29}\Rightarrow \lvert A\rvert\ge29$ | Lab 6 |
+| 三級 RC 階梯（推導 1/29）（RC-ladder transfer function） | $\beta=\frac{1}{1+6a+5a^2+a^3}$，$a=\frac{1}{j\omega RC}$；虛部$=0\Rightarrow(\omega RC)^2=\frac16$，實部$=1-5\times6=-29$ | Lab 6 |
 | 時間差換相位（phase from time delay） | $\Delta\phi=\frac{\Delta T}{T}\times360°$ | Lab 6 |
 
 ### 常數
