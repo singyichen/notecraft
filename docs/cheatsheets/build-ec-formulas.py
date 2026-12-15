@@ -65,7 +65,7 @@ CHAPTERS = [
         ('oa-inv', '反相放大器／輸入阻抗', 'inverting amplifier; input impedance', r'A_v=-\frac{R_1}{R_2}，R_{in}=R_2', '8-4、Lab 4'),
         ('oa-inv-f', '反相（有限 $A_0$）', 'inverting, finite $A_0$', r'A_v\approx-\frac{R_1}{R_2}\left[1-\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}\right]', '8-4'),
         ('oa-rs', '訊號源內阻', 'source resistance', r'\lvert A_v\rvert=\frac{R_1}{R_s+R_2}（反相）', 'Lab 4'),
-        ('oa-swing', '輸出擺幅', 'output swing / clipping', r'V_{EE}\lt V_{out}\lt V_{CC}；V_{in,pp,max}=\frac{2V_{sat}}{\lvert A_v\rvert}', 'Lab 4'),
+        ('oa-swing', '輸出擺幅', 'output swing / clipping', r'峰、谷超出題給 \pm V_{sat} 就削平；V_{in,pp,max}=\frac{2V_{sat}}{\lvert A_v\rvert}', 'Lab 4'),
     ]),
     ('Lab5', 'Lab 5 加法與減法', [
         ('sum-inv', '反相加法器', 'inverting summing amplifier', r'V_{out}=-\sum_k\frac{R_f}{R_k}V_k', 'Lab 5'),
@@ -82,9 +82,9 @@ CHAPTERS = [
         ('fb-lin', '線性化', 'linearization', r'\frac{A_i}{1+KA_i}\to\frac1K', ''),
         ('fb-vv', '電壓–電壓回授', 'voltage-voltage (series-shunt)', r'\frac{A_0}{1+KA_0}，R_{in}\times(1+KA_0)，R_{out}\div(1+KA_0)', ''),
         ('fb-vc', '電壓–電流回授', 'voltage-current (shunt-shunt)', r'\frac{V_{out}}{I_{in}}=\frac{R_0}{1+KR_0}，R_{in}、R_{out}\div(1+KR_0)', ''),
-        ('fb-osc', '不穩定（振盪）條件', 'instability / Barkhausen', r'KH(j\omega_1)=-1；\angle KH=-180° 處 \lvert KH\rvert\ge1 就振盪', '12-37、Lab 6'),
+        ('fb-osc', '不穩定（振盪）條件', 'instability / Barkhausen', r'KH(j\omega_1)=-1；\angle KH=-180° 處 \lvert KH\rvert\ge1 就振盪（\gt1 起振、=1 臨界）', '12-37、Lab 6'),
         ('fb-pole', '單一極點的響應', 'single pole response', r'-20\text{ dB/dec}，\omega_p 處 -45°，10\omega_p 約 -90°', '12-38'),
-        ('fb-pm', '相位邊限', 'phase margin', r'\text{PM}=\angle H(\omega_{GX})+180°；穩定 ⇔ \omega_{GX}\lt\omega_{PX}，\text{PM}\gt60° 佳', ''),
+        ('fb-pm', '相位邊限', 'phase margin', r'\text{PM}=\angle H(\omega_{GX})+180°；穩定 ⇔ \omega_{GX}\lt\omega_{PX}，\text{PM}\gt60° 佳。\omega_{GX}：\lvert KH\rvert=0\text{ dB} 處讀相位；\omega_{PX}：\angle KH=-180° 處讀增益', ''),
         ('fb-3st', '三級相同共源的穩定條件', 'three-stage stability', r'\omega_{PX}=\sqrt3\,\omega_p，\lvert H(\omega_{PX})\rvert=\frac{(g_mR_D)^3}{8}\lt1⇒g_mR_D\lt2', '12-38'),
         ('fb-comp', '頻率補償', 'frequency compensation', r'\text{PM}=45°：\omega_p\prime=\frac{\omega_{p2}}{KA_0}', ''),
         ('fb-miller', '米勒等效電容', 'Miller compensation', r'C_{eq}=\left[1+g_{m5}(r_{O5}\parallel r_{O6})\right]C_c', ''),
@@ -103,11 +103,11 @@ CONCEPT_AFTER = {'output offset': 'CH7', 'saturation': 'CH7', 'amplitude limitin
                  'negative / positive feedback': 'mid', 'biasing': 'mid', 'coupling / bypass capacitor': 'mid'}
 # 基本概念（教授提示「記得抄基本概念」）：小抄第二面右欄與筆記同一份。(中文, English, 內容)
 CONCEPTS = [
-    ('理想運放', 'ideal op amp', r'$A_0=\infty$ → 負回授下虛短路；$R_{in}=\infty$ → 輸入腳不吸電流，才能寫 KCL；$R_{out}=0$ → 輸出不受負載影響；頻寬 $=\infty$；共模增益 $=0$'),
+    ('理想運放', 'ideal op amp', r'$A_0=\infty$ → 負回授且輸出沒飽和時 $v_+\approx v_-$；$R_{in}=\infty$ → $i_\pm=0$，KCL 不計流入運放的電流；$R_{out}=0$ → 輸出不受負載影響；頻寬 $=\infty$；共模增益 $=0$'),
     ('訊號進哪一端', 'noninverting / inverting input', r'進 ＋ → 同相（in phase）；進 − → 反相 $180°$'),
     ('虛接地', 'virtual ground', r'負回授且 ＋ 端接地 → $v_-\approx0$，但沒有真的接到地'),
     ('增益看位置、不看編號', 'feedback / input resistor', r'反相 $=-\frac{R_{回授}}{R_{輸入}}$，非反相 $=1+\frac{R_{回授}}{R_{接地}}$；Lab 4 講義的 $R_1$、$R_2$ 和 Razavi 相反'),
-    ('輸入阻抗比較', 'input impedance', r'非反相：極高，不拉低訊號源；反相：只有輸入電阻那麼大'),
+    ('輸入阻抗比較', 'input impedance', r'非反相：極高，不拉低訊號源；反相：＝輸入電阻'),
     ('混音用反相加法器', 'audio mixing', r'− 端是虛接地，各路互不干擾，權重 $\frac{R_f}{R_k}$ 各自調'),
     ('$V_1=V_2$ 時減法器輸出不為 0', 'output offset', r'電阻不匹配、運放輸入偏移電壓與偏壓電流'),
     ('振幅不會無限變大', 'amplitude limiting', r'$\lvert A\beta\rvert\gt1$ 起振；振幅變大後電晶體進入非線性，增益下降到 $\lvert A\beta\rvert=1$ 就穩住'),
@@ -193,7 +193,7 @@ TEMPLATES = [
         (r'$g_m=\frac{2I_D}{V_{ov}}$', [r'The drain voltage changes by $\Delta V_D\approx-g_mR_D\,\Delta V_G=\dots$']),
     ]),
     ('③ 運放', '8-3、8-4、Lab 4、Lab 5', [
-        (r'先看回授接哪端：<br />**接 −（負回授）**：$v_+\approx v_-$，往下寫 KCL<br />**沒回授（比較器）**：$v_+\gt v_-$ → $+V_{sat}$，反之 $-V_{sat}$<br />**接 ＋（正回授）**：$V_{out}$ 分別代 $\pm V_{sat}$，用 $v_+=v_-$ 各解一個翻轉門檻；輸入沒超過門檻就不翻',
+        (r'先看回授接哪端：<br />**接 −（負回授）**：沒飽和 → $v_+\approx v_-$，寫 KCL<br />**沒回授（比較器）**：$v_+\gt v_-$ → $+V_{sat}$，反之 $-V_{sat}$<br />**接 ＋（正回授）**：$V_{out}$ 分別代 $\pm V_{sat}$，用 $v_+=v_-$ 各解一個翻轉門檻；輸入沒超過門檻就不翻',
          [r'With negative feedback, $v_-\approx v_+$ (virtual short).', r'Open loop: the output saturates at $\pm V_{sat}$.', r'With positive feedback, the output switches when $v_+=v_-$.']),
         ('在 − 端寫 KCL', [r'Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.']),
         ('解出增益', [r'Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).']),
