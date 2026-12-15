@@ -27,8 +27,8 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 | 面 | 內容 |
 | --- | --- |
-| 第一面 | 電路符號、[解題模板](#解題模板)（四類題的步驟＋英文句型），以及講義例題與 Lab 5 的電路卡：每張是電路圖、題目英文關鍵句、該題要寫的核心公式與容易卡住的步驟 |
-| 第二面 | 公式總表：CH4、CH6、CH7、CH8、CH12 與 Lab 5、Lab 6 共 60 條，每條附中文與英文名稱和用到它的例題，另有 Lab 6 電路圖與常數表（內容和下面的[公式總表](#公式總表)相同） |
+| 第一面 | 電路符號、[解題模板](#解題模板)（四類題的步驟＋英文句型），以及講義例題、Lab 5、隨耦器與比較器的電路卡：每張是電路圖、題目英文關鍵句、該題要寫的核心公式與容易卡住的步驟 |
+| 第二面 | 公式總表：CH4、CH6、CH7、CH8、CH12 與 Lab 5、Lab 6 共 60 條，每條附中文與英文名稱和用到它的例題，另有 Lab 6 電路圖、常數表與[基本概念](#基本概念)（內容和下面的[公式總表](#公式總表)相同） |
 
 ## 題目總覽
 
@@ -789,6 +789,23 @@ $$
 | uA741 迴轉率（slew rate） | $0.5\text{ V/}\mu\text{s}$ | 大訊號失真 |
 | uA741 輸出擺幅（output swing） | $\pm15\text{ V}$供電$\approx\pm14\text{ V}$ | 削平 |
 | 相移振盪器常數（phase-shift constants） | $\sqrt6=2.449$，$\beta=-\frac{1}{29}$ | Lab 6 |
+
+### 基本概念
+
+| 概念 | 重點 |
+| --- | --- |
+| 理想運放（ideal op amp） | $A_0=\infty$ → 負回授下虛短路；$R_{in}=\infty$ → 輸入腳不吸電流，才能寫 KCL；$R_{out}=0$ → 輸出不受負載影響；頻寬 $=\infty$；共模增益 $=0$ |
+| 訊號進哪一端（noninverting / inverting input） | 進 ＋ → 同相（in phase）；進 − → 反相 $180°$ |
+| 虛接地（virtual ground） | 負回授且 ＋ 端接地 → $v_-\approx0$，但沒有真的接到地 |
+| 增益看位置、不看編號（feedback / input resistor） | 反相 $=-\frac{R_{\text{回授}}}{R_{\text{輸入}}}$，非反相 $=1+\frac{R_{\text{回授}}}{R_{\text{接地}}}$；Lab 4 講義的 $R_1$、$R_2$ 和 Razavi 相反 |
+| 輸入阻抗比較（input impedance） | 非反相：極高，不拉低訊號源；反相：只有輸入電阻那麼大 |
+| 混音用反相加法器（audio mixing） | − 端是虛接地，各路互不干擾，權重 $\frac{R_f}{R_k}$ 各自調 |
+| $V_1=V_2$ 時減法器輸出不為 0（output offset） | 電阻不匹配、運放輸入偏移電壓與偏壓電流 |
+| 振幅不會無限變大（amplitude limiting） | $\lvert A\beta\rvert\gt1$ 起振；振幅變大後電晶體進入非線性，增益下降到 $\lvert A\beta\rvert=1$ 就穩住 |
+| 負回授與正回授（negative / positive feedback） | 負：增益變小，換來穩定、失真小、頻寬大（放大器）；正：同相、加強輸入（振盪器、遲滯比較器） |
+| 偏壓的目的（biasing） | 直流把工作點定在放大區；偏錯 → 削平、不起振 |
+| 耦合電容與旁路電容（coupling / bypass capacitor） | 耦合：隔直流、通交流，不動到偏壓；旁路：並在 $R_E$ 上，交流視為短路 → 增益變大 |
+| 「飽和」意思相反（saturation） | 放大時 MOS 用飽和區，BJT 用主動區 |
 
 ## 例題用到的公式
 

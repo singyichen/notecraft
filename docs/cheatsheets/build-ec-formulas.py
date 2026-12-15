@@ -98,6 +98,25 @@ CHAPTERS = [
     ]),
 ]
 
+# 右欄放不下的幾列改放其他欄（鍵是 CONCEPTS 的英文名）
+CONCEPT_AFTER = {'output offset': 'CH7', 'saturation': 'CH7', 'amplitude limiting': 'Lab6',
+                 'negative / positive feedback': 'mid', 'biasing': 'mid', 'coupling / bypass capacitor': 'mid'}
+# 基本概念（教授提示「記得抄基本概念」）：小抄第二面右欄與筆記同一份。(中文, English, 內容)
+CONCEPTS = [
+    ('理想運放', 'ideal op amp', r'$A_0=\infty$ → 負回授下虛短路；$R_{in}=\infty$ → 輸入腳不吸電流，才能寫 KCL；$R_{out}=0$ → 輸出不受負載影響；頻寬 $=\infty$；共模增益 $=0$'),
+    ('訊號進哪一端', 'noninverting / inverting input', r'進 ＋ → 同相（in phase）；進 − → 反相 $180°$'),
+    ('虛接地', 'virtual ground', r'負回授且 ＋ 端接地 → $v_-\approx0$，但沒有真的接到地'),
+    ('增益看位置、不看編號', 'feedback / input resistor', r'反相 $=-\frac{R_{回授}}{R_{輸入}}$，非反相 $=1+\frac{R_{回授}}{R_{接地}}$；Lab 4 講義的 $R_1$、$R_2$ 和 Razavi 相反'),
+    ('輸入阻抗比較', 'input impedance', r'非反相：極高，不拉低訊號源；反相：只有輸入電阻那麼大'),
+    ('混音用反相加法器', 'audio mixing', r'− 端是虛接地，各路互不干擾，權重 $\frac{R_f}{R_k}$ 各自調'),
+    ('$V_1=V_2$ 時減法器輸出不為 0', 'output offset', r'電阻不匹配、運放輸入偏移電壓與偏壓電流'),
+    ('振幅不會無限變大', 'amplitude limiting', r'$\lvert A\beta\rvert\gt1$ 起振；振幅變大後電晶體進入非線性，增益下降到 $\lvert A\beta\rvert=1$ 就穩住'),
+    ('負回授與正回授', 'negative / positive feedback', r'負：增益變小，換來穩定、失真小、頻寬大（放大器）；正：同相、加強輸入（振盪器、遲滯比較器）'),
+    ('偏壓的目的', 'biasing', r'直流把工作點定在放大區；偏錯 → 削平、不起振'),
+    ('耦合電容與旁路電容', 'coupling / bypass capacitor', r'耦合：隔直流、通交流，不動到偏壓；旁路：並在 $R_E$ 上，交流視為短路 → 增益變大'),
+    ('「飽和」意思相反', 'saturation', r'放大時 MOS 用飽和區，BJT 用主動區'),
+]
+
 # 小抄第一面的例題電路卡：圖（相對於 docs/cheatsheets/）＋該題的核心公式（EXAMPLES 的 id）
 IMG = '../../public/note-images/'
 CIRCUITS = [  # (欄, 標題, 圖, 公式 id, 題目英文關鍵句：判斷考哪個領域)
@@ -143,9 +162,20 @@ def lab5_card():
                [(54, 49)], [(0, 34, 'V2'), (0, 52, 'V1'), (27, 26, 'R2'), (27, 61, 'R1'), (60, 67, 'R3'), (67, 18, 'R4')])
     return ('    <figure class="cc"><figcaption>Lab 5 反相加法器／減法器</figcaption>'
             '<p class="en"><b>inverting summer</b>｜<b>difference amplifier</b></p>'
-            f'<div class="two"><div>{add}$V_{{out}}=-\\left(\\frac{{R_f}}{{R_1}}V_1+\\frac{{R_f}}{{R_2}}V_2\\right)$</div>'
-            f'<div>{sub}四顆相等：$V_{{out}}=V_1-V_2$<br>（進 ＋ 的減進 − 的）</div></div>'
+            f'<div class="two"><div>{add}$V_{{out}}=-\\left(\\frac{{R_f}}{{R_1}}V_1+\\frac{{R_f}}{{R_2}}V_2\\right)$<br>用途：多路加權相加</div>'
+            f'<div>{sub}四顆相等：$V_{{out}}=V_1-V_2$<br>（進 ＋ 的減進 − 的）<br>用途：取兩路差、去共模</div></div>'
             '<p class="nt">一路 AC、一路 DC → 代 AC 的兩個極值，各自檢查有沒有超出擺幅</p></figure>')
+
+
+def opamp_card():
+    tri = '<svg viewBox="0 0 110 58"><path d="M62 16V52L92 34ZM92 34H108M65 25H69M65 43H69M67 41V45'
+    end = '<text x="92" y="47">Vout</text></svg>'
+    buf = tri + 'M62 25H52V7H98V34M62 43H26"/><circle class="f" cx="98" cy="34" r="1.7"/><text x="4" y="46">Vin</text>' + end
+    cmp_ = tri + 'M62 25H30M62 43H30"/><text x="4" y="28">Vref</text><text x="4" y="46">Vin</text>' + end
+    return ('    <figure class="cc opa"><figcaption>電壓隨耦器／比較器</figcaption>'
+            '<p class="en"><b>voltage follower (buffer)</b>｜<b>comparator</b></p>'
+            f'<div class="two"><div>{buf}輸出接回 −：$V_{{out}}\\approx V_{{in}}$<br>用途：隔開訊號源與負載</div>'
+            f'<div>{cmp_}$V_{{in}}\\gt V_{{ref}}$ → $+V_{{sat}}$<br>用途：判斷有沒有過門檻</div></div></figure>')
 
 
 # 解題模板：四類題的步驟（中文動作＋要寫的式子）與可以直接抄的英文句型；小抄第一面 §B 與筆記「解題模板」同一份
@@ -234,6 +264,16 @@ def cell(t):
     return t if ('$' in t or not re.search(r'[\\_^]', t)) else mix(t)
 
 
+def cjk_sub(t):
+    """數學式下標裡的中文要包 \\text，KaTeX 才排得出來。"""
+    return re.sub(r'_\{([\u4e00-\u9fff]+)\}', r'_{\\text{\1}}', t)
+
+
+def concept_rows(after):
+    return ''.join(f'<tr><td><b>{zh}</b> <i>{esc(en)}</i><br>{cjk_sub(t)}</td></tr>'
+                   for zh, en, t in CONCEPTS if CONCEPT_AFTER.get(en) == after)
+
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -251,14 +291,21 @@ def html_block():
                 t = f'<span class="ex">{esc(tag)}</span>' if tag else ''
                 out.append(f'      <tr><td><b>{esc(zh)}</b> <i>{esc(en)}</i>{t}<br>{mix(tex)}</td></tr>')
             out.append('    </table>')
+            extra = concept_rows(k)
+            if extra:
+                out.append(f'    <table class="fx">{extra}</table>')
             if k == 'Lab6':  # 電路圖放第二面：第一面放不下，這裡也能印大一點
-                out.append(f'    <figure class="cc lab6"><figcaption>Lab 6 電路：CE 放大器（180°）＋三級 RC（180°）</figcaption>'
+                out.append(f'    <figure class="cc lab6"><figcaption>Lab 6 電路：CE（180°）＋三級 RC（180°）</figcaption>'
                            f'<img src="{IMG}ec-week13-handout/lab6-schematic.png" alt="Lab 6 相移振盪器"></figure>')
             out.append('  </section>')
+        if 'Lab6' in keys:
+            out.append(f'  <section>\n    <h2>基本概念（回授、偏壓、電容）</h2>\n    <table class="fx">{concept_rows("mid")}</table>\n  </section>')
         if keys == ['CH12']:
             rows = ''.join(f'<tr><td><b>{zh}</b> <i>{esc(en)}</i></td><td>{mix(v)}</td><td>{cell(u)}</td></tr>'
                            for zh, en, v, u in CONSTS)
             out.append(f'  <section>\n    <h2>常數</h2>\n    <table class="fx ct"><tr><th>常數</th><th>值／公式</th><th>用在</th></tr>{rows}</table>\n  </section>')
+            rows = concept_rows(None)
+            out.append(f'  <section>\n    <h2>基本概念（運放、振盪、工作區）</h2>\n    <table class="fx">{rows}</table>\n  </section>')
         out.append('  </div>')
     out.append('<!-- FORMULAS:END -->')
     return '\n'.join(out)
@@ -282,6 +329,7 @@ def circuits_block():
                        f'<img src="{img}" alt="{esc(title)}"><ul>{lis}</ul>{nt}</figure>')
         if col == 1:
             out.append(lab5_card())
+            out.append(opamp_card())
         out.append('  </section>\n  </div>')
     out.append('<!-- CIRCUITS:END -->')
     return '\n'.join(out)
@@ -332,6 +380,8 @@ def mdx_block():
         o.append('')
     o += ['### 常數', '', '| 常數 | 值／公式 | 用在 |', '| --- | --- | --- |']
     o += [f'| {zh}（{en}） | {mix(v)} | {cell(u)} |' for zh, en, v, u in CONSTS]
+    o += ['', '### 基本概念', '', '| 概念 | 重點 |', '| --- | --- |']
+    o += [f'| {zh}（{en}） | {cjk_sub(t)} |' for zh, en, t in CONCEPTS]
     o += ['', '## 例題用到的公式', '',
           '上面 10 題各自要寫出的公式。答題時先把這幾條寫上去，再代數字。', '',
           '| 例題 | 用到的公式 |', '| --- | --- |']
