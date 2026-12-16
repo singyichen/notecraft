@@ -3,7 +3,7 @@ title: "電子學實作系列：期末考 - 計算題模擬卷"
 description: "期末考是英文出題、沒有選擇題、可帶 A4 雙面小抄，範圍是期中考之後的 CH6 MOS、CH8 運算放大器、CH12 回授，以及 Lab 3 MOSFET、Lab 4 運放、Lab 5 加法減法、Lab 6 BJT 相移振盪器四個實驗的理論。四套模擬卷共 20 題：A／B／C 是計算題，每套五題各涵蓋元件、CS 級、運放組態、加法減法器與回授；D 是對應教授所說 50–60% 基礎題的基礎卷，考電路符號、訊號接運放 + 端與 − 端的行為、看電路說用途、Lab 5 實測數字的運放計算與 Lab 6 振盪頻率；題幹中英對照，答案與詳解收在可收合區塊（預設收起，先自己算），每題依答案／核心觀念／公式／常數／計算／檢查／總結／陷阱八段展開。"
 tags: ["電子學實作系列"]
 createdAt: "2026-11-21"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-16"
 ---
 
 # 期末考：計算題模擬卷
@@ -19,6 +19,12 @@ updatedAt: "2026-12-07"
 > **怎麼用**：四套各五題，**每套當一張考卷計時寫完**，再展開詳解對答案。答案預設收起來，不會不小心瞄到。小抄請用[期末考 A4 雙面小抄](/notes/電子學實作系列-期末考題庫#四份產物)那一份——它就是照這個題型重寫的。
 >
 > 觀念有疑慮時回[選擇題題庫](/notes/電子學實作系列-期末考題庫)（100 題，判斷題型，拿來確認沒有誤解）；公式查[關鍵定義與公式總表](/notes/電子學實作系列-期末考題庫#四份產物)。
+
+## 列印用空白作答卷
+
+[模擬卷空白作答卷（PDF，20 頁）](_references/電子學實作系列/電子學期末模擬卷空白作答卷.pdf)：A4、全英文題目加電路圖、一題一頁，下方留白手寫，版面比照期中考。裡面沒有答案，寫完回這一頁展開詳解核對；D1 考的就是畫電路，所以那一頁沒有圖。
+
+講義例題的版本在[講義練習題總整理](/notes/電子學實作系列-期末考講義練習題#列印用空白作答卷)。
 
 ## 四套卷的題型分布
 
@@ -48,6 +54,8 @@ A／B／C 照同一個骨架出，三次練下來每個主題各碰三次；D �
 
 > 一顆 NMOS 的 $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$、$\frac{W}{L} = 10$、$V_{TH} = 0.4\ \text{V}$，忽略通道長度調變。(a) 在 $V_{GS} = 1.0\ \text{V}$、$V_{DS} = 1.2\ \text{V}$ 下判斷工作區並求 $I_D$。(b) 同樣的 $V_{GS}$ 但 $V_{DS}$ 降到 $0.2\ \text{V}$，重做一次。(c) 求這顆元件在 $V_{GS} = 1.0\ \text{V}$ 時的深三極管區導通電阻 $R_{on}$，並說明它和 (b) 算出的 $V_{DS}/I_D$ 為什麼不相等。（20 分）
 > :en[An NMOS device has $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$, $\frac{W}{L} = 10$ and $V_{TH} = 0.4\ \text{V}$. Neglect channel-length modulation. (a) Determine the region of operation and calculate $I_D$ for $V_{GS} = 1.0\ \text{V}$ and $V_{DS} = 1.2\ \text{V}$. (b) Repeat for the same $V_{GS}$ with $V_{DS}$ reduced to $0.2\ \text{V}$. (c) Calculate the deep-triode on-resistance $R_{on}$ at $V_{GS} = 1.0\ \text{V}$ and explain why it differs from the ratio $V_{DS}/I_D$ obtained in (b). (20 points)]
+
+![NMOS 偏壓電路：閘極接 VGS = 1.0 V、汲極接 VDS（(a) 為 1.2 V、(b) 為 0.2 V）、源極接地，W/L = 10、VTH = 0.4 V](/note-images/ec-final-mock/a1.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) 飽和區，$I_D = 180\ \mu\text{A}$；(b) 三極管區，$I_D = 100\ \mu\text{A}$；(c) $R_{on} = 1.67\ \text{k}\Omega$，而 (b) 的 $V_{DS}/I_D = 2\ \text{k}\Omega$——$V_{DS} = 0.2$ V 還不夠小，二次項還沒能忽略。
@@ -114,6 +122,8 @@ $$
 > 下列共源級放大器：$V_{DD} = 2.5\ \text{V}$、$R_D = 4\ \text{k}\Omega$，NMOS 的 $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$、$\frac{W}{L} = 20$、$V_{TH} = 0.5\ \text{V}$，閘極直接接 $1.1\ \text{V}$ 的直流電壓源、源極接地，忽略通道長度調變。(a) 求偏壓電流 $I_D$ 與汲極電位 $V_{DS}$，並確認元件在飽和區。(b) 求 $g_m$ 與小訊號電壓增益。(c) 若閘極電壓升高 $10\ \text{mV}$，汲極電位變化多少？（20 分）
 > :en[Consider a common-source stage with $V_{DD} = 2.5\ \text{V}$ and $R_D = 4\ \text{k}\Omega$. The NMOS has $\mu_n C_{ox} = 100\ \mu\text{A/V}^2$, $\frac{W}{L} = 20$ and $V_{TH} = 0.5\ \text{V}$; its gate is tied to a $1.1\ \text{V}$ DC source and its source is grounded. Neglect channel-length modulation. (a) Calculate the bias current $I_D$ and the drain voltage $V_{DS}$, and verify that the device operates in saturation. (b) Determine $g_m$ and the small-signal voltage gain. (c) If the gate voltage increases by $10\ \text{mV}$, what is the change in the drain voltage? (20 points)]
 
+![共源級放大器：2.5 V 電源經 4 kΩ 汲極電阻接到 M1 的汲極 X，閘極接 1.1 V 電壓源，源極接地，W/L = 20](/note-images/ec-final-mock/a2.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $I_D = 360\ \mu\text{A}$、$V_{DS} = 1.06\ \text{V}$，$V_{DS} > V_{ov} = 0.6$ V 確實在飽和區；(b) $g_m = 1.2\ \text{mA/V}$、$A_v = -4.8$；(c) 汲極電位下降 $48\ \text{mV}$。
 
@@ -172,6 +182,8 @@ $$
 > Lab 4 的實驗一是非反相放大器，$R_2 = 100\ \text{k}\Omega$ 從反相端接地、$R_1 = 200\ \text{k}\Omega$ 從輸出接回反相端。(a) 求理想閉迴路增益。(b) 若運放的開路增益只有 $A_0 = 1000$，求增益誤差與實際的閉迴路增益。(c) 實驗當天在 $\pm 15$ V 供電下量到輸入 $8.6\ \text{V}_{pp}$、輸出 $24.7\ \text{V}_{pp}$，實測增益 $2.87$，比 (b) 低約 $4\%$。說明這個差距為什麼不可能由有限的 $A_0$ 解釋，並提出一個更合理的原因。（20 分）
 > :en[Experiment 1 of Lab 4 is a noninverting amplifier with $R_2 = 100\ \text{k}\Omega$ from the inverting input to ground and $R_1 = 200\ \text{k}\Omega$ from the output back to the inverting input. (a) Calculate the ideal closed-loop gain. (b) If the op amp has a finite open-loop gain of $A_0 = 1000$, calculate the gain error and the actual closed-loop gain. (c) Measurements taken with $\pm 15$ V supplies gave an $8.6\ \text{V}_{pp}$ input and a $24.7\ \text{V}_{pp}$ output, i.e. a measured gain of $2.87$, about $4\%$ below the result of (b). Explain why finite $A_0$ cannot account for this discrepancy and propose a more plausible cause. (20 points)]
 
+![非反相放大器：Vin 進非反相端，輸出經 R1 = 200 kΩ 接回反相端，反相端再經 R2 = 100 kΩ 接地，開路增益 A0](/note-images/ec-final-mock/a3.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $A_v = 3$；(b) 增益誤差 $0.3\%$、實際增益 $2.991$；(c) 有限 $A_0$ 只能解釋 $0.3\%$，差了一個數量級。更合理的原因是**輸出已逼近擺幅上限**——$24.7\ \text{V}_{pp}$ 相當於 $\pm 12.35$ V，而 uA741 在 $R_L = 10\ \text{k}\Omega$ 下的輸出擺幅最小規格只有 $\pm 12$ V，接近上限時增益會先軟性壓縮，波形還看不出平頂。
 
@@ -228,6 +240,8 @@ $$
 > Lab 5 的實驗一是反相加法器，兩路輸入各經一顆 $10\ \text{k}\Omega$ 進反相端，回授電阻 $R_f = 10\ \text{k}\Omega$，非反相端接地。兩路訊號同頻率同相位，$V_{in1}$ 為 $2\ \text{V}$ 峰值、$V_{in2}$ 為 $3\ \text{V}$ 峰值。(a) 求輸出的峰值與峰對峰值，並說明相位關係。(b) 現在要改成 $V_{out} = -(2V_{in1} + 0.5V_{in2})$，回授電阻仍固定 $10\ \text{k}\Omega$，求兩顆輸入電阻。(c) 以原本的輸入振幅檢查 (b) 的輸出會不會被 $\pm 15$ V 供電削平。（20 分）
 > :en[Experiment 1 of Lab 5 is an inverting summing amplifier in which each of two inputs drives the inverting node through a $10\ \text{k}\Omega$ resistor, with a feedback resistor $R_f = 10\ \text{k}\Omega$ and the noninverting input grounded. The two sources are at the same frequency and in phase, with $V_{in1} = 2\ \text{V}$ peak and $V_{in2} = 3\ \text{V}$ peak. (a) Calculate the peak and peak-to-peak output and state the phase relationship. (b) The circuit is to be redesigned for $V_{out} = -(2V_{in1} + 0.5V_{in2})$ while keeping the feedback resistor at $10\ \text{k}\Omega$. Determine the two input resistors. (c) Using the original input amplitudes, check whether the output of (b) would be clipped by the $\pm 15$ V supplies. (20 points)]
 
+![反相加法器：Vin1 與 Vin2 各經 10 kΩ 進反相端，回授電阻 Rf = 10 kΩ，非反相端接地](/note-images/ec-final-mock/a4.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $-5$ V 峰值、$10\ \text{V}_{pp}$，與兩路輸入反相；(b) $R_1 = 5\ \text{k}\Omega$、$R_2 = 20\ \text{k}\Omega$；(c) 輸出峰值 $5.5$ V，遠低於擺幅上限，不會削平。
 
@@ -281,6 +295,8 @@ $5.5\ \text{V} \ll 12\ \text{V}$，有很大的餘裕，不會削平。
 
 > 一個負回授系統的前饋增益 $A_1 = 1000$、回授因數 $K = 0.1$，前饋放大器的開迴路 $-3\ \text{dB}$ 頻寬為 $1\ \text{kHz}$。(a) 求閉迴路增益。(b) 若溫度變化使 $A_1$ 下降 $10\%$，閉迴路增益改變多少？與靈敏度公式的預測比較。(c) 求閉迴路頻寬，並用增益頻寬乘積檢查。（20 分）
 > :en[A negative-feedback system has a forward gain $A_1 = 1000$ and a feedback factor $K = 0.1$; the forward amplifier has an open-loop $-3\ \text{dB}$ bandwidth of $1\ \text{kHz}$. (a) Calculate the closed-loop gain. (b) If a temperature change reduces $A_1$ by $10\%$, by how much does the closed-loop gain change? Compare with the prediction of the sensitivity formula. (c) Calculate the closed-loop bandwidth and verify it using the gain-bandwidth product. (20 points)]
+
+![負回授系統方塊圖：輸入 X 減去回授後進 A1 = 1000 得到輸出 Y，Y 經 K = 0.1 回到相減點，開迴路頻寬 1 kHz](/note-images/ec-final-mock/a5.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $H = 9.90$；(b) 閉迴路增益只下降 $0.11\%$，與靈敏度預測的 $0.099\%$ 吻合；(c) 閉迴路頻寬 $101\ \text{kHz}$，與 $A_0\omega_0 = 1\ \text{MHz}$ 守恆一致。
@@ -351,6 +367,8 @@ $$
 > 一顆工作在飽和區的 NMOS，偏壓電流 $I_D = 0.5\ \text{mA}$、過驅動電壓 $V_{GS}-V_{TH} = 0.25\ \text{V}$、通道長度調變係數 $\lambda = 0.05\ \text{V}^{-1}$。(a) 求 $g_m$ 與 $r_o$。(b) 求本質增益，並用另一條公式驗算。(c) 保持 $\frac{W}{L}$ 不變、把偏壓電流加倍到 $1\ \text{mA}$，重新計算 $g_m$、$r_o$ 與本質增益，並說明本質增益為什麼變小。（20 分）
 > :en[An NMOS transistor operating in saturation is biased at $I_D = 0.5\ \text{mA}$ with an overdrive voltage of $0.25\ \text{V}$ and a channel-length modulation coefficient $\lambda = 0.05\ \text{V}^{-1}$. (a) Calculate $g_m$ and $r_o$. (b) Determine the intrinsic gain and verify it with an alternative expression. (c) With $\frac{W}{L}$ held constant, the bias current is doubled to $1\ \text{mA}$. Recalculate $g_m$, $r_o$ and the intrinsic gain, and explain why the intrinsic gain decreases. (20 points)]
 
+![飽和區 NMOS 的偏壓電路：汲極電流 0.5 mA、過驅動電壓 0.25 V、λ = 0.05 每伏特](/note-images/ec-final-mock/b1.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $g_m = 4\ \text{mA/V}$、$r_o = 40\ \text{k}\Omega$；(b) $g_mr_o = 160$；(c) $g_m = 5.66\ \text{mA/V}$、$r_o = 20\ \text{k}\Omega$、$g_mr_o = 113$——因為固定 $\frac{W}{L}$ 時 $g_m$ 只按 $\sqrt{I_D}$ 上升，$r_o$ 卻按 $1/I_D$ 下降，乘起來是 $1/\sqrt{I_D}$。
 
@@ -410,6 +428,8 @@ $g_m$ 上升 $\sqrt{2}$ 倍、$r_o$ 下降 2 倍，淨效果是本質增益變�
 > Lab 3 的實驗二量測 NMOS 的 $I_D$–$V_{GS}$ 轉移特性，$V_{DS}$ 固定在足以維持飽和的值。量到兩點：$V_{GS} = 1.0\ \text{V}$ 時 $I_D = 0.10\ \text{mA}$，$V_{GS} = 1.5\ \text{V}$ 時 $I_D = 0.40\ \text{mA}$。忽略通道長度調變。(a) 求臨界電壓 $V_{TH}$。(b) 求 $\mu_n C_{ox}\frac{W}{L}$。(c) 預測 $V_{GS} = 1.25\ \text{V}$ 時的汲極電流。（20 分）
 > :en[Experiment 2 of Lab 3 measures the $I_D$–$V_{GS}$ transfer characteristic of an NMOS with $V_{DS}$ held high enough to keep the device in saturation. Two points are recorded: $I_D = 0.10\ \text{mA}$ at $V_{GS} = 1.0\ \text{V}$, and $I_D = 0.40\ \text{mA}$ at $V_{GS} = 1.5\ \text{V}$. Neglect channel-length modulation. (a) Determine the threshold voltage $V_{TH}$. (b) Determine $\mu_n C_{ox}\frac{W}{L}$. (c) Predict the drain current at $V_{GS} = 1.25\ \text{V}$. (20 points)]
 
+![左：量測電路，可調的 VGS 接閘極、電流表串在汲極、VDS 固定；右：兩個量測點，1.0 V 時 0.10 mA、1.5 V 時 0.40 mA](/note-images/ec-final-mock/b2.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $V_{TH} = 0.5\ \text{V}$；(b) $\mu_nC_{ox}\frac{W}{L} = 800\ \mu\text{A/V}^2$；(c) $I_D = 225\ \mu\text{A}$。
 
@@ -466,8 +486,10 @@ $$
 
 ### B3　反相組態與訊號源內阻
 
-> 一個反相放大器的輸入電阻 $R_2 = 10\ \text{k}\Omega$、回授電阻 $R_1 = 40\ \text{k}\Omega$，運放視為理想。(a) 求理想的增益大小。(b) 訊號源有 $2\ \text{k}\Omega$ 的輸出內阻，求實際量到的增益大小。(c) 同一個訊號源改接成增益大小相同的非反相組態，量到的增益會受內阻影響嗎？說明理由。（20 分）
+> 一個反相放大器的輸入電阻 $R_2 = 10\ \text{k}\Omega$、回授電阻 $R_1 = 40\ \text{k}\Omega$，運放視為理想。(a) 求理想的增益大小。(b) 訊號源有 $2\ \text{k}\Omega$ 的輸出內阻，求實際量到的增益大小。(c) 同一個訊號源改用同一組電阻接成非反相組態，量到的增益會受內阻影響嗎？說明理由。（20 分）
 > :en[An inverting amplifier uses an input resistor $R_2 = 10\ \text{k}\Omega$ and a feedback resistor $R_1 = 40\ \text{k}\Omega$ with an ideal op amp. (a) Determine the ideal gain magnitude. (b) The source has an output resistance of $2\ \text{k}\Omega$; determine the gain magnitude actually measured. (c) The same source now drives a noninverting configuration. Is the measured gain affected by the source resistance? Justify your answer. (20 points)]
+
+![(b) 反相放大器，訊號源內阻 2 kΩ 與 R2 = 10 kΩ 串聯進反相端，回授 R1 = 40 kΩ；(c) 同一個訊號源改接非反相放大器的非反相端](/note-images/ec-final-mock/b3.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $|A_v| = 4$；(b) $|A_v| = 3.33$，低了 $17\%$；(c) 不受影響——非反相組態的訊號直接進運放的輸入腳，輸入阻抗極高，幾乎不從訊號源取電流，所以內阻上沒有壓降。
@@ -516,6 +538,8 @@ $$
 
 > Lab 5 的實驗三是減法器，四顆電阻標稱都是 $10\ \text{k}\Omega$，理想時 $V_{out} = V_{in1}-V_{in2}$。(a) $V_{in1} = 5\ \text{V}$ 峰值、$V_{in2} = 2\ \text{V}$ 峰值且同相位時，求輸出。(b) 做共模測試：兩端接到同一個 $5\ \text{V}$ 峰值的訊號。若四顆電阻中有一顆偏高 $1\%$、其餘準確，共模增益約為失配量的一半，求共模輸出振幅與整體共模拒斥比（以 dB 表示）。(c) 若改用 $\pm 5\%$ 的碳膜電阻，共模拒斥比大約剩多少 dB？（20 分）
 > :en[Experiment 3 of Lab 5 is a difference amplifier whose four resistors are all nominally $10\ \text{k}\Omega$, giving $V_{out} = V_{in1}-V_{in2}$ in the ideal case. (a) Calculate the output for $V_{in1} = 5\ \text{V}$ peak and $V_{in2} = 2\ \text{V}$ peak, in phase. (b) For a common-mode test both inputs are tied to the same $5\ \text{V}$ peak source. If one of the four resistors is $1\%$ high while the others are exact, and the resulting common-mode gain is approximately half the mismatch, calculate the common-mode output amplitude and the overall CMRR in dB. (c) Estimate the CMRR if $\pm 5\%$ carbon-film resistors are used instead. (20 points)]
+
+![(a) 減法器：Vin2 經 10 kΩ 進反相端、回授 10 kΩ；Vin1 經 10 kΩ 進非反相端、再經 10 kΩ 接地；(b) 共模測試：兩個輸入接同一個 VCM](/note-images/ec-final-mock/b4.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $3$ V 峰值（$6\ \text{V}_{pp}$），與 $V_{in1}$ 同相；(b) 共模輸出 $25\ \text{mV}$ 峰值、$\text{CMRR} = 200 = 46\ \text{dB}$；(c) 約 $32\ \text{dB}$。
@@ -578,8 +602,10 @@ $$
 > 一顆運放的開路增益 $A_0 = 10^5$、主極點在 $10\ \text{Hz}$，接成非反相放大器，回授因數 $K = 0.01$。(a) 求直流的迴路增益。(b) 求閉迴路增益。(c) 求閉迴路頻寬與增益交越頻率 $f_{GX}$，並說明兩者為什麼相等。（20 分）
 > :en[An op amp has an open-loop gain $A_0 = 10^5$ with a dominant pole at $10\ \text{Hz}$, and is connected as a noninverting amplifier with a feedback factor $K = 0.01$. (a) Calculate the DC loop gain. (b) Calculate the closed-loop gain. (c) Calculate the closed-loop bandwidth and the gain crossover frequency $f_{GX}$, and explain why they coincide. (20 points)]
 
+![非反相放大器：開路增益 10 的 5 次方、主極點 10 Hz，R1 與 R2 分壓回授，K = 0.01](/note-images/ec-final-mock/b5.svg)
+
 :::tip{collapsible title="答案與詳解"}
-**答案**：(a) $KA_0 = 1000$；(b) $H = 99.9$；(c) 兩者都是 $10\ \text{kHz}$——閉迴路頻寬的定義點正是迴路增益掉到 1 的地方，過了那裡回授就不再有壓制能力，閉迴路增益只好跟著開迴路一起下滑。
+**答案**：(a) $KA_0 = 1000$；(b) $H = 99.9$；(c) $f_{-3\text{dB}} = 10.01\ \text{kHz}$、$f_{GX} \approx 10.00\ \text{kHz}$，相差 $0.1\%$，實務上視為相同——閉迴路增益開始下滑的位置，就是迴路增益掉到 1 的地方，過了那裡回授就不再有壓制能力，閉迴路增益只好跟著開迴路一起下滑。
 
 **核心觀念**：$\omega_{GX}$ 不只是穩定性分析的參數，它同時就是**回授還有效的頻率上限**。低於它時增益由 $1/K$ 決定、高於它時由運放自己決定。
 
@@ -623,7 +649,7 @@ $$
 f_{GX} = K \cdot \text{GBW} = (0.01)(1\ \text{MHz}) = 10\ \text{kHz}
 $$
 
-兩者相同（差別只來自 $1+KA_0$ 與 $KA_0$ 的那個 1）。理由是：開迴路增益在 $f_0$ 之後以 $-20\ \text{dB/dec}$ 下滑，當它掉到 $1/K = 100$ 時，迴路增益 $K|A|$ 剛好等於 1、回授失去壓制能力，閉迴路增益從這一點開始跟著開迴路一起掉——那正是 $-3\ \text{dB}$ 的位置。
+兩者幾乎相同（差別只來自 $1+KA_0$ 與 $KA_0$ 的那個 1；迴路增益越大越接近，迴路增益只有幾倍時就不能當成相等）。理由是：開迴路增益在 $f_0$ 之後以 $-20\ \text{dB/dec}$ 下滑，當它掉到 $1/K = 100$ 時，迴路增益 $K|A|$ 剛好等於 1、回授失去壓制能力，閉迴路增益從這一點開始跟著開迴路一起掉——那幾乎就是 $-3\ \text{dB}$ 的位置。
 
 **檢查**：增益頻寬乘積守恆：閉迴路 $99.9 \times 10.01\ \text{kHz} = 1.00\ \text{MHz}$，與開迴路的 $1\ \text{MHz}$ 相同。
 
@@ -646,6 +672,8 @@ $$
 
 > 一個電阻負載的共源級，偏壓電流 $I_D = 200\ \mu\text{A}$、過驅動電壓 $0.4\ \text{V}$、$\lambda = 0.1\ \text{V}^{-1}$、$R_D = 10\ \text{k}\Omega$、$V_{DD} = 3\ \text{V}$。(a) 求 $r_o$ 與 $g_m$。(b) 求考慮 $r_o$ 的電壓增益。(c) 若忽略通道長度調變，增益會被高估多少百分比？並確認元件確實在飽和區。（20 分）
 > :en[A resistively loaded common-source stage is biased at $I_D = 200\ \mu\text{A}$ with an overdrive of $0.4\ \text{V}$, $\lambda = 0.1\ \text{V}^{-1}$, $R_D = 10\ \text{k}\Omega$ and $V_{DD} = 3\ \text{V}$. (a) Calculate $r_o$ and $g_m$. (b) Calculate the voltage gain including $r_o$. (c) By what percentage would the gain be overestimated if channel-length modulation were neglected? Also verify that the device operates in saturation. (20 points)]
+
+![共源級放大器：3 V 電源、10 kΩ 汲極電阻、偏壓電流 200 μA，小訊號 vin 串在 VGS 偏壓上，輸出取自汲極](/note-images/ec-final-mock/c1.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $r_o = 50\ \text{k}\Omega$、$g_m = 1\ \text{mA/V}$；(b) $A_v = -8.33$；(c) 忽略 $r_o$ 會算出 $-10$，高估 $20\%$；$V_{DS} = 1\ \text{V} > V_{ov} = 0.4\ \text{V}$，在飽和區。
@@ -709,6 +737,8 @@ $$
 > Lab 3 的實驗四用 NMOS 當開關驅動 LED。元件的 $\mu_nC_{ox}\frac{W}{L} = 2\ \text{mA/V}^2$、$V_{TH} = 0.7\ \text{V}$，閘極加 $5\ \text{V}$ 使其進入深三極管區。LED 的順向壓降為 $2\ \text{V}$，與一顆 $220\ \Omega$ 的限流電阻串聯後接到 $5\ \text{V}$ 電源。(a) 求開關的導通電阻 $R_{on}$。(b) 求實際流過 LED 的電流，並與忽略 $R_{on}$ 的理想值比較。(c) 若要讓 $R_{on}$ 造成的誤差小於 $5\%$，限流電阻至少要多大？（20 分）
 > :en[Experiment 4 of Lab 3 uses an NMOS as a switch to drive an LED. The device has $\mu_nC_{ox}\frac{W}{L} = 2\ \text{mA/V}^2$ and $V_{TH} = 0.7\ \text{V}$, and its gate is driven to $5\ \text{V}$ so that it operates in deep triode. The LED has a forward drop of $2\ \text{V}$ and is in series with a $220\ \Omega$ current-limiting resistor across a $5\ \text{V}$ supply. (a) Calculate the on-resistance $R_{on}$. (b) Calculate the actual LED current and compare it with the ideal value obtained by neglecting $R_{on}$. (c) How large must the current-limiting resistor be so that the error introduced by $R_{on}$ is below $5\%$? (20 points)]
 
+![NMOS 開關：5 V 電源經 220 Ω 與 LED（順向壓降 2 V）接到汲極，閘極接 5 V，源極接地](/note-images/ec-final-mock/c2.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $R_{on} = 116\ \Omega$；(b) 實際 $8.92\ \text{mA}$，理想 $13.6\ \text{mA}$，少了 $35\%$；(c) 限流電阻要大於約 $2.2\ \text{k}\Omega$。
 
@@ -767,6 +797,8 @@ $$
 > Lab 4 用 uA741 在 $\pm 15$ V 供電下工作，取輸出擺幅為 $\pm 13$ V。(a) 實驗一的非反相組態增益為 3，求輸入在多大的峰對峰值以內輸出才不會被削平。(b) 實驗二的反相組態增益大小為 2，同樣求輸入上限。(c) 講義指定輸入 $8\ \text{V}_{pp}$，說明兩個組態各自還剩多少餘裕，並指出哪一個比較危險。（20 分）
 > :en[Lab 4 operates a uA741 from $\pm 15$ V supplies; take the output swing to be $\pm 13$ V. (a) Experiment 1 uses a noninverting configuration with a gain of 3. Determine the largest peak-to-peak input for which the output is not clipped. (b) Experiment 2 uses an inverting configuration with a gain magnitude of 2; determine the corresponding input limit. (c) The lab manual specifies an $8\ \text{V}_{pp}$ input. State the remaining margin in each configuration and identify which one is closer to clipping. (20 points)]
 
+![(a) Lab 4 實驗一的非反相放大器；(b) 實驗二的反相放大器；R1 = 200 kΩ、R2 = 100 kΩ、正負 15 V 供電](/note-images/ec-final-mock/c3.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $8.67\ \text{V}_{pp}$；(b) $13\ \text{V}_{pp}$；(c) 非反相只剩 $0.67\ \text{V}_{pp}$ 的餘裕（輸出 $24$ 對上限 $26\ \text{V}_{pp}$），反相還剩 $5\ \text{V}_{pp}$——**非反相危險得多**。
 
@@ -818,6 +850,8 @@ $$
 
 > Lab 5 的實驗二是同相加法器：兩路各經一顆 $10\ \text{k}\Omega$ 接到非反相端，反相端則是一顆 $10\ \text{k}\Omega$ 對地、一顆 $10\ \text{k}\Omega$ 回授。$V_{in1} = 2\ \text{V}$ 峰值、$V_{in2} = 3\ \text{V}$ 峰值，同相位。(a) 求非反相端的電位與輸出，並說明相位關係。(b) 把 $V_{in2}$ 的產生器振幅轉到 0（蕊線仍接著），求輸出。(c) 改成把 $V_{in2}$ 的蕊線整條拔掉，求輸出，並解釋為什麼和 (b) 不同。（20 分）
 > :en[Experiment 2 of Lab 5 is a noninverting summing amplifier: two sources each drive the noninverting node through a $10\ \text{k}\Omega$ resistor, while the inverting node has a $10\ \text{k}\Omega$ resistor to ground and a $10\ \text{k}\Omega$ feedback resistor. Let $V_{in1} = 2\ \text{V}$ peak and $V_{in2} = 3\ \text{V}$ peak, in phase. (a) Calculate the noninverting-node voltage and the output, and state the phase relationship. (b) The amplitude of source 2 is turned down to zero with its lead still connected; calculate the output. (c) Instead, the lead of source 2 is removed entirely; calculate the output and explain why it differs from (b). (20 points)]
+
+![同相加法器：Vin1 與 Vin2 各經 10 kΩ 接到非反相端，反相端經 R4 = 10 kΩ 接地、經 R3 = 10 kΩ 接輸出](/note-images/ec-final-mock/c4.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) 非反相端 $2.5$ V 峰值、輸出 $5$ V 峰值（$10\ \text{V}_{pp}$），與兩路輸入同相；(b) 輸出 $2$ V 峰值；(c) 輸出 $4$ V 峰值——**拔掉是開路，不是接地**，分壓的分母從兩路變成一路。
@@ -874,6 +908,8 @@ $$
 > (a) 一顆增益頻寬乘積為 $1\ \text{MHz}$ 的運放，分別接成閉迴路增益 10 與 100，求兩者的 $-3\ \text{dB}$ 頻寬。(b) 某應用需要在 $50\ \text{kHz}$ 仍有增益 100，至少要選增益頻寬乘積多大的運放？(c) 三級相同的共源級串接後以 $K=1$ 加上負回授，穩定條件是 $g_mR_D < 2$。若 $g_m = 1\ \text{mA/V}$，求 $R_D$ 的上限與此時三級的總增益，並說明這個結果為什麼使補償成為必需。（20 分）
 > :en[(a) An op amp with a gain-bandwidth product of $1\ \text{MHz}$ is configured for closed-loop gains of 10 and 100; determine the $-3\ \text{dB}$ bandwidth in each case. (b) An application requires a gain of 100 at $50\ \text{kHz}$; what is the minimum gain-bandwidth product required? (c) Three identical common-source stages are cascaded and placed in negative feedback with $K=1$, for which the stability condition is $g_mR_D < 2$. For $g_m = 1\ \text{mA/V}$, determine the upper limit on $R_D$ and the resulting total three-stage gain, and explain why this result makes compensation necessary. (20 points)]
 
+![(a)(b) 增益頻寬乘積 1 MHz 的運放接成非反相放大器；(c) 三級相同的共源級串接，輸出經 K = 1 負回授到輸入](/note-images/ec-final-mock/c5.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $100\ \text{kHz}$ 與 $10\ \text{kHz}$；(b) 至少 $5\ \text{MHz}$；(c) $R_D < 2\ \text{k}\Omega$，三級總增益上限 $2^3 = 8$——低到沒有實用價值，所以多級放大器非補償不可。
 
@@ -925,7 +961,7 @@ $$
 
 **總結**：增益與頻寬的乘積是固定預算，級數越多相位累積越快、可用的增益上限越低——這兩件事合起來就是補償電容存在的理由。
 
-**陷阱**：(c) 看到 $g_mR_D < 2$ 就答「總增益小於 2」。那是**單級**的上限，三級要取三次方。另一個是以為「串更多級就能補回增益」——級數越多，穩定條件越嚴格，每級能拿的增益反而更少。
+**陷阱**：(c) 看到 $g_mR_D < 2$ 就答「總增益小於 2」。那是**單級**的上限，三級要取三次方。另一個是以為「串更多級就能補回增益」——級數越多，穩定條件越嚴格，每級能拿的增益反而更少。第三是回授的極性：每一級共源級反相一次，三級合起來的低頻增益是 $-(g_mR_D)^3$，所以圖上的相加點要用 $+$ 把輸出加回輸入，才是**負**回授；用 $-$ 的話低頻就變成正回授。
 :::
 
 ## 模擬卷 D
@@ -946,7 +982,7 @@ A／B／C 三套全是計算題，但教授在 2026-12 透露的方向是：滿�
 > :en[(a) Draw the circuit symbols of the following components and label every terminal: enhancement-mode NMOS and PMOS transistors (G, D, S), an NPN bipolar transistor (B, C, E), an op amp (inverting input, noninverting input, output and both supply pins), a diode (anode and cathode), a capacitor (including a polarized electrolytic capacitor) and ground. (b) Draw the complete inverting amplifier of Experiment 2 in Lab 4: a uA741, an input resistor $R_2 = 100\ \text{k}\Omega$, a feedback resistor $R_1 = 200\ \text{k}\Omega$, $\pm 15$ V supplies and a $1\ \text{kHz}$, $4$ V peak sinusoidal input. Label the uA741 pin numbers. (c) State the voltage gain and the expected output amplitude, and identify the node that acts as a virtual ground. (20 points)]
 
 :::tip{collapsible title="答案與詳解"}
-**答案**：(a) 見下方符號表；(b) 見下方接線表——訊號經 $R_2$ 進腳 2、$R_1$ 從腳 6 接回腳 2、腳 3 接地、腳 7 接 $+15$ V、腳 4 接 $-15$ V；(c) $A_v = -2$，輸出 $8$ V 峰值（$16\ \text{V}_{pp}$）、與輸入反相 $180°$，腳 2 是虛接地。
+**答案**：(a) 見下方符號表與符號圖；(b) 見下方電路圖與接線表——訊號經 $R_2$ 進腳 2、$R_1$ 從腳 6 接回腳 2、腳 3 接地、腳 7 接 $+15$ V、腳 4 接 $-15$ V；(c) $A_v = -2$，輸出 $8$ V 峰值（$16\ \text{V}_{pp}$）、與輸入反相 $180°$，腳 2 是虛接地。
 
 **核心觀念**：畫符號的分數不是在考美工，是在考**端子認得對不對**。每一個有方向的符號都藏著一個物理事實——箭頭是電流方向、運放的 + − 是兩隻功能不同的腳、二極體的橫槓是陰極。畫電路時再加一條：**運放一定要畫電源腳**，實驗裡最常見的錯誤之一就是 $\pm 15$ V 接反或漏接。
 
@@ -974,9 +1010,15 @@ A／B／C 三套全是計算題，但教授在 2026-12 透露的方向是：滿�
 | 電容 | 兩條等長平行線；電解電容一邊標 +（或畫成一直一彎） | 兩端；電解電容分正負 | 把 + 端接到較低電位，電解電容會逆偏損壞 |
 | 接地 | 一條豎線接三條由長到短的橫線 | 單一端子 | 同一張圖裡所有接地符號是**同一個節點**，不需要再畫線連起來 |
 
+![八種電路符號與端子：NMOS、PMOS、NPN、運算放大器、二極體、電容、電解電容、接地](/note-images/ec-final-mock/d1-symbols.svg)
+
 NMOS 與 PMOS 的四端畫法（帶基體端 B）也要認得：箭頭改畫在基體上，NMOS 的箭頭**朝內**指向通道（基體是 P、通道是 N，箭頭照 PN 接面由 P 指向 N），PMOS 朝外。Razavi 的講義三端與四端兩種都用，考試時看題目畫哪一種就照哪一種。
 
-(b) 反相放大器逐一列出「元件接在哪兩個節點」：
+(b) 完整電路（三角形旁的小數字是 uA741 腳位）：
+
+![Lab 4 反相放大器完整電路：Vin 經 R2 = 100 kΩ 進腳 2，R1 = 200 kΩ 從腳 6 接回腳 2，腳 3 接地，腳 7 接 +15 V，腳 4 接 −15 V](/note-images/ec-final-mock/d1-circuit.svg)
+
+逐一列出「元件接在哪兩個節點」：
 
 | 元件 | 一端 | 另一端 |
 | --- | --- | --- |
@@ -1010,6 +1052,8 @@ $$
 
 > 使用 Lab 4 的元件：$R_1 = 200\ \text{k}\Omega$（回授，輸出接到反相端）、$R_2 = 100\ \text{k}\Omega$，uA741 以 $\pm 15$ V 供電，輸入為 $1\ \text{kHz}$、$4$ V 峰值的正弦波；取輸出飽和電壓為 $\pm 14$ V、開路增益 $A_0 = 2\times10^5$。(a) 訊號接非反相端、$R_2$ 從反相端接地，求輸出振幅與相位，並描述 $v_{in}$ 與 $v_{out}$ 畫在同一時間軸上的關係。(b) 改成訊號經 $R_2$ 接反相端、非反相端接地，重做 (a)。(c) 兩個電路都把 $R_1$ 拿掉（開迴路），描述輸出波形並說明運放此時在做什麼。(d) 在 (b) 的電路裡把兩隻輸入腳接反：訊號經 $R_2$ 接到非反相端、$R_1$ 從輸出接回非反相端、反相端接地。說明電路為什麼不再放大，並判斷輸出能不能跟著 $4$ V 峰值的輸入翻轉。（20 分）
 > :en[Use the Lab 4 components, $R_1 = 200\ \text{k}\Omega$ (feedback, from the output to the inverting input) and $R_2 = 100\ \text{k}\Omega$, with a uA741 on $\pm 15$ V supplies and a $1\ \text{kHz}$, $4$ V peak sinusoidal input. Take the output saturation voltage as $\pm 14$ V and the open-loop gain as $A_0 = 2\times10^5$. (a) The signal drives the noninverting input and $R_2$ goes from the inverting input to ground. Find the output amplitude and phase, and describe $v_{in}$ and $v_{out}$ on a common time axis. (b) The signal instead drives the inverting input through $R_2$, with the noninverting input grounded. Repeat (a). (c) $R_1$ is removed from both circuits (open loop). Describe the output waveform and explain what the op amp is now doing. (d) In circuit (b) the two inputs are accidentally swapped: the signal reaches the noninverting input through $R_2$, $R_1$ connects the output to the noninverting input, and the inverting input is grounded. Explain why the circuit no longer amplifies, and determine whether the output can follow the $4$ V peak input. (20 points)]
+
+![五個運放電路：(a) 訊號接非反相端；(b) 訊號經 R2 接反相端；(c) 前兩個電路拿掉 R1；(d) 把 (b) 的兩隻輸入腳對調](/note-images/ec-final-mock/d2.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $A_v = +3$，輸出 $12$ V 峰值（$24\ \text{V}_{pp}$），與輸入同相、同時過零；(b) $A_v = -2$，輸出 $8$ V 峰值（$16\ \text{V}_{pp}$），與輸入反相 $180°$；(c) 輸出變成 $\pm 14$ V 的方波——訊號接 + 端時方波與輸入同號，接 − 端時反號，運放變成以 $0$ V 為門檻的比較器（comparator）；(d) 回授接到 + 端是正回授，輸出被鎖在某一條電源軌；要翻轉需要輸入超過 $\pm 7$ V，而輸入只有 $4$ V 峰值，所以輸出**一直卡在 $+14$ V 或 $-14$ V**、不跟著輸入動。
@@ -1094,6 +1138,8 @@ $$
 > 指出下列每個電路的名稱、用途，並寫出輸出式。運放皆視為理想、以 $\pm 15$ V 供電。(i) 兩個訊號源 $v_1$、$v_2$ 各經一顆 $10\ \text{k}\Omega$ 接到反相端，一顆 $10\ \text{k}\Omega$ 從輸出接回反相端，非反相端接地。(ii) $v_1$ 經 $10\ \text{k}\Omega$ 接到非反相端，非反相端另有 $10\ \text{k}\Omega$ 對地；$v_2$ 經 $10\ \text{k}\Omega$ 接到反相端，反相端另有 $10\ \text{k}\Omega$ 接到輸出。(iii) 輸出直接以導線接回反相端，訊號接非反相端。(iv) 沒有回授元件：反相端接在「$+15$ V 經 $20\ \text{k}\Omega$」與「$10\ \text{k}\Omega$ 對地」的接點上，訊號接非反相端。(v) 一顆 NMOS 的源極接地、汲極經 $R_D$ 接 $V_{DD}$，閘極由 $V_{DD}$ 的電阻分壓偏壓，輸入經一顆電容耦合到閘極，輸出取自汲極。（20 分）
 > :en[Identify each of the following circuits, state what it is used for, and write its output expression. All op amps are ideal and powered from $\pm 15$ V. (i) Two sources $v_1$ and $v_2$ each connect to the inverting input through a $10\ \text{k}\Omega$ resistor; a $10\ \text{k}\Omega$ resistor connects the output back to the inverting input; the noninverting input is grounded. (ii) $v_1$ connects through $10\ \text{k}\Omega$ to the noninverting input, which also has $10\ \text{k}\Omega$ to ground; $v_2$ connects through $10\ \text{k}\Omega$ to the inverting input, which also has $10\ \text{k}\Omega$ to the output. (iii) The output is wired directly to the inverting input, and the signal drives the noninverting input. (iv) There is no feedback element; the inverting input sits at the junction of a $20\ \text{k}\Omega$ resistor from $+15$ V and a $10\ \text{k}\Omega$ resistor to ground, and the signal drives the noninverting input. (v) An NMOS has its source grounded and its drain connected to $V_{DD}$ through $R_D$; its gate is biased by a resistive divider from $V_{DD}$, the input is coupled to the gate through a capacitor, and the output is taken at the drain. (20 points)]
 
+![五個待辨認的電路 (i) 到 (v)，接法如題幹所述](/note-images/ec-final-mock/d3.svg)
+
 :::tip{collapsible title="答案與詳解"}
 **答案**：
 
@@ -1166,6 +1212,8 @@ $$
 
 > 11/21 的 Lab 5 以四顆 $10\ \text{k}\Omega$ 電阻與 uA741 搭電路，$\pm 15$ V 供電（保證輸出擺幅取 $\pm 12$ V）。輸入一是 $100\ \text{Hz}$ 正弦波，輸入二是 $+5$ V 直流。(a) 反相加法器（兩路各經 $10\ \text{k}\Omega$ 進反相端、回授 $10\ \text{k}\Omega$）中 $v_{in1}$ 量到 $2.17$ V 峰值，求輸出的最大值與最小值，並描述輸出波形。(b) 實測輸出是 $-2.65$ V 到 $-6.75$ V。證明兩端低了相同的比例，並推斷是哪一顆電阻偏離、偏多少。(c) 減法器（$v_{in1}$ 走非反相那一路、$V_{in2}$ 走反相那一路）中 $v_{in1}$ 在 $-5.4$ V 到 $+5.2$ V 之間擺動，求輸出範圍。(d) 對 (a) 與 (c) 兩個電路，求輸出仍維持在 $\pm 12$ V 以內時，$V_{in2}$ 的直流值最大可以到多少。（20 分）
 > :en[On 11/21 the Lab 5 circuits were built with four $10\ \text{k}\Omega$ resistors and a uA741 on $\pm 15$ V supplies (take the guaranteed output swing as $\pm 12$ V). Input 1 is a $100\ \text{Hz}$ sine wave and input 2 is a $+5$ V DC source. (a) In the inverting summer (each input through $10\ \text{k}\Omega$ to the inverting input, $10\ \text{k}\Omega$ feedback), $v_{in1}$ measured $2.17$ V peak. Calculate the maximum and minimum output voltages and describe the output waveform. (b) The measured output ran from $-2.65$ V to $-6.75$ V. Show that both extremes are low by the same factor, and deduce which resistor is off and by how much. (c) In the difference amplifier ($v_{in1}$ on the noninverting path, $V_{in2}$ on the inverting path), $v_{in1}$ swung from $-5.4$ V to $+5.2$ V. Calculate the output range. (d) For each of the circuits in (a) and (c), find the largest DC value of $V_{in2}$ for which the output stays within $\pm 12$ V. (20 points)]
+
+![(a) vin1 與 +5 V 各經 10 kΩ 進反相端、回授 R3 = 10 kΩ；(c) vin1 走非反相那一路、+5 V 走反相那一路，四顆電阻都是 10 kΩ](/note-images/ec-final-mock/d4.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) 輸出在 $-2.83$ V 到 $-7.17$ V 之間，是一個 $4.34\ \text{V}_{pp}$、與 $v_{in1}$ 反相的正弦波，騎在 $-5$ V 的直流位階上；(b) 兩端都是理論的 $0.94$ 倍，兩路共用的只有回授電阻 $R_3$，推斷 $R_3 \approx 9.4\ \text{k}\Omega$（低約 $6\%$）；(c) 輸出在 $-10.4$ V 到 $+0.2$ V 之間；(d) 反相加法器 $V_{in2} \le 9.83$ V、減法器 $V_{in2} \le 6.6$ V。
@@ -1242,6 +1290,8 @@ $$
 
 > Lab 6 的 BJT 相移振盪器以 2N2222 接成共射極級（$V_{CC} = 12$ V、$R_C = 2\ \text{k}\Omega$、$R_E = 1\ \text{k}\Omega$ 並聯旁路電容 $C_E = 1\ \mu\text{F}$），回授是三級 RC 階梯，每級 $C = 1\ \text{nF}$、$R = 6.34\ \text{k}\Omega + 160\ \Omega$。(a) 以 $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$ 計算振盪頻率。(b) 階梯在 $f_0$ 的衰減是 $\dfrac{1}{29}$，推導這個值，說明放大器增益為什麼至少要 29，並以 $I_C = 0.669\ \text{mA}$ 檢查 $g_m R_C$ 是否足夠。(c) 三顆階梯電容都換成 $2\ \text{nF}$，求新的頻率；所需的增益會變嗎？(d) 說明放大器為什麼必須是共射極組態，若改用射極隨耦器會怎樣。（20 分）
 > :en[The Lab 6 BJT phase-shift oscillator uses a 2N2222 in a common-emitter stage ($V_{CC} = 12$ V, $R_C = 2\ \text{k}\Omega$, $R_E = 1\ \text{k}\Omega$ bypassed by $C_E = 1\ \mu\text{F}$) with a three-section RC ladder as the feedback network, each section having $C = 1\ \text{nF}$ and $R = 6.34\ \text{k}\Omega + 160\ \Omega$. (a) Calculate the oscillation frequency from $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$. (b) At $f_0$ the ladder attenuates by $\dfrac{1}{29}$. Derive this value, explain why the amplifier gain must be at least 29, and check whether $g_m R_C$ is sufficient for $I_C = 0.669\ \text{mA}$. (c) All three ladder capacitors are replaced by $2\ \text{nF}$. Find the new frequency. Does the required gain change? (d) Explain why the amplifier must be a common-emitter stage, and what would happen with an emitter follower. (20 points)]
+
+![BJT 相移振盪器：共射極級的集極輸出經三級 RC 階梯回到基極，RC = 2 kΩ、RE = 1 kΩ 並聯 CE = 1 μF、VCC = 12 V](/note-images/ec-final-mock/d5.svg)
 
 :::tip{collapsible title="答案與詳解"}
 **答案**：(a) $f_0 = 9.996\ \text{kHz}$（約 $10.0\ \text{kHz}$）；(b) $\beta(j\omega_0) = -\dfrac{1}{29}$，迴路增益 $\lvert A\beta \rvert \ge 1$ 要求 $\lvert A \rvert \ge 29$；$g_mR_C = 51.5$，未接負載時足夠；(c) $f_0 = 4.998\ \text{kHz}$（約 $5.00\ \text{kHz}$），29 不變；(d) 階梯在 $f_0$ 提供 $180°$，放大器必須再補 $180°$ 才湊得到 $360°$，只有反相的共射極級做得到；射極隨耦器相位 $0°$、增益小於 1，兩個條件都不滿足，不會振盪。
@@ -1322,4 +1372,5 @@ $$
 - **A3 (c) 與 C3 的檢查段用的是 Lab 4 當天的真實讀值**（輸入 $8.6\ \text{V}_{pp}$、非反相輸出 $24.7\ \text{V}_{pp}$、反相輸出 $16.7\ \text{V}_{pp}$），那是同學的實測數據，不是我自己量的——來源與完整分析見 [Lab 4 筆記](/notes/電子學實作系列第10週-lab4運放放大器實驗#同學當天的實測結果補做前的參考)。
 - **B4 的共模增益模型**（單顆電阻失配 $\varepsilon$ → $A_{cm}\approx\varepsilon/2$）取自 [Lab 5 筆記](/notes/電子學實作系列第11週-lab5加法與減法放大器實驗#問題-1共模輸出為什麼不是-0) 的 LTspice 掃描表，算出的 $46\ \text{dB}$ 與該表一致。
 - **D 卷的數字來源**：D1、D2 用 Lab 4 講義的元件（$100\ \text{k}\Omega$、$200\ \text{k}\Omega$、$\pm 15$ V、4 V 峰值）與同學的反相實測讀值；D4 用 11/21 自己量的 Lab 5 讀值（$\pm 2.17$ V、$-2.65 \sim -6.75$ V、$-5.4 \sim +5.2$ V、$+5$ V 直流），「$R_3 \approx 9.4\ \text{k}\Omega$」是由兩端同比例推出來的，[Lab 5 筆記](/notes/電子學實作系列第11週-lab5加法與減法放大器實驗)也列為待用電表確認；D5 的 $R = 6.5\ \text{k}\Omega$、$C = 1\ \text{nF}$ 來自講義元件表，但 $V_{CC} = 12$ V 與 $R_B$／$R_C$／$R_E$ 的位置是 [Lab 6 筆記](/notes/電子學實作系列第13週-lab6bjt相移振盪器實驗)的推定，$I_C = 0.669\ \text{mA}$、$9.935\ \text{kHz}$、增益 $26.2$ 是 LTspice 預報值，不是實測。
+- **題目裡的電路圖是自己畫的**，不是投影片截圖：照題幹的接法與數值、用投影片的符號畫法，由 `docs/cheatsheets/build-ec-mock-circuits.py` 產生。D1 考的就是畫圖，所以它的圖放在詳解裡；D5 照題幹把三級階梯畫成三顆相同的 $R$，實驗板上第三級的對地電阻是 $12.67\ \text{k}\Omega$。
 - 所有數值都用 Python 重算過，答案、計算、檢查三段彼此一致。

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="134" viewBox="0 0 960 134" role="img" aria-label="NMOS, PMOS, NPN, op amp, diode, capacitor, electrolytic capacitor and ground">
+  <style>
+    .wire{fill:none;stroke:#173458;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .fill{fill:#173458}
+    text{font-family:Arial,sans-serif;fill:#173458;font-size:15px}
+    .label{font-weight:bold;text-anchor:middle}
+  </style>
+  <g transform="translate(56 13)">
+    <path class="wire" d="M-33 37h16m0-19v38m8-43v11m0 6v13m0 6v12m0-43h28V1M-9 55h28v17"/>
+    <path class="fill" d="M9 49l11 6-11 6z"/>
+    <text x="-49" y="42">G</text><text x="26" y="12">D</text><text x="26" y="73">S</text>
+    <text x="0" y="111" class="label">NMOS</text>
+  </g>
+  <g transform="translate(173 13)">
+    <path class="wire" d="M-33 37h16m0-19v38m8-43v11m0 6v13m0 6v12m0-43h28V1M-9 55h28v17"/>
+    <path class="fill" d="M9 12l-11 6 11 6z"/>
+    <text x="-49" y="42">G</text><text x="26" y="12">S</text><text x="26" y="73">D</text>
+    <text x="0" y="111" class="label">PMOS</text>
+  </g>
+  <g transform="translate(289 13)">
+    <path class="wire" d="M-32 37h21m0-20v40m0-27 31-18V1m-31 44 31 18v9"/>
+    <path class="fill" d="M9 50l11 13-16-4z"/>
+    <text x="-47" y="42">B</text><text x="27" y="12">C</text><text x="27" y="73">E</text>
+    <text x="0" y="111" class="label">NPN</text>
+  </g>
+  <g transform="translate(405 13)">
+    <path class="wire" d="M-53 22h20m-20 31h20m0-44v58l70-29zM37 38h23M-14 17V0m0 59v17"/>
+    <text x="-30" y="28">−</text><text x="-30" y="57">+</text>
+    <text x="-5" y="13">V+</text><text x="-5" y="78">V−</text><text x="41" y="32">OUT</text>
+    <text x="0" y="111" class="label">Op amp</text>
+  </g>
+  <g transform="translate(528 13)">
+    <path class="wire" d="M-42 37h25m33 0h26m-26-15v30"/>
+    <path class="fill" d="M-17 23l31 14-31 14z"/>
+    <text x="-44" y="29">A</text><text x="35" y="29">K</text>
+    <text x="0" y="111" class="label">Diode</text>
+  </g>
+  <g transform="translate(642 13)">
+    <path class="wire" d="M-39 37h34m10 0h34m-44-15v30m10-30v30"/>
+    <text x="0" y="111" class="label">Capacitor</text>
+  </g>
+  <g transform="translate(765 13)">
+    <path class="wire" d="M-39 37h34m10 0h34m-44-15v30m13-30q-7 15 0 30"/>
+    <text x="-22" y="30">+</text><text x="13" y="30">−</text>
+    <text x="0" y="111" class="label">Electrolytic</text>
+  </g>
+  <g transform="translate(886 13)">
+    <path class="wire" d="M0 22v17M-14 39h28M-10 45h20M-5 51h10"/>
+    <text x="0" y="111" class="label">GND</text>
+  </g>
+</svg>

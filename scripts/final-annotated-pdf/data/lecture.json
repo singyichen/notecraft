@@ -1,0 +1,1203 @@
+[
+  {
+    "title": "共源級偏壓與汲極電壓",
+    "given": [
+      "題圖給 $V_{DD}=1.8\\,\\mathrm{V}$、$R_D=5\\,\\mathrm{k\\Omega}$、$V_G=1.00\\,\\mathrm{V}$，源極接地。",
+      "已知 $W/L=2/0.18$、$\\mu_n C_{\\mathrm{ox}}=100\\,\\mathrm{\\mu A/V^2}$、$V_{\\mathrm{TH}}=0.40\\,\\mathrm{V}$。求 $I_D$ 與閘極升高後的 $\\Delta V_D$。"
+    ],
+    "parts": [
+      {
+        "label": "先找原來的工作點",
+        "steps": [
+          {
+            "note": "源極接地。先假設飽和，忽略通道長度調變。",
+            "math": [
+              "V_{\\mathrm{OV}}=V_{GS}-V_{\\mathrm{TH}}=1.00-0.40=0.60\\,\\mathrm{V}",
+              "I_D=\\frac{1}{2}\\mu_n C_{\\mathrm{ox}}\\frac{W}{L}V_{\\mathrm{OV}}^2",
+              "I_D=\\frac{1}{2}(100\\,\\mathrm{\\mu A/V^2})\\frac{2}{0.18}(0.60\\,\\mathrm{V})^2=200\\,\\mathrm{\\mu A}"
+            ]
+          },
+          {
+            "note": "算出汲極電壓，再用它驗證飽和假設。",
+            "math": [
+              "V_D=V_{DD}-I_D R_D=1.80-(0.200\\,\\mathrm{mA})(5\\,\\mathrm{k\\Omega})=0.800\\,\\mathrm{V}",
+              "V_{DS}=0.800\\,\\mathrm{V}\\ge V_{\\mathrm{OV}}=0.600\\,\\mathrm{V}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "閘極提高後重算",
+        "steps": [
+          {
+            "note": "先更新過驅動電壓，再算電流與汲極電壓。",
+            "math": [
+              "V_{\\mathrm{OV}}^{\\prime}=1.010-0.40=0.610\\,\\mathrm{V}",
+              "I_D^{\\prime}=200\\,\\mathrm{\\mu A}\\left(\\frac{0.610}{0.600}\\right)^2\\approx206.7\\,\\mathrm{\\mu A}",
+              "V_D^{\\prime}=V_{DD}-I_D^{\\prime}R_D\\approx0.7664\\,\\mathrm{V}",
+              "V_{DS}^{\\prime}\\ge0.610\\,\\mathrm{V},\\qquad \\Delta V_D=V_D^{\\prime}-V_D\\approx-33.6\\,\\mathrm{mV}"
+            ]
+          },
+          {
+            "note": "用小訊號式驗算。閘極電壓上升使電流增加，電阻壓降增加，汲極電壓應下降。",
+            "math": [
+              "g_m=\\frac{2I_D}{V_{\\mathrm{OV}}}=0.6667\\,\\mathrm{mS}",
+              "\\Delta V_D\\approx-g_mR_D\\Delta V_G=-33.3\\,\\mathrm{mV}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$I_D=200\\,\\mathrm{\\mu A}$。汲極電壓下降 $35\\,\\mathrm{mV}$（講義先把電流捨入成 $207\\,\\mathrm{\\mu A}$；精確值 $33.6\\,\\mathrm{mV}$）。前後都在飽和區。",
+    "source": "第 1 頁 B② MOS、C 6-6 CS 偏壓與小訊號",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "製程係數 $\\mu_n C_{\\mathrm{ox}}=100\\,\\mu\\mathrm{A}/\\mathrm{V}^2$",
+        "rects": [
+          [
+            403,
+            187,
+            578,
+            214
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "臨界電壓 $V_{\\mathrm{TH}}=0.4\\,\\mathrm{V}$",
+        "rects": [
+          [
+            622,
+            191,
+            737,
+            214
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "閘極電壓增加 $10\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            744,
+            191,
+            835,
+            214
+          ],
+          [
+            110,
+            220,
+            331,
+            242
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給 $V_{\\mathrm{DD}}=1.8\\,\\mathrm{V}$、$R_D=5\\,\\mathrm{k}\\Omega$",
+        "rects": [
+          [
+            469,
+            278,
+            599,
+            309
+          ],
+          [
+            391,
+            331,
+            528,
+            367
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給 $V_G=1\\,\\mathrm V$、$\\frac WL=\\frac{2}{0.18}$",
+        "rects": [
+          [
+            292,
+            471,
+            334,
+            500
+          ],
+          [
+            497,
+            437,
+            608,
+            499
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求偏壓電流 $I_D$",
+        "rects": [
+          [
+            110,
+            191,
+            328,
+            214
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求汲極電壓改變量 $\\Delta V_D$",
+        "rects": [
+          [
+            337,
+            219,
+            643,
+            243
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The bias current is $200\\,\\mathrm{\\mu A}$. The drain voltage decreases by about $35\\,\\mathrm{mV}$, and $M_1$ remains in saturation."
+  },
+  {
+    "title": "非反相放大器的增益誤差",
+    "given": [
+      "$R_1$ 接在輸出與反相端之間，$R_2$ 從反相端接地。運放開路增益 $A_0=1000$。",
+      "求標稱閉迴路增益分別為 $5$、$50$ 時，相對於標稱值的增益誤差。"
+    ],
+    "parts": [
+      {
+        "label": "先寫兩小題共用的式子",
+        "steps": [
+          {
+            "note": "標稱增益先按電阻比算。實際增益要把有限的開路增益算進去。",
+            "math": [
+              "G=1+\\frac{R_1}{R_2}",
+              "A_v=\\frac{G}{1+\\frac{G}{A_0}}",
+              "\\epsilon=\\frac{G-A_v}{G}=\\frac{G}{A_0+G}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(a) 代入標稱增益 5",
+        "steps": [
+          {
+            "note": "分開算實際增益，再求短少的比例。",
+            "math": [
+              "A_v=\\frac{5}{1+\\frac{5}{1000}}\\approx4.975",
+              "\\epsilon=\\frac{5}{1000+5}\\approx0.004975\\approx0.498\\%"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 代入標稱增益 50",
+        "steps": [
+          {
+            "note": "標稱增益較大時，誤差也比較明顯。",
+            "math": [
+              "A_v=\\frac{50}{1+\\frac{50}{1000}}\\approx47.62",
+              "\\epsilon=\\frac{50}{1000+50}\\approx0.0476=4.76\\%"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $0.5\\%$。(b) $5\\%$。（講義的一階近似；精確值 $0.498\\%$、$4.76\\%$）",
+    "source": "第 1 頁 C 8-3 非反相放大器、第 2 頁 CH8 有限開路增益",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "非反相放大器",
+        "rects": [
+          [
+            111,
+            100,
+            307,
+            123
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "開迴路增益 $A_0=1000$",
+        "rects": [
+          [
+            555,
+            100,
+            679,
+            123
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "標稱增益 (a) 5、(b) 50",
+        "rects": [
+          [
+            364,
+            128,
+            611,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求兩種增益設定的相對誤差",
+        "rects": [
+          [
+            681,
+            100,
+            834,
+            123
+          ],
+          [
+            111,
+            128,
+            152,
+            153
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The gain error is about $G/A_0$, so it grows with the closed-loop gain."
+  },
+  {
+    "title": "反相放大器的電阻與開路增益",
+    "given": [
+      "$R_1$ 是回授電阻，$R_2$ 是訊號輸入電阻。設計 $A_{v,\\mathrm{ideal}}=-4$、$R_{\\mathrm{in}}\\ge10\\,\\mathrm{k\\Omega}$、$\\epsilon\\le0.1\\%$。"
+    ],
+    "parts": [
+      {
+        "label": "先決定電阻",
+        "steps": [
+          {
+            "note": "先把輸入電阻取在要求的阻抗，再用標稱增益決定回授電阻。",
+            "math": [
+              "A_{v,\\mathrm{ideal}}=-\\frac{R_1}{R_2}=-4",
+              "R_2=10\\,\\mathrm{k\\Omega},\\qquad R_1=4R_2=40\\,\\mathrm{k\\Omega}",
+              "G=1+\\frac{R_1}{R_2}=5"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "用反相端節點求最小開路增益",
+        "steps": [
+          {
+            "note": "令反相端電壓為 $v_x$。非反相端接地，用運放關係與 KCL 聯立。",
+            "math": [
+              "v_{\\mathrm{out}}=-A_0v_x,\\qquad \\frac{v_{\\mathrm{in}}-v_x}{R_2}=\\frac{v_x-v_{\\mathrm{out}}}{R_1}",
+              "A_v=-\\frac{4}{1+\\frac{5}{A_0}}",
+              "\\epsilon=1-\\frac{|A_v|}{4}=\\frac{5}{A_0+5}\\le0.001",
+              "A_0+5\\ge\\frac{5}{0.001}=5000,\\qquad A_0\\ge4995"
+            ]
+          },
+          {
+            "note": "一階近似給 $A_0\\ge5000$。代入這個設計值，同時驗算增益誤差與輸入阻抗。",
+            "math": [
+              "\\epsilon=\\frac{5}{5000+5}\\approx0.0999\\%",
+              "R_{\\mathrm{in}}=\\frac{v_{\\mathrm{in}}}{(v_{\\mathrm{in}}-v_x)/R_2}=R_2+\\frac{R_1}{A_0+1}",
+              "R_{\\mathrm{in}}=10\\,\\mathrm{k\\Omega}+\\frac{40\\,\\mathrm{k\\Omega}}{5001}\\approx10.01\\,\\mathrm{k\\Omega}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$R_2=10\\,\\mathrm{k\\Omega}$、$R_1=40\\,\\mathrm{k\\Omega}$、$A_0\\ge5000$（講義的一階近似；精確下限 $4995$）。",
+    "source": "第 1 頁 B③ 運放 KCL、C 8-4 反相放大器",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "標稱增益幅值為 4",
+        "rects": [
+          [
+            401,
+            99,
+            553,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "容許增益誤差 $0.1\\%$",
+        "rects": [
+          [
+            555,
+            99,
+            727,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "輸入阻抗至少 $10\\,\\mathrm{k}\\Omega$",
+        "rects": [
+          [
+            765,
+            99,
+            834,
+            124
+          ],
+          [
+            111,
+            127,
+            333,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "設計反相級：$R_1$、$R_2$ 與最低 $A_0$",
+        "rects": [
+          [
+            110,
+            99,
+            353,
+            124
+          ],
+          [
+            486,
+            191,
+            513,
+            218
+          ],
+          [
+            339,
+            247,
+            369,
+            273
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Choose $R_2=10\\,\\mathrm{k\\Omega}$ and $R_1=40\\,\\mathrm{k\\Omega}$. The op amp must have $A_0\\ge5000$."
+  },
+  {
+    "title": "NPN 偏壓與集極輸出",
+    "given": [
+      "射極接地，基極由 $0.750\\,\\mathrm{V}$ 偏壓。集極經 $R_L=1\\,\\mathrm{k\\Omega}$ 接到 $3.0\\,\\mathrm{V}$ 電源。",
+      "$I_S=5\\times10^{-16}\\,\\mathrm{A}$。依小抄取 $V_T=26\\,\\mathrm{mV}$，求直流輸出。"
+    ],
+    "parts": [
+      {
+        "label": "先算電流，再算電阻壓降",
+        "steps": [
+          {
+            "note": "假設 NPN 工作於順向主動區，忽略 Early 效應。",
+            "math": [
+              "V_{BE}=V_B-V_E=0.750\\,\\mathrm{V}",
+              "I_C=I_S\\exp\\left(\\frac{V_{BE}}{V_T}\\right)",
+              "I_C=(5\\times10^{-16}\\,\\mathrm{A})\\exp\\left(\\frac{0.750}{0.026}\\right)\\approx1.685\\,\\mathrm{mA}"
+            ]
+          },
+          {
+            "note": "集極就是輸出節點。先扣掉負載電阻壓降，再驗集基接面。",
+            "math": [
+              "V_{\\mathrm{out}}=V_C=V_{CC}-I_C R_L",
+              "V_C=3.0\\,\\mathrm{V}-(1.685\\,\\mathrm{mA})(1\\,\\mathrm{k\\Omega})\\approx1.315\\,\\mathrm{V}",
+              "V_C>V_B=0.750\\,\\mathrm{V}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$V_{\\mathrm{out}}\\approx1.315\\,\\mathrm{V}$。集極電壓大於基極電壓，順向主動區假設成立。",
+    "source": "第 1 頁 B① BJT、C 4-5 簡單偏壓級、第 2 頁常數",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "飽和電流 $I_S=5\\times10^{-16}\\,\\mathrm A$",
+        "rects": [
+          [
+            558,
+            96,
+            712,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "基極偏壓 $750\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            260,
+            274,
+            351,
+            307
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給負載 $1\\,\\mathrm{k}\\Omega$、電源 $3\\,\\mathrm V$",
+        "rects": [
+          [
+            398,
+            157,
+            532,
+            193
+          ],
+          [
+            606,
+            203,
+            651,
+            233
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求輸出電壓 $V_{\\mathrm{out}}$",
+        "rects": [
+          [
+            317,
+            99,
+            540,
+            124
+          ],
+          [
+            474,
+            261,
+            526,
+            298
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Since $V_C>V_B$, $Q_1$ operates in the active region and the assumption is valid."
+  },
+  {
+    "title": "電流增益變動與三端電流",
+    "given": [
+      "在順向主動區，$I_S=5\\times10^{-16}\\,\\mathrm{A}$、$V_{BE}=0.750\\,\\mathrm{V}$、$50\\le\\beta\\le200$。",
+      "用 $V_T=26\\,\\mathrm{mV}$，求 $I_C$、$I_B$、$I_E$ 的最小與最大值。"
+    ],
+    "parts": [
+      {
+        "label": "先找不隨電流增益改變的量",
+        "steps": [
+          {
+            "note": "題目固定基極與射極的電壓差，直接用它算集極電流。",
+            "math": [
+              "I_C=I_S\\exp\\left(\\frac{V_{BE}}{V_T}\\right)",
+              "I_C=(5\\times10^{-16}\\,\\mathrm{A})\\exp\\left(\\frac{0.750}{0.026}\\right)\\approx1.685\\,\\mathrm{mA}",
+              "I_B=\\frac{I_C}{\\beta},\\qquad I_E=I_C+I_B"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "代入電流增益的兩端",
+        "steps": [
+          {
+            "note": "$\\beta$ 取最小值 $50$ 時，基極和射極電流最大。",
+            "math": [
+              "I_{B,\\max}=\\frac{1.685\\,\\mathrm{mA}}{50}\\approx33.7\\,\\mathrm{\\mu A}",
+              "I_{E,\\max}=1.685\\,\\mathrm{mA}+0.0337\\,\\mathrm{mA}\\approx1.719\\,\\mathrm{mA}"
+            ]
+          },
+          {
+            "note": "$\\beta$ 取最大值 $200$ 時，基極和射極電流最小。",
+            "math": [
+              "I_{B,\\min}=\\frac{1.685\\,\\mathrm{mA}}{200}\\approx8.43\\,\\mathrm{\\mu A}",
+              "I_{E,\\min}=1.685\\,\\mathrm{mA}+0.0084\\,\\mathrm{mA}\\approx1.694\\,\\mathrm{mA}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$I_C=1.685\\,\\mathrm{mA}$（固定）。$I_B$：$8.43$ 至 $33.7\\,\\mathrm{\\mu A}$。$I_E$：$1.694$ 至 $1.719\\,\\mathrm{mA}$。",
+    "source": "第 1 頁 C 4-7 框底 4-6 提示、第 2 頁 CH4 三端電流",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "飽和電流 $I_S=5\\times10^{-16}\\,\\mathrm A$",
+        "rects": [
+          [
+            332,
+            96,
+            483,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "已在順向主動區",
+        "rects": [
+          [
+            616,
+            99,
+            792,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "基射極電壓 $V_{\\mathrm{BE}}=750\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            111,
+            127,
+            247,
+            154
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "電流增益 $\\beta$ 範圍 50 至 200",
+        "rects": [
+          [
+            299,
+            128,
+            574,
+            154
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求三個端電流 $I_C$、$I_B$、$I_E$ 的極值",
+        "rects": [
+          [
+            110,
+            156,
+            648,
+            182
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$I_C$ is set by $V_{BE}$ and does not depend on $\\beta$. $I_B$ and $I_E$ are largest when $\\beta=50$."
+  },
+  {
+    "title": "BJT 主動區與集極電阻上限",
+    "given": [
+      "題圖給 $V_{CC}=2\\,\\mathrm{V}$、$R_C=500\\,\\mathrm{\\Omega}$、$V_E=0$、$V_{BE}=0.800\\,\\mathrm{V}$。",
+      "$I_S=5\\times10^{-17}\\,\\mathrm{A}$、$\\beta=100$。取 $V_T=26\\,\\mathrm{mV}$。求工作點與最大 $R_C$。"
+    ],
+    "parts": [
+      {
+        "label": "(a) 算三端電流與電壓",
+        "steps": [
+          {
+            "note": "先以主動區模型算電流，再用集極節點電壓回頭驗證。",
+            "math": [
+              "I_C=I_S\\exp\\left(\\frac{V_{BE}}{V_T}\\right)=(5\\times10^{-17}\\,\\mathrm{A})\\exp\\left(\\frac{0.800}{0.026}\\right)\\approx1.153\\,\\mathrm{mA}",
+              "I_B=\\frac{I_C}{\\beta}=\\frac{1.153\\,\\mathrm{mA}}{100}\\approx11.53\\,\\mathrm{\\mu A}",
+              "I_E=I_C+I_B\\approx1.165\\,\\mathrm{mA}",
+              "V_E=0,\\qquad V_B=V_E+V_{BE}=0.800\\,\\mathrm{V}",
+              "V_C=V_{CC}-I_C R_C=2.0\\,\\mathrm{V}-(1.153\\,\\mathrm{mA})(500\\,\\mathrm{\\Omega})\\approx1.423\\,\\mathrm{V}"
+            ]
+          },
+          {
+            "note": "集基接面為反偏，因此工作點在順向主動區。",
+            "math": [
+              "V_{BC}=V_B-V_C\\approx-0.623\\,\\mathrm{V}<0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 把集極電壓降到主動區邊界",
+        "steps": [
+          {
+            "note": "$V_{BE}$ 固定，所以主動區模型下的 $I_C$ 固定。$R_C$ 越大，$V_C$ 越低。上限對應 $V_C=V_B$。",
+            "math": [
+              "R_{C,\\max}=\\frac{V_{CC}-V_B}{I_C}",
+              "R_{C,\\max}=\\frac{2.00\\,\\mathrm{V}-0.800\\,\\mathrm{V}}{1.153\\,\\mathrm{mA}}\\approx1.041\\,\\mathrm{k\\Omega}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $I_C\\approx1.153\\,\\mathrm{mA}$、$I_B\\approx11.53\\,\\mathrm{\\mu A}$、$I_E\\approx1.165\\,\\mathrm{mA}$、$V_C\\approx1.423\\,\\mathrm{V}$，在順向主動區。(b) $R_{C,\\max}\\approx1.041\\,\\mathrm{k\\Omega}$。",
+    "source": "第 1 頁 B① BJT、C 4-7 主動區與集極電阻上限",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "飽和電流 $I_S=5\\times10^{-17}\\,\\mathrm A$",
+        "rects": [
+          [
+            428,
+            96,
+            601,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_{\\mathrm{BE}}=800\\,\\mathrm{mV}$、$\\beta=100$",
+        "rects": [
+          [
+            631,
+            100,
+            766,
+            124
+          ],
+          [
+            110,
+            128,
+            187,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給 $R_C=500\\,\\Omega$、$V_{\\mathrm{CC}}=2\\,\\mathrm V$",
+        "rects": [
+          [
+            359,
+            291,
+            505,
+            324
+          ],
+          [
+            506,
+            331,
+            650,
+            370
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 求各端電流、電壓並驗證主動區",
+        "rects": [
+          [
+            145,
+            160,
+            834,
+            185
+          ],
+          [
+            145,
+            188,
+            363,
+            215
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求仍在主動區的 $R_C$ 上限",
+        "rects": [
+          [
+            145,
+            221,
+            761,
+            246
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Since $V_C>V_B$, $Q_1$ is in the active mode. It stays there as long as $R_C\\le1041\\,\\mathrm\\Omega$."
+  },
+  {
+    "title": "BJT 小訊號參數與電流變化",
+    "given": [
+      "射極接地，直流基極偏壓 $0.800\\,\\mathrm{V}$。題目已給在順向主動區。",
+      "$I_S=3\\times10^{-16}\\,\\mathrm{A}$、$\\beta=100$，取 $V_T=26\\,\\mathrm{mV}$。求小訊號參數及 $1\\,\\mathrm{mV}$ 訊號造成的電流變化。"
+    ],
+    "parts": [
+      {
+        "label": "(a) 先算直流，再求小訊號參數",
+        "steps": [
+          {
+            "note": "把麥克風小訊號設為零，保留直流偏壓。 題目未給 Early 電壓，這裡忽略輸出電阻的效應。",
+            "math": [
+              "I_C=I_S\\exp\\left(\\frac{V_{BE}}{V_T}\\right)=(3\\times10^{-16}\\,\\mathrm{A})\\exp\\left(\\frac{0.800}{0.026}\\right)\\approx6.919\\,\\mathrm{mA}",
+              "g_m=\\frac{I_C}{V_T}=\\frac{6.919\\,\\mathrm{mA}}{26\\,\\mathrm{mV}}\\approx0.2661\\,\\mathrm{S}",
+              "r_\\pi=\\frac{\\beta}{g_m}=\\frac{100}{0.2661\\,\\mathrm{S}}\\approx375.8\\,\\mathrm{\\Omega}",
+              "r_e\\approx\\frac{1}{g_m}\\approx3.758\\,\\mathrm{\\Omega}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 把麥克風訊號代入小訊號模型",
+        "steps": [
+          {
+            "note": "射極接地，基極的輸入變動就是基極到射極的電壓變動。",
+            "math": [
+              "v_{be}=v_1=1\\,\\mathrm{mV}",
+              "\\Delta i_C\\approx g_mv_{be}=(0.2661\\,\\mathrm{S})(1\\,\\mathrm{mV})\\approx266\\,\\mathrm{\\mu A}",
+              "\\Delta i_B\\approx\\frac{v_{be}}{r_\\pi}=\\frac{1\\,\\mathrm{mV}}{375.8\\,\\mathrm{\\Omega}}\\approx2.66\\,\\mathrm{\\mu A}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $g_m\\approx0.266\\,\\mathrm S=1/(3.76\\,\\mathrm\\Omega)$、$r_\\pi\\approx376\\,\\mathrm\\Omega$。(b) $\\Delta I_C\\approx0.266\\,\\mathrm{mA}$、$\\Delta I_B\\approx2.66\\,\\mathrm{\\mu A}$。（講義取 $3.75\\,\\mathrm\\Omega$、$375\\,\\mathrm\\Omega$，得 $0.267\\,\\mathrm{mA}$、$2.67\\,\\mathrm{\\mu A}$）",
+    "source": "第 1 頁 B① BJT、C 4-10 小訊號參數、第 2 頁 CH4",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$I_S=3\\times10^{-16}\\,\\mathrm A$、$\\beta=100$",
+        "rects": [
+          [
+            110,
+            124,
+            342,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$Q_1$ 已在主動區",
+        "rects": [
+          [
+            375,
+            128,
+            622,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "偏壓 $800\\,\\mathrm{mV}$、$V_{\\mathrm{CC}}=1.8\\,\\mathrm V$",
+        "rects": [
+          [
+            266,
+            416,
+            343,
+            438
+          ],
+          [
+            543,
+            320,
+            650,
+            347
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "輸入條件：先為 0，再給 $1\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            163,
+            160,
+            225,
+            185
+          ],
+          [
+            404,
+            192,
+            512,
+            217
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 求小訊號參數",
+        "rects": [
+          [
+            226,
+            160,
+            527,
+            185
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求集極與基極電流變化",
+        "rects": [
+          [
+            520,
+            192,
+            834,
+            217
+          ],
+          [
+            144,
+            221,
+            362,
+            245
+          ]
+        ]
+      }
+    ],
+    "answer_en": "A $1\\,\\mathrm{mV}$ signal changes the collector current by $0.266\\,\\mathrm{mA}$ and the base current by $2.66\\,\\mathrm{\\mu A}$."
+  },
+  {
+    "title": "共射級的輸出振幅與相位",
+    "given": [
+      "由題圖讀到 $V_{CC}=1.8\\,\\mathrm{V}$、$R_C=100\\,\\mathrm{\\Omega}$，射極接地，$V_B=0.800\\,\\mathrm{V}$。",
+      "$I_S=3\\times10^{-16}\\,\\mathrm{A}$、$\\beta=100$，取 $V_T=26\\,\\mathrm{mV}$。先驗主動區，再算輸入 $1\\,\\mathrm{mV}$ 時的輸出。"
+    ],
+    "parts": [
+      {
+        "label": "(a) 找直流工作點並檢查主動區",
+        "steps": [
+          {
+            "note": "先由基極與射極的電壓差求集極電流。",
+            "math": [
+              "I_C=I_S\\exp\\left(\\frac{V_{BE}}{V_T}\\right)=(3\\times10^{-16}\\,\\mathrm{A})\\exp\\left(\\frac{0.800}{0.026}\\right)\\approx6.919\\,\\mathrm{mA}",
+              "V_C=V_{CC}-I_C R_C=1.8\\,\\mathrm{V}-(6.919\\,\\mathrm{mA})(100\\,\\mathrm{\\Omega})\\approx1.108\\,\\mathrm{V}",
+              "V_C>V_B=0.800\\,\\mathrm{V}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 用工作點求交流輸出",
+        "steps": [
+          {
+            "note": "輸入電壓正向增加會提高集極電流。集極電阻壓降變大，輸出電壓因此下降。",
+            "math": [
+              "g_m=\\frac{I_C}{V_T}=\\frac{6.919\\,\\mathrm{mA}}{26\\,\\mathrm{mV}}\\approx0.2661\\,\\mathrm{S}",
+              "A_v\\approx-g_mR_C=-(0.2661\\,\\mathrm{S})(100\\,\\mathrm{\\Omega})\\approx-26.6",
+              "\\Delta v_{\\mathrm{out}}\\approx A_v v_1=(-26.6)(1\\,\\mathrm{mV})=-26.6\\,\\mathrm{mV}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $V_C\\approx1.108\\,\\mathrm V>0.8\\,\\mathrm V$，在主動區。(b) 輸出 $26.6\\,\\mathrm{mV}$，反相（講義 $26.7\\,\\mathrm{mV}$）。",
+    "source": "第 1 頁 B① BJT、C 4-11 CE 電壓增益、第 2 頁 CH4",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$I_S=3\\times10^{-16}\\,\\mathrm A$、$\\beta=100$",
+        "rects": [
+          [
+            335,
+            155,
+            604,
+            185
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給基極偏壓 $800\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            259,
+            426,
+            331,
+            450
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給 $R_C=100\\,\\Omega$、$V_{\\mathrm{CC}}=1.8\\,\\mathrm V$",
+        "rects": [
+          [
+            372,
+            269,
+            486,
+            297
+          ],
+          [
+            562,
+            276,
+            666,
+            303
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "麥克風訊號振幅 $1\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            632,
+            192,
+            736,
+            217
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 驗證工作點在主動區",
+        "rects": [
+          [
+            145,
+            160,
+            333,
+            185
+          ],
+          [
+            604,
+            160,
+            822,
+            185
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求輸出訊號大小",
+        "rects": [
+          [
+            145,
+            192,
+            404,
+            217
+          ],
+          [
+            453,
+            344,
+            493,
+            375
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$Q_1$ is in the active mode. The output signal is about $26.6\\,\\mathrm{mV}$ and is inverted, so the voltage gain is $-26.6$."
+  },
+  {
+    "title": "由波德圖判斷是否起振",
+    "given": [
+      "題圖用 $KH$ 標示迴路增益。在閉迴路特徵式 $1+L(s)$ 的寫法中，把題圖的量記為 $L(s)$。",
+      "求系統是否會起振。"
+    ],
+    "parts": [
+      {
+        "label": "先讀相位，再回到同一頻率的增益",
+        "steps": [
+          {
+            "note": "下圖的虛線表示在 $\\omega_1$ 時，相位剛到 $-180^\\circ$。沿同一條虛線往上，上圖交點仍高於 $0\\,\\mathrm{dB}$。",
+            "math": [
+              "\\angle L(j\\omega_1)=-180^\\circ",
+              "20\\log_{10}|L(j\\omega_1)|>0\\,\\mathrm{dB}",
+              "|L(j\\omega_1)|>1"
+            ]
+          },
+          {
+            "note": "也可以從上圖的 $0\\,\\mathrm{dB}$ 交越往下看。該頻率在 $\\omega_1$ 右側，對應相位已小於 $-180^\\circ$。",
+            "math": [
+              "\\mathrm{PM}=180^\\circ+\\angle L(j\\omega_{\\mathrm{GX}})<0^\\circ"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "會起振。相位到 $-180^\\circ$ 時，迴路增益仍大於 $1$，此閉迴路小訊號不穩定。",
+    "source": "第 1 頁 B④ 回授與振盪、C 12-37、第 2 頁 CH12 相位邊限",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "已知三極點回授系統",
+        "rects": [
+          [
+            128,
+            100,
+            344,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖上 $\\omega_1$ 時相位到 $-180^\\circ$",
+        "rects": [
+          [
+            249,
+            512,
+            461,
+            543
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "同頻率讀取迴路增益",
+        "rects": [
+          [
+            313,
+            280,
+            460,
+            307
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "判斷會不會振盪",
+        "rects": [
+          [
+            699,
+            100,
+            834,
+            124
+          ],
+          [
+            111,
+            128,
+            187,
+            153
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Yes. At $\\omega_1$ the phase is $-180^\\circ$ while $|KH|>1$, so the system oscillates."
+  },
+  {
+    "title": "三級共源級的波德圖與穩定條件",
+    "given": [
+      "三級完全相同，$K=1$、$\\lambda=0$。每級汲極有 $R_D$、$C_1$，下一級閘極不載入。",
+      "求頻率響應與負回授的穩定範圍。"
+    ],
+    "parts": [
+      {
+        "label": "(a) 從單級推到三級的頻率響應",
+        "steps": [
+          {
+            "note": "單級有一個汲極極點，三個相同轉移函數相乘。原電路低頻仍反相。",
+            "math": [
+              "a=g_mR_D,\\qquad \\omega_p=\\frac{1}{R_D C_1}",
+              "A_1(s)=\\frac{-a}{1+s/\\omega_p},\\qquad A_{\\mathrm{raw}}(s)=\\frac{-a^3}{(1+s/\\omega_p)^3}"
+            ]
+          },
+          {
+            "note": "題目指定低頻負回授。把固定的反相納入加總端極性，用 $1+L(s)$ 表示閉迴路特徵式。",
+            "math": [
+              "L(s)=\\frac{a^3}{(1+s/\\omega_p)^3}",
+              "H(s)=\\frac{-a^3}{(1+s/\\omega_p)^3+a^3}"
+            ]
+          },
+          {
+            "note": "以低頻相位 $0^\\circ$ 的迴路增益來畫波德圖。通過極點後，幅度的漸近線斜率為 $-60\\,\\mathrm{dB/dec}$。",
+            "math": [
+              "x=\\frac{\\omega}{\\omega_p},\\qquad 20\\log_{10}|L|=60\\log_{10}a-30\\log_{10}(1+x^2)",
+              "\\angle L=-3\\tan^{-1}(x)"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 在相位交越處檢查迴路增益",
+        "steps": [
+          {
+            "note": "先找相位到負一百八十度的頻率，再把它代入幅度。",
+            "math": [
+              "-3\\tan^{-1}\\left(\\frac{\\omega_{\\mathrm{PX}}}{\\omega_p}\\right)=-180^\\circ,\\qquad \\omega_{\\mathrm{PX}}=\\sqrt{3}\\,\\omega_p",
+              "|L(j\\omega_{\\mathrm{PX}})|=\\frac{a^3}{(\\sqrt{1+3})^3}=\\frac{a^3}{8}",
+              "\\frac{a^3}{8}<1\\quad\\Rightarrow\\quad g_mR_D<2"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) 見上圖：低頻增益 $(g_mR_D)^3$，$\\omega_p$ 之後 $-60\\,\\mathrm{dB/dec}$，相位 $0^\\circ$ 降到 $-270^\\circ$。(b) $g_mR_D<2$。",
+    "source": "第 1 頁 C 12-38 三級 CS、第 2 頁 CH7 共源級與 CH12 三級穩定條件",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "使用負回授，係數 $K=1$",
+        "rects": [
+          [
+            210,
+            99,
+            514,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "三級相同，忽略其他電容",
+        "rects": [
+          [
+            610,
+            99,
+            777,
+            124
+          ],
+          [
+            168,
+            127,
+            654,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "忽略通道長度調變，$\\lambda=0$",
+        "rects": [
+          [
+            627,
+            156,
+            748,
+            182
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "讀圖：每級汲極有 $R_D$、$C_1$",
+        "rects": [
+          [
+            205,
+            242,
+            271,
+            276
+          ],
+          [
+            282,
+            318,
+            340,
+            351
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 畫出頻率響應",
+        "rects": [
+          [
+            685,
+            127,
+            834,
+            153
+          ],
+          [
+            110,
+            156,
+            284,
+            182
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求穩定條件",
+        "rects": [
+          [
+            345,
+            156,
+            626,
+            182
+          ]
+        ]
+      }
+    ],
+    "answer_en": "At $\\omega_{\\mathrm{PX}}=\\sqrt3\\,\\omega_p$ the loop gain must be below unity, so the circuit is stable if $g_mR_D<2$.",
+    "figure_labels": {
+      "dc": "$(g_mR_D)^3$",
+      "wp": "$\\omega_p$",
+      "wpx": "$\\sqrt3\\,\\omega_p$",
+      "w": "$\\omega$",
+      "mag": "$20\\log_{10}|L|$",
+      "ph": "$\\angle L$"
+    }
+  }
+]
