@@ -14,6 +14,9 @@ tmp/
 # 私有筆記：不進 git、不 publish 到 Netlify（含內部基礎架構手冊與其截圖）
 src/content/notes/private/
 
+# 論文研討的個人簡報：只留在本機，不上 GitHub 與線上站
+src/content/notes/_references/論文研討/
+
 # 聯和趨動內部專案提案系列（隱藏）：筆記本體已移至上方 private/，這裡另外排除其專屬的
 # 已生成元件與簡報 deck —— 原始碼內嵌完整提案內容，且 deck 的 /present/<slug> 路由
 # 是直接讀 deck 檔產生（不看筆記是否存在），不排除的話正式站仍會外洩。
