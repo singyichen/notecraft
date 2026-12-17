@@ -33,11 +33,50 @@ const EXAMPLE_FIGS = {
   "4-11": { src: "ec-week4-ch4/24-example-4-11-circuit.png", width: 370 }, // 第二張小訊號等效電路是答案
   "12-37": { src: "ec-week11-ch12/41-example-oscillation.png", crop: [33, 33, 973, 862], width: 440 },
   "12-38": { src: "ec-week11-ch12/45-three-stage-amp.png", crop: [60, 50, 1080, 300], width: 620 }, // 第二張 Bode 圖是答案
+  // ── 第 11 題之後：和實驗不同的 CH12 例題 ──
+  "12-1": { src: "ec-week11-ch12/03-example-12-1.png", crop: [34, 34, 505, 420], width: 330 },
+  "12-3": { src: "ec-week11-ch12/06-loop-gain-alt.png", crop: [34, 34, 866, 345], width: 560 },
+  "12-4": { src: "ec-week11-ch12/03-example-12-1.png", crop: [34, 34, 505, 420], width: 330 },
+  "12-5": null, // 講義的圖就是答案
+  "12-7": { src: "ec-week11-ch12/09-cg-feedback-circuit.png", crop: [34, 34, 456, 416], width: 340 },
+  "12-8": { src: "ec-final-mock/ex12-8.svg" },
+  "12-9": { src: "ec-week11-ch12/19-cg-input-pole.png", crop: [34, 34, 1068, 500], width: 620 },
+  "12-10": { src: "ec-final-mock/ex12-10.svg" }, // 原圖用框線標出回授網路與減法器
+  "12-11": { src: "ec-final-mock/ex12-11.svg" },
+  "12-15": { src: "ec-final-mock/ex12-10.svg" },
+  "12-16": { src: "ec-week11-ch12/30-example-vv-input-impedance.png", crop: [20, 20, 470, 420], width: 360 }, // (b) 是解題用的開迴路電路
+  "12-17": { src: "ec-final-mock/ex12-10.svg" },
+  "12-18": { src: "ec-week11-ch12/33-example-vc-circuit.png", crop: [34, 50, 630, 510], width: 430 },
+  "12-19": { src: "ec-week11-ch12/33-example-vc-circuit.png", crop: [34, 50, 630, 510], width: 430 },
+  "12-20": { src: "ec-week11-ch12/33-example-vc-circuit.png", crop: [34, 50, 630, 510], width: 430 },
+  "12-34": { src: "ec-week11-ch12/37a-magnitude-response.png", width: 560 }, // 原圖下半是答案
+  "12-35": null, // 講義的圖就是答案
+  "12-36": null,
+  "12-42": { src: "ec-final-mock/ex12-42.svg" }, // 原圖已畫上補償電容
+  "12-43": { src: "ec-final-mock/ex12-43.svg" }, // 原圖已畫上補償後的極點
 };
 // 投影片題幹引用的教科書圖號，單獨印出來沒有對應的圖
 const REWORD = [
   ["depicted in Fig. 12.67", "shown below"],
   ["three-stage amplifier shown in Fig. 12.69(a)", "three-stage amplifier shown below"],
+  ["noninverting amplifier of Fig. 12.2 from", "noninverting amplifier shown below from"],
+  ["The circuit of Fig. 12.2 is designed", "The circuit shown below is designed"],
+  ["Plot the closed-loop frequency response given by Eq. (12.22) for $K = 0$, $0.1$, and $0.5$.", "With negative feedback, a one-pole amplifier has the closed-loop transfer function $\\dfrac{Y}{X}(s) = \\dfrac{A_0/(1+KA_0)}{1+s/[(1+KA_0)\\omega_0]}$. Plot its closed-loop frequency response for $K = 0$, $0.1$, and $0.5$."],
+  ["Figure 12.11 depicts a transistor-level realization of the feedback circuit shown in Fig. 12.2.", "The circuit shown below is a transistor-level realization of a noninverting feedback amplifier."],
+  ["for simplicity, (a) Identify the four components of the feedback system, (b) Determine the open-loop and closed-loop voltage gain, (c) Determine", "for simplicity. (a) Identify the four components of the feedback system. (b) Determine the open-loop and closed-loop voltage gain. (c) Determine"],
+  ["The common-gate stage of Fig. 12.11 must", "The common-gate stage shown below must"],
+  ["the CG topology of Fig. 12.19(d) appears", "the CG topology shown in (b) below appears"],
+  ["advantage of this circuit?", "advantage of this circuit over (a)?"],
+  ["the circuit of Fig. 12.25", "the circuit shown below"],
+  ["depicted in Fig. 12.26", "shown below"],
+  ["shown in Fig. 12.32", "shown below"],
+  ["shown in Fig. 12.34(a)", "shown below"],
+  ["shown in Fig. 12.36", "shown below"],
+  ["shown in Fig. 12.38(a), assume $\\lambda = 0$ and $R_F$ is very large and (a) prove that the feedback is negative; (b) calculate the open-loop gain; (c) calculate", "shown below, assume $\\lambda = 0$ and $R_F$ is very large. (a) Prove that the feedback is negative. (b) Calculate the open-loop gain. (c) Calculate"],
+  ["of the circuit studied in Example 12-18.", "of the circuit shown below (the circuit of Example 12-18). Assume $\\lambda = 0$ and $R_F$ is very large."],
+  ["Figure 12.63(a) depicts the magnitude response of an amplifier.", "The figure below depicts the magnitude response of an amplifier."],
+  ["shown in Fig. 12.75(a) employs", "shown below employs"],
+  ["plotted in Fig. 12.77(a)", "plotted below"],
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

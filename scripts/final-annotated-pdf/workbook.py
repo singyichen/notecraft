@@ -1,6 +1,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from io import BytesIO
+from pathlib import Path
 from typing import Callable
 import json
 
@@ -32,7 +33,10 @@ RULE = colors.HexColor('#CDDDE2')
 SOFT = colors.HexColor('#EFF6F7')
 GIVEN = colors.HexColor('#096D70')
 SEEK = colors.HexColor('#AE4C13')
-LECTURE_EXAMPLES = ('6-6', '8-3', '8-4', '4-5', '4-6', '4-7', '4-10', '4-11', '12-37', '12-38')
+LECTURE_EXAMPLES = ('6-6', '8-3', '8-4', '4-5', '4-6', '4-7', '4-10', '4-11', '12-37', '12-38',
+                    '12-1', '12-3', '12-4', '12-5', '12-7', '12-8', '12-9', '12-10', '12-11', '12-15', '12-16',
+                    '12-17', '12-18', '12-19', '12-20', '12-34', '12-35', '12-36', '12-42', '12-43')
+NOTE_IMAGES = Path(__file__).resolve().parents[2] / 'public/note-images'
 
 
 def question_name(exam, index):
@@ -181,6 +185,17 @@ def extra_for(layout, exam, index, question, d1_diagram, compact=False):
             make_bode(canvas, x, top - chart_height, CONTENT, chart_height, figure_labels)
 
         return 'after', Line(chart_height + 8, draw)
+    if figure := question.get('figure'):
+        left, upper, crop_width, crop_height = figure['crop']
+        with Image.open(NOTE_IMAGES / figure['src']) as source:
+            picture = ImageReader(source.convert('RGB').crop((left, upper, left + crop_width, upper + crop_height)))
+        figure_height = figure['height'] * (.85 if compact else 1)
+
+        def draw(canvas, x, top):
+            canvas.drawImage(picture, x, top - figure_height, width=CONTENT, height=figure_height,
+                             preserveAspectRatio=True, anchor='c')
+
+        return 'after', Line(figure_height + 8, draw)
     return None
 
 
@@ -434,7 +449,7 @@ def render_page(layout, raw_page, exam, index, q, raster_path, d1_diagram):
     y -= placement.summary.height
     if y < BOTTOM-10:
         raise ValueError(f'Actual overflow for {question_name(exam, index)}: {y}')
-    footer = glyphs(f'{index+1} / {20 if exam == "mock" else 10}', 'Text', 8.2)
+    footer = glyphs(f'{index+1} / {20 if exam == "mock" else len(LECTURE_EXAMPLES)}', 'Text', 8.2)
     paint(canvas, footer, W-M-footer.width, 19, GRAY)
     canvas.showPage()
     canvas.save()

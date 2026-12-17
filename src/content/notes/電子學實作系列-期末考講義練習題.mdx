@@ -1,9 +1,9 @@
 ---
 title: "電子學實作系列：期末考 - 講義練習題總整理"
-description: "期末考範圍是期中考之後的 Lab 3／4／5／6 四個實驗。這一頁只留和這四個實驗直接相關的講義 Example：Lab 3 對 CH6 的 Example 6-6，Lab 4／5 對 CH8 的 Example 8-3、8-4，Lab 6 對 CH4 的 Example 4-5、4-6、4-7、4-10、4-11 與 CH12 的 Example 12-37、12-38，共 10 題，每題附「和實驗的關係」。期中範圍的其他 33 題收在文末的收合區。"
+description: "期末考範圍是期中考之後的 Lab 3／4／5／6 四個實驗。第 1–10 題是和這四個實驗直接相關的講義 Example：Lab 3 對 CH6 的 Example 6-6，Lab 4／5 對 CH8 的 Example 8-3、8-4，Lab 6 對 CH4 的 Example 4-5、4-6、4-7、4-10、4-11 與 CH12 的 Example 12-37、12-38，每題附「和實驗的關係」。第 11–30 題補上期末範圍講義裡其他和實驗不同的例題，全部來自 CH12 回授，共 20 題。期中範圍的其他 33 題收在文末的收合區。"
 tags: ["電子學實作系列"]
 createdAt: "2026-10-17"
-updatedAt: "2026-12-16"
+updatedAt: "2026-12-17"
 ---
 
 import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
@@ -12,9 +12,9 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 *Final Exam — Worked Examples from the Lecture Slides*
 
-:::warning{title="範圍：只留和 Lab 3–6 相關的題目（2026-12-13）"}
+:::warning{title="範圍：先 Lab 3–6 相關的 10 題，再講義其他 20 題（2026-12-17）"}
 期末考範圍是期中考之後的四個實驗：Lab 3 MOSFET（11/7）、Lab 4 運放（11/14）、Lab 5 加法與減法放大器（11/21）、Lab 6 BJT 相移振盪器（12/5）。
-這一頁只留和這四個實驗直接相關的講義 Example，每題多一段「和實驗的關係」。CH1–CH3 與 CH4 其他題目屬於期中範圍，原文完整收在文末的[期中範圍的講義例題](#附錄期中範圍的講義例題)，預設收合。
+第 1–10 題是和這四個實驗直接相關的講義 Example，每題多一段「和實驗的關係」；第 11–30 題是期末範圍講義裡[其他的例題](#講義其他例題ch12-回授第-1130-題)，用來複習實驗沒碰到的內容。CH1–CH3 與 CH4 其他題目屬於期中範圍，原文完整收在文末的[期中範圍的講義例題](#附錄期中範圍的講義例題)，預設收合。
 觀念選擇題與計算題的主線仍是[期末考題庫](/notes/電子學實作系列-期末考題庫)與[計算題模擬卷](/notes/電子學實作系列-期末考計算題模擬卷)。
 :::
 
@@ -32,9 +32,9 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 
 ## 列印用空白作答卷
 
-[講義例題空白作答卷（PDF，10 頁）](_references/電子學實作系列/電子學期末講義例題空白作答卷.pdf)：這一頁的 10 題，A4、全英文題目加電路圖、一題一頁，下方留白手寫。不含期中範圍的例題，也沒有答案；原圖裡會露出答案的部分（4-7 的曲線、4-10 與 4-11 的小訊號模型、12-38 的 Bode 圖）已經拿掉。
+[講義例題空白作答卷（PDF，30 頁）](_references/電子學實作系列/電子學期末講義例題空白作答卷.pdf)：這一頁的 30 題（第 1–10 題和實驗相關，第 11–30 題是講義其他例題），A4、全英文題目加電路圖、一題一頁，下方留白手寫。不含期中範圍的例題，也沒有答案；原圖裡會露出答案的部分（4-7 的曲線、4-10 與 4-11 的小訊號模型、12-38 的 Bode 圖、12-42 的補償電容、12-43 補償後的極點）已經拿掉。
 
-[講義例題題解同頁標註版（PDF，10 頁）](<_references/電子學實作系列/電子學期末講義例題｜題解同頁標註版.pdf>)：同一頁有原題、已知與所求的標註、分步作答和英文結論。含完整解答，先寫完空白卷再看。
+[講義例題題解同頁標註版（PDF，30 頁）](<_references/電子學實作系列/電子學期末講義例題｜題解同頁標註版.pdf>)：同一頁有原題、已知與所求的標註、分步作答和英文結論。含完整解答，先寫完空白卷再看。
 
 [考場 SOP 與試做評估（PDF，3 頁）](<_references/電子學實作系列/電子學期末小抄｜考場 SOP 與試做評估.pdf>)：拿 A4 小抄作答的五個步驟，以及哪些題目需要自己多推一步。
 
@@ -48,6 +48,7 @@ import PdfRefChip from '@/components/islands/PdfRefChip.tsx'
 | Lab 4、Lab 5 運放 | CH8 | 8-3、8-4 | $A_v = 1+\frac{R_1}{R_2}$、$A_v = -\frac{R_1}{R_2}$、增益誤差 $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$、$R_{in} = R_2$ |
 | Lab 6 BJT 相移振盪器 | CH4 | 4-5、4-6、4-7、4-10、4-11 | $I_C = I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$、$g_m = \frac{I_C}{V_T}$、$r_\pi = \frac{\beta}{g_m}$、$A_V = -g_m R_C$ |
 | Lab 6 BJT 相移振盪器 | CH12 | 12-37、12-38 | 在 $\angle KH = -180°$ 處 $\lvert KH \rvert \ge 1$ 就振盪；三重極點 $\omega_{PX} = \sqrt{3}\,\omega_p$ |
+| 講義其他例題（第 11–30 題） | CH12 | 12-1、12-3、12-4、12-5、12-7、12-8、12-9、12-10、12-11、12-15、12-16、12-17、12-18、12-19、12-20、12-34、12-35、12-36、12-42、12-43 | $\frac{Y}{X} = \frac{A_1}{1+KA_1}$、阻抗乘或除以 $1+KA_0$、每個極點 $-90°$、$\text{PM} = \angle KH(\omega_{GX})+180°$ |
 
 數字以講義為準：講義和按計算機的結果不同時，答案與計算寫講義的數字，重算值放在「註記」。常數只用到 $V_T = 26\ \text{mV}$（300 K），其他元件參數題目都會給。
 
@@ -634,6 +635,1193 @@ $$
 - 三級共源級反相三次，低頻增益其實是 $-(g_m R_D)^3$。題目說「加上負回授」，代表這個負號已經算在回授的極性裡，所以相位從 $0°$ 開始畫；如果再多減一次，低頻就變成正回授。
 :::
 
+## 講義其他例題：CH12 回授（第 11–30 題）
+
+上面 10 題都和實驗直接相關；這裡補上期末範圍講義裡剩下的例題，題號接著從第 11 題開始，和列印卷的頁碼一致。CH6 的編號例題只有 6-6，CH8 只有 8-3 與 8-4，都已經在前面，所以這 20 題全部來自 CH12。
+
+前 15 題（12-1 到 12-20）算增益與阻抗，後 5 題（12-34 到 12-43）看頻率響應與穩定度。阻抗的題目只要記兩條規則：**感測電壓，輸出阻抗變小；回送電壓，輸入阻抗變大，回送電流則變小**。倍率都是 $1+KA_0$。
+
+### Example 12-1：用回授觀點分析非反相放大器（第 6 頁）
+
+{/* @ai-reference
+id: ex-12-1
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 6
+status: suggested
+excerpt: Analyze the noninverting amplifier of Fig. 12.2 from a feedback point of view.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={6} status="suggested" excerpt={"Analyze the noninverting amplifier of Fig. 12.2 from a feedback point of view."} client:visible />
+
+> 從回授的觀點分析下圖的非反相放大器：寫出回授因數 $K$ 與閉迴路增益 $\frac{Y}{X}$。
+> :en[Analyze the noninverting amplifier of Fig. 12.2 from a feedback point of view.]
+
+![Example 12-1 的非反相放大器：X 進運放 A1 的正輸入端，輸出 Y 經 R1、R2 分壓得到 XF，接回負輸入端](/note-images/ec-week11-ch12/03-example-12-1.png)
+
+**第 11 題，和實驗的差別**：Lab 4 用虛短路直接得到 $1+\frac{R_1}{R_2}$。這題不假設虛短路，改用回授通式，同一個答案會多出有限增益 $A_1$ 的影響。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$K = \dfrac{R_2}{R_1+R_2}$，$\dfrac{Y}{X} = \dfrac{A_1}{1+\dfrac{R_2}{R_1+R_2}A_1}$。$KA_1 \gg 1$ 時趨近 $1+\dfrac{R_1}{R_2}$。
+
+**核心觀念**：先在電路上指出回授系統的四個部分，再套閉迴路通式。運放同時做兩件事：正負輸入端相減（比較），再乘上 $A_1$（前饋）。
+
+**公式**：
+
+- $Y = A_1(X - X_F)$：運放把兩個輸入端的差放大
+- $X_F = KY$：回授因數 $K$ 的定義
+- $\dfrac{Y}{X} = \dfrac{A_1}{1+KA_1}$：閉迴路增益
+
+**常數**：
+
+- 物理常數：無
+- 題目留符號：$A_1$、$R_1$、$R_2$
+- 前提：運放輸入端不吃電流，所以 $R_1$、$R_2$ 是沒有負載的分壓器
+
+**計算**：先對應四個部分。
+
+| 回授系統的部分 | 在這個電路裡 |
+| --- | --- |
+| 前饋系統 | 運放的增益 $A_1$ |
+| 感測機制 | $R_1$ 的上端接在輸出 $Y$，感測輸出電壓 |
+| 回授網路 | $R_1$、$R_2$ 組成的分壓器 |
+| 比較機制 | 運放的差動輸入端，算出 $X - X_F$ |
+
+再寫分壓式，代入運放的式子消去 $X_F$。
+
+$$
+\begin{aligned}
+X_F &= \frac{R_2}{R_1+R_2}\,Y \;\Rightarrow\; K = \frac{R_2}{R_1+R_2}\\
+Y &= A_1(X - KY) \;\Rightarrow\; Y(1+KA_1) = A_1X\\
+\frac{Y}{X} &= \frac{A_1}{1+\dfrac{R_2}{R_1+R_2}A_1}
+\end{aligned}
+$$
+
+**檢查**：$A_1 \to \infty$ 時，分母的 1 可以忽略，$\frac{Y}{X} \to \frac{1}{K} = 1+\frac{R_1}{R_2}$，和虛短路算出來的非反相增益相同。
+
+**總結**：非反相放大器就是一個回授系統，分壓比是 $K$，閉迴路增益約等於 $1/K$。
+
+**陷阱**：
+
+- $K$ 的分子是接地的那顆 $R_2$，不是 $R_1$。
+- $K$ 是 $\frac{X_F}{Y}$（回授訊號除以輸出），不是閉迴路增益；$\frac{1}{K}$ 才接近閉迴路增益。
+:::
+
+### Example 12-3：換一個切點量迴路增益（第 9 頁）
+
+{/* @ai-reference
+id: ex-12-3
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 9
+status: suggested
+excerpt: The system below has its input grounded and its loop broken at the input of A_1, where the test signal V_test is applied. Determine V_N and express the loop gain KA_1 in terms of V_N and V_test.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={9} status="suggested" excerpt={"The system below has its input grounded and its loop broken at the input of A_1, where the test signal V_test is applied. Determine V_N and express the loop gain KA_1 in terms of V_N and V_test."} client:visible />
+
+> 下圖把回授系統的輸入接地、在 $A_1$ 的輸入端切開迴路，並把測試訊號 $V_{test}$ 加在 $A_1$ 的輸入端。求 $V_N$，並用 $V_N$ 與 $V_{test}$ 表示迴路增益 $KA_1$。
+> :en[The system below has its input grounded and its loop broken at the input of $A_1$, where the test signal $V_{test}$ is applied. Determine $V_N$ and express the loop gain $KA_1$ in terms of $V_N$ and $V_{test}$.]
+
+![Example 12-3：輸入接地，迴路在比較器輸出 N 與 A1 輸入 M 之間切開，Vtest 加在 M，A1 的輸出經 K 回到比較器的減號端](/note-images/ec-week11-ch12/06-loop-gain-alt.png)
+
+**第 12 題，和實驗的差別**：Lab 沒有量迴路增益，但它決定虛短路準不準、會不會振盪。Lab 6 的起振條件就是在看繞迴路一圈的增益。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$V_N = -KA_1V_{test}$，所以 $KA_1 = -\dfrac{V_N}{V_{test}}$。
+
+**核心觀念**：輸入歸零、切開迴路、灌測試訊號，再沿迴路走一圈把每一段的增益乘起來。迴路增益和切點無關。
+
+**公式**：
+
+- $KA_1 = -\dfrac{V_N}{V_{test}}$：迴路增益的量法
+- 比較器輸出 $= X - X_F$，這裡 $X = 0$
+
+**常數**：
+
+- 物理常數：無
+- 題目留符號：$K$、$A_1$、$V_{test}$
+
+**計算**：從 $V_{test}$ 出發，依序經過 $A_1$、$K$、比較器。
+
+$$
+\begin{aligned}
+Y &= A_1V_{test}\\
+X_F &= KY = KA_1V_{test}\\
+V_N &= 0 - X_F = -KA_1V_{test}\\
+KA_1 &= -\frac{V_N}{V_{test}}
+\end{aligned}
+$$
+
+**註記**：講義這一頁是敘述句，沒有寫成問句；上面的題幹依投影片的內容改寫成問題，電路與答案照講義。
+
+**檢查**：換切點再算一次：改在 $K$ 的輸出與比較器之間切開（講義第 8 頁），訊號依序經過比較器（乘 $-1$）、$A_1$、$K$，一樣得到 $-KA_1$。三個因子相乘的順序不影響結果。
+
+**總結**：迴路增益是整個迴路的性質，在哪裡切開都一樣。
+
+**陷阱**：
+
+- 別漏掉負號。$V_N$ 與 $V_{test}$ 反號才是負回授，公式前面的負號讓 $KA_1$ 為正。
+- 迴路增益 $KA_1$ 不是閉迴路增益 $\frac{A_1}{1+KA_1}$。
+:::
+
+### Example 12-4：開路增益掉一半，閉迴路增益變多少（第 12 頁）
+
+{/* @ai-reference
+id: ex-12-4
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 12
+status: suggested
+excerpt: The circuit of Fig. 12.2 is designed for a nominal gain of 4. (a) Determine the actual gain if A_1 = 1000. (b) Determine the percentage change in the gain if A_1 drops to 500.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={12} status="suggested" excerpt={"The circuit of Fig. 12.2 is designed for a nominal gain of 4. (a) Determine the actual gain if A_1 = 1000. (b) Determine the percentage change in the gain if A_1 drops to 500."} client:visible />
+
+> 下圖的電路標稱增益設計為 4。(a) 若 $A_1 = 1000$，求實際增益。(b) 若 $A_1$ 降到 500，求增益變化的百分比。
+> :en[The circuit of Fig. 12.2 is designed for a nominal gain of 4. (a) Determine the actual gain if $A_1 = 1000$. (b) Determine the percentage change in the gain if $A_1$ drops to 500.]
+
+![Example 12-4 用的非反相放大器：A1 的輸出經 R1、R2 分壓接回負輸入端，R2 接地](/note-images/ec-week11-ch12/03-example-12-1.png)
+
+**第 13 題，和實驗的差別**：電路就是 Lab 4 的非反相放大器，但 Lab 只驗證電阻比；這題問運放本身的增益大幅改變時，閉迴路增益動多少。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) $\dfrac{Y}{X} = 3.984$。(b) 增益變成 $3.968$，只下降約 $0.4\%$。
+
+**核心觀念**：標稱增益是 $A_1$ 無限大時的 $\frac{1}{K}$，先用它求 $K$，再把兩個 $A_1$ 分別代入精確式。$KA_1$ 很大時，$A_1$ 的變動會被 $1+KA_1$ 稀釋，這叫增益去敏感化。
+
+**公式**：
+
+- 標稱增益 $= 1+\dfrac{R_1}{R_2} = \dfrac{1}{K}$
+- $\dfrac{Y}{X} = \dfrac{A_1}{1+KA_1}$：實際增益
+- 檢查用：$\dfrac{\Delta H}{H} \approx \dfrac{1}{1+KA_1}\cdot\dfrac{\Delta A_1}{A_1}$，$\Delta A_1$ 很小時才準
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：標稱增益 4、$A_1 = 1000$ 或 $500$
+
+**計算**：先求 $K$，再代兩次。
+
+$$
+\begin{aligned}
+1+\frac{R_1}{R_2} = 4 &\;\Rightarrow\; K = \frac{1}{4}\\
+\text{(a)}\quad KA_1 = 250,\quad \frac{Y}{X} &= \frac{1000}{1+250} = 3.984\\
+\text{(b)}\quad KA_1 = 125,\quad \frac{Y}{X} &= \frac{500}{1+125} = 3.968\\
+\frac{3.984-3.968}{3.984} &= 0.4\%
+\end{aligned}
+$$
+
+**檢查**：直接寫變化的精確式：$\frac{H_2}{H_1} = \frac{500}{126}\cdot\frac{251}{1000} = 0.99603$，下降 $0.397\%$，四捨五入就是 $0.4\%$。
+
+**總結**：$A_1$ 掉 50%，閉迴路增益只掉 0.4%。
+
+**陷阱**：
+
+- 講義第 12 頁 (b) 的分子印成 1000，應為 500；印出的結果 3.968 是對的。
+- 問的是「變化的百分比」，基準是原本的 3.984，不是標稱值 4。
+:::
+
+### Example 12-5：回授越強，頻寬越寬（第 15 頁）
+
+{/* @ai-reference
+id: ex-12-5
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 15
+status: suggested
+excerpt: Plot the closed-loop frequency response given by Eq. (12.22) for K = 0, 0.1, and 0.5. Assume A_0 = 200.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={15} status="suggested" excerpt={"Plot the closed-loop frequency response given by Eq. (12.22) for K = 0, 0.1, and 0.5. Assume A_0 = 200."} client:visible />
+
+> 單極點放大器加上負回授後，轉移函數為 $\frac{Y}{X}(s) = \frac{A_0/(1+KA_0)}{1+s/[(1+KA_0)\omega_0]}$。取 $A_0 = 200$，畫出 $K = 0$、$0.1$、$0.5$ 的閉迴路頻率響應。
+> :en[Plot the closed-loop frequency response given by Eq. (12.22) for $K = 0$, $0.1$, and $0.5$. Assume $A_0 = 200$.]
+
+**第 14 題，和實驗的差別**：Lab 4 只在低頻量增益。這題看的是頻率升高之後，以及增益和頻寬怎麼互換。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：
+
+| $K$ | $1+KA_0$ | 低頻增益 | $-3\ \text{dB}$ 頻寬 |
+| --- | --- | --- | --- |
+| $0$ | $1$ | $200$（$46.0\ \text{dB}$） | $\omega_0$ |
+| $0.1$ | $21$ | $9.52$（$19.6\ \text{dB}$） | $21\omega_0$ |
+| $0.5$ | $101$ | $1.98$（$5.9\ \text{dB}$） | $101\omega_0$ |
+
+三條曲線過了各自的轉角後，都以 $-20\ \text{dB/dec}$ 下降，而且落在同一條斜線上。
+
+**核心觀念**：負回授把低頻增益除以 $1+KA_0$，同時把頻寬乘上 $1+KA_0$，兩者的乘積不變。
+
+**公式**：
+
+- 低頻增益 $= \dfrac{A_0}{1+KA_0}$
+- 閉迴路頻寬 $= (1+KA_0)\,\omega_0$
+- 檢查用：增益 × 頻寬 $= A_0\omega_0$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$A_0 = 200$、$K = 0,\ 0.1,\ 0.5$
+- 題目留符號：開迴路極點 $\omega_0$
+
+**計算**：每個 $K$ 只要算一個數 $1+KA_0$，再決定平台高度與轉角位置。
+
+$$
+\begin{aligned}
+K=0:&\quad 1+KA_0 = 1, & \text{gain} &= 200, & \text{BW} &= \omega_0\\
+K=0.1:&\quad 1+KA_0 = 21, & \text{gain} &= \frac{200}{21} = 9.52, & \text{BW} &= 21\omega_0\\
+K=0.5:&\quad 1+KA_0 = 101, & \text{gain} &= \frac{200}{101} = 1.98, & \text{BW} &= 101\omega_0
+\end{aligned}
+$$
+
+畫圖時先畫三個平台，標出三個轉角，再從每個轉角往右下畫 $-20\ \text{dB/dec}$ 的斜線。
+
+![Example 12-5 的答案：K 越大，低頻平台越低、轉角頻率越高，三條曲線在高頻重合](/note-images/ec-week11-ch12/08-bandwidth-k-sweep.png)
+
+**檢查**：三組的增益 × 頻寬：$200\times1$、$9.52\times21$、$1.98\times101$，都等於 $200$（單位 $\omega_0$），所以高頻段重合。
+
+**總結**：回授拿增益換頻寬，換的倍率就是 $1+KA_0$。
+
+**陷阱**：
+
+- $K=0$ 代表沒有回授，增益是 $A_0$，不是 0。
+- 三條斜線要重合，不能畫成三條平行線。
+:::
+
+### Example 12-7：共閘級回授電路的增益與輸入輸出阻抗（第 16–20 頁）
+
+{/* @ai-reference
+id: ex-12-7
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 16
+status: suggested
+excerpt: Figure 12.11 depicts a transistor-level realization of the feedback circuit shown in Fig. 12.2. Assume lambda = 0 and R_1 + R_2 gg R_D for simplicity, (a) Identify the four components of the feedback system, (b) Determine the open-loop and closed-loop voltage gain, (c) Determine the open-loop and closed-loop I/O impedances.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={16} status="suggested" excerpt={"Figure 12.11 depicts a transistor-level realization of the feedback circuit shown in Fig. 12.2. Assume lambda = 0 and R_1 + R_2 gg R_D for simplicity, (a) Identify the four components of the feedback system, (b) Determine the open-loop and closed-loop voltage gain, (c) Determine the open-loop and closed-loop I/O impedances."} client:visible />
+
+> 下圖是把前面的回授放大器改用電晶體做出來的版本。為了簡化，假設 $\lambda = 0$、$R_1+R_2 \gg R_D$。(a) 指出回授系統的四個部分；(b) 求開迴路與閉迴路電壓增益；(c) 求開迴路與閉迴路的輸入、輸出阻抗。
+> :en[Figure 12.11 depicts a transistor-level realization of the feedback circuit shown in Fig. 12.2. Assume $\lambda = 0$ and $R_1 + R_2 \gg R_D$ for simplicity, (a) Identify the four components of the feedback system, (b) Determine the open-loop and closed-loop voltage gain, (c) Determine the open-loop and closed-loop I/O impedances.]
+
+![Example 12-7 電路：Vin 進 M1 的源極，汲極經 RD 接 VDD 並輸出 Vout，R1、R2 分壓後接回 M1 的閘極](/note-images/ec-week11-ch12/09-cg-feedback-circuit.png)
+
+**第 15 題，和實驗的差別**：Lab 3 用的是共源級，訊號從閘極進；這題是共閘級，訊號從源極進，閘極留給回授訊號。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(b) $A_0 \approx g_mR_D$，$\dfrac{v_{out}}{v_{in}} = \dfrac{g_mR_D}{1+\frac{R_2}{R_1+R_2}g_mR_D}$。(c) 開迴路 $R_{in} = \dfrac{1}{g_m}$、$R_{out} = R_D$；閉迴路 $R_{in}$ 乘上、$R_{out}$ 除以 $1+\frac{R_2}{R_1+R_2}g_mR_D$。(a) 的四個部分列在計算段的表。
+
+**核心觀念**：電晶體的電流由閘極與源極的電壓差決定，所以 $M_1$ 自己就是減法器。找到 $A_0$ 與 $K$ 之後，增益與兩個阻抗都用同一個倍率 $1+KA_0$ 修正。
+
+**公式**：
+
+- $A_0 = g_m\left[R_D \parallel (R_1+R_2)\right] \approx g_mR_D$：共閘級增益
+- $K = \dfrac{R_2}{R_1+R_2}$
+- $\dfrac{v_{out}}{v_{in}} = \dfrac{A_0}{1+KA_0}$
+- $R_{in,closed} = R_{in}(1+KA_0)$：回送電壓
+- $R_{out,closed} = \dfrac{R_{out}}{1+KA_0}$：感測電壓
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$\lambda = 0$（$r_o = \infty$）、$R_1+R_2 \gg R_D$
+- 題目留符號：$g_m$、$R_D$、$R_1$、$R_2$
+
+**計算**：(a) 對應四個部分。
+
+| 部分 | 在這個電路裡 |
+| --- | --- |
+| 前饋系統 | $M_1$ 與 $R_D$ 組成的共閘級 |
+| 感測機制 | $R_1$ 的上端接在 $V_{out}$，感測輸出電壓 |
+| 回授網路 | $R_1$、$R_2$ 分壓器 |
+| 比較機制 | $M_1$ 本身，電流正比於 $v_{in} - v_F$ |
+
+(b) 源極電壓升高時 $V_{GS}$ 變小、汲極電流變小、$V_{out}$ 升高，所以共閘級增益為正。
+
+$$
+\begin{aligned}
+v_{out} &= g_mR_D\,(v_{in} - v_F) \;\Rightarrow\; A_0 \approx g_mR_D\\
+K &= \frac{v_F}{v_{out}} = \frac{R_2}{R_1+R_2}\\
+\frac{v_{out}}{v_{in}} &= \frac{g_mR_D}{1+\dfrac{R_2}{R_1+R_2}g_mR_D}
+\end{aligned}
+$$
+
+(c) 開迴路時從源極看進去是 $\frac{1}{g_m}$，從汲極看進去是 $R_D$。加上回授後套倍率。
+
+$$
+\begin{aligned}
+R_{in,closed} &= \frac{1}{g_m}\left(1+\frac{R_2}{R_1+R_2}g_mR_D\right)\\
+R_{out,closed} &= \frac{R_D}{1+\dfrac{R_2}{R_1+R_2}g_mR_D}
+\end{aligned}
+$$
+
+**檢查**：代數字：$g_mR_D = 20$、$K = \frac14$，則 $1+KA_0 = 6$，增益 $\frac{20}{6} = 3.33$，比 $\frac1K = 4$ 小一點，方向正確。
+
+**總結**：回授讓增益與 $R_{out}$ 都除以 $1+KA_0$、$R_{in}$ 乘上 $1+KA_0$，電路更接近理想電壓放大器。
+
+**陷阱**：
+
+- 共閘級增益是正的，不要照共源級寫負號。
+- $R_1+R_2 \gg R_D$ 的用途是忽略回授網路的負載效應；沒有這個條件時 $A_0 = g_m[R_D \parallel (R_1+R_2)]$。
+:::
+
+### Example 12-8：接上負載後增益掉多少（第 21 頁）
+
+{/* @ai-reference
+id: ex-12-8
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 21
+status: suggested
+excerpt: The common-gate stage of Fig. 12.11 must drive a load resistance R_L = R_D/2. How much does the gain change (a) without feedback, (b) with feedback?
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={21} status="suggested" excerpt={"The common-gate stage of Fig. 12.11 must drive a load resistance R_L = R_D/2. How much does the gain change (a) without feedback, (b) with feedback?"} client:visible />
+
+> 前一題的共閘級要推動負載電阻 $R_L = \frac{R_D}{2}$。(a) 沒有回授時、(b) 有回授時，增益各改變多少？
+> :en[The common-gate stage of Fig. 12.11 must drive a load resistance $R_L = R_D/2$. How much does the gain change (a) without feedback, (b) with feedback?]
+
+![Example 12-8：(a) 閘極接固定偏壓 Vb 的共閘級，汲極接 RL；(b) 閘極接 R1、R2 分壓點的共閘級，汲極接同樣的 RL](/note-images/ec-final-mock/ex12-8.svg)
+
+**第 16 題，和實驗的差別**：Lab 的放大器只接示波器，幾乎沒有負載。這題接上比 $R_D$ 還小的負載，看回授能不能穩住增益。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) 增益從 $g_mR_D$ 掉到 $\dfrac{g_mR_D}{3}$，剩三分之一。(b) 增益變成 $\dfrac{g_mR_D}{3+\frac{R_2}{R_1+R_2}g_mR_D}$；當 $\frac{R_2}{R_1+R_2}g_mR_D = 10$ 時，和沒接負載相差約 $18\%$。
+
+**核心觀念**：$R_L$ 和 $R_D$ 接在同樣兩點（電源在小訊號是接地），所以並聯。對回授系統來說，接負載等於開迴路增益 $A_0$ 變小，變動會被 $1+KA_0$ 稀釋。
+
+**公式**：
+
+- $R_D \parallel R_L = \dfrac{R_DR_L}{R_D+R_L}$
+- 共閘級 $A_0 = g_m(R_D \parallel R_L)$
+- $\dfrac{v_{out}}{v_{in}} = \dfrac{A_0}{1+KA_0}$，$K = \dfrac{R_2}{R_1+R_2}$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$R_L = \frac{R_D}{2}$
+- 沿用上一題：$\lambda = 0$、$R_1+R_2 \gg R_D$
+- 講義舉例：$Kg_mR_D = 10$
+
+**計算**：(a) 先算並聯電阻，再算增益。
+
+$$
+\begin{aligned}
+R_D \parallel \frac{R_D}{2} &= \frac{R_D\cdot R_D/2}{R_D + R_D/2} = \frac{R_D}{3}\\
+\frac{v_{out}}{v_{in}} &= \frac{g_mR_D}{3}
+\end{aligned}
+$$
+
+(b) 把 $A_0 = \frac{g_mR_D}{3}$ 代入閉迴路公式，上下同乘 3。
+
+$$
+\begin{aligned}
+\frac{v_{out}}{v_{in}} &= \frac{g_mR_D/3}{1+Kg_mR_D/3} = \frac{g_mR_D}{3+Kg_mR_D}\\
+Kg_mR_D = 10:\quad &\text{unloaded } \frac{g_mR_D}{11},\qquad \text{loaded } \frac{g_mR_D}{13}\\
+\frac{1/11}{1/13} - 1 &= \frac{13}{11} - 1 = 18\%
+\end{aligned}
+$$
+
+**註記**：講義的 $18\%$ 以接負載後的增益為基準。若以未接負載的增益為基準，是下降 $1-\frac{11}{13} = 15.4\%$。答題時寫出基準。
+
+**檢查**：$K \to 0$ 時，(b) 的式子變回 $\frac{g_mR_D}{3}$，和 (a) 相同。
+
+**總結**：沒有回授，增益剩三分之一；迴路增益為 10 時，只差不到兩成。
+
+**陷阱**：
+
+- $R_L$ 比 $R_D$ 小，並聯後是 $\frac{R_D}{3}$，不是 $\frac{2R_D}{3}$。
+- 有回授時 $A_0$ 也變成三分之一，分子與分母的 $A_0$ 都要換。
+:::
+
+### Example 12-9：電流增益為 1 的共閘級有什麼用（第 27 頁）
+
+{/* @ai-reference
+id: ex-12-9
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 27
+status: suggested
+excerpt: With a current gain of unity, the CG topology of Fig. 12.19(d) appears hardly better than a piece of wire. What is the advantage of this circuit?
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={27} status="suggested" excerpt={"With a current gain of unity, the CG topology of Fig. 12.19(d) appears hardly better than a piece of wire. What is the advantage of this circuit?"} client:visible />
+
+> 共閘級當電流放大器時，電流增益只有 1，看起來和一條導線差不多。下圖 (b) 的共閘級電路和 (a) 相比，有什麼優點？
+> :en[With a current gain of unity, the CG topology of Fig. 12.19(d) appears hardly better than a piece of wire. What is the advantage of this circuit?]
+
+![Example 12-9：(a) 電流源 iin 與寄生電容 CP 直接接 RD；(b) 同一個電流源與 CP 接到共閘級 M1 的源極，RD 移到汲極](/note-images/ec-week11-ch12/19-cg-input-pole.png)
+
+**第 17 題，和實驗的差別**：Lab 沒有碰到頻寬受寄生電容限制的情形。這題用輸入阻抗解釋頻寬。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：優點是輸入阻抗低。輸入極點從 $\omega_{p,a} = \dfrac{1}{R_DC_P}$ 移到 $\omega_{p,b} = \dfrac{g_m}{C_P}$，因為 $\dfrac{1}{g_m} < R_D$，頻寬變寬。
+
+**核心觀念**：一個節點的極點頻率是「1 除以該節點看到的電阻乘電容」。$C_P$ 不變，把看到的電阻從 $R_D$ 換成比較小的 $\frac{1}{g_m}$，極點就往高頻移。
+
+**公式**：
+
+- $\omega_p = \dfrac{1}{R_{eq}C_P}$：單一節點的極點
+- 共閘級輸入阻抗 $R_{in} = \dfrac{1}{g_m}$（$\lambda = 0$）
+
+**常數**：
+
+- 物理常數：無
+- 題目留符號：$R_D$、$g_m$、$C_P$
+- 講義的前提：$\frac{1}{g_m} < R_D$
+
+**計算**：找出 $C_P$ 那個節點看到的電阻。
+
+$$
+\begin{aligned}
+\text{(a)}\quad R_{eq} = R_D &\;\Rightarrow\; \omega_{p,a} = \frac{1}{R_DC_P}\\
+\text{(b)}\quad R_{eq} = \frac{1}{g_m} &\;\Rightarrow\; \omega_{p,b} = \frac{1}{\frac{1}{g_m}C_P} = \frac{g_m}{C_P}\\
+\frac{\omega_{p,b}}{\omega_{p,a}} &= g_mR_D > 1
+\end{aligned}
+$$
+
+兩個電路在低頻的輸出電壓大小都是 $i_{in}R_D$，共閘級沒有犧牲轉阻增益。
+
+**檢查**：代數字：$R_D = 1\ \text{k}\Omega$、$g_m = 10\ \text{mS}$、$C_P = 1\ \text{pF}$，$\omega_{p,a} = 10^9\ \text{rad/s}$、$\omega_{p,b} = 10^{10}\ \text{rad/s}$，比值 10 等於 $g_mR_D$。
+
+**總結**：共閘級不放大電流，但把輸入極點推高 $g_mR_D$ 倍。
+
+**陷阱**：
+
+- 答「增益大」是錯的，電流增益就是 1，優點在輸入阻抗與頻寬。
+- (b) 的電流源 $I_1$ 是偏壓用的理想電流源，小訊號視為開路，不影響輸入電阻。
+:::
+
+### Example 12-10：判斷感測與回送的是電壓還是電流（第 32 頁）
+
+{/* @ai-reference
+id: ex-12-10
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 32
+status: suggested
+excerpt: Determine the types of sensed and returned signals in the circuit of Fig. 12.25.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={32} status="suggested" excerpt={"Determine the types of sensed and returned signals in the circuit of Fig. 12.25."} client:visible />
+
+> 判斷下圖電路感測的訊號與回送的訊號各是哪一種（電壓或電流）。
+> :en[Determine the types of sensed and returned signals in the circuit of Fig. 12.25.]
+
+![差動對 M1、M2 配電流鏡負載 M3、M4，輸出 Vout 經 R1、R2 分壓得到 VF，接回 M2 的閘極](/note-images/ec-final-mock/ex12-10.svg)
+
+**第 18 題，和實驗的差別**：這是把 Lab 4 非反相放大器的運放換成電晶體內部電路，考的是看圖認出回授種類。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：感測電壓、回送電壓，是電壓–電壓回授（voltage-voltage feedback）。
+
+**核心觀念**：看輸出端：回授網路並聯在輸出節點，就是感測電壓；串聯在輸出電流的路徑上，就是感測電流。看輸入端：回授訊號和輸入訊號以電壓差相減，就是回送電壓；在同一個節點以電流相減，就是回送電流。
+
+**公式**：
+
+- $V_F = \dfrac{R_2}{R_1+R_2}V_{out}$：分壓器
+- 差動對的輸出電流正比於 $V_{in} - V_F$
+
+**常數**：
+
+- 物理常數：無
+- 前提：MOS 閘極不吃電流
+
+**計算**：依序看輸出端與輸入端。
+
+| 位置 | 電路上的接法 | 結論 |
+| --- | --- | --- |
+| 輸出端 | $R_1$ 的上端接在 $V_{out}$ 節點，下端經 $R_2$ 接地，並聯在輸出 | 感測電壓 |
+| 輸入端 | $V_{in}$ 進 $M_1$ 的閘極、$V_F$ 進 $M_2$ 的閘極，差動對放大兩者的電壓差 | 回送電壓 |
+
+$M_1$、$M_2$ 同時是前饋放大器的一部分，也是電壓減法器。
+
+**檢查**：看 $K$ 的單位：$K = \frac{V_F}{V_{out}} = \frac{R_2}{R_1+R_2}$ 沒有單位，符合「電壓對電壓」。若感測電壓、回送電流，$K$ 的單位會是 $\Omega^{-1}$。
+
+**總結**：分壓器並聯在輸出，差動對比較兩個電壓，所以是電壓–電壓回授。
+
+**陷阱**：
+
+- 回授訊號接到閘極時，閘極不吃電流，回送的一定是電壓。
+- 講義（Razavi）的順序是「輸出感測–輸入回送」；Sedra/Smith 把同一個電路叫 series-shunt，順序相反。
+:::
+
+### Example 12-11：一顆電晶體當回授網路（第 33 頁）
+
+{/* @ai-reference
+id: ex-12-11
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 33
+status: suggested
+excerpt: Compute the feedback factor, K, for the circuit depicted in Fig. 12.26. Assume lambda = 0.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={33} status="suggested" excerpt={"Compute the feedback factor, K, for the circuit depicted in Fig. 12.26. Assume lambda = 0."} client:visible />
+
+> 求下圖電路的回授因數 $K$。假設 $\lambda = 0$。
+> :en[Compute the feedback factor, $K$, for the circuit depicted in Fig. 12.26. Assume $\lambda = 0$.]
+
+![輸入電流 Iin 接到 M1 的閘極節點，M1、M2 是兩級共源級，輸出 Vout 接到 MF 的閘極，MF 的汲極從輸入節點抽走電流 iF](/note-images/ec-final-mock/ex12-11.svg)
+
+**第 19 題，和實驗的差別**：Lab 的回授網路都是電阻或 RC。這題的回授網路是一顆電晶體，$K$ 有單位。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$K = \dfrac{i_F}{v_{out}} = g_{mF}$，單位是 $\text{A/V}$（$\Omega^{-1}$）。
+
+**核心觀念**：$K$ 永遠是「回送的訊號除以感測的訊號」。$M_F$ 的閘極感測 $v_{out}$，汲極送出電流 $i_F$，所以 $K$ 就是 $M_F$ 的轉導。
+
+**公式**：
+
+- $K = \dfrac{i_F}{v_{out}}$：電壓–電流回授的 $K$
+- $i_d = g_mv_{gs}$：$\lambda = 0$ 時汲極電流只由 $v_{gs}$ 決定
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$\lambda = 0$
+- 題目留符號：$g_{mF}$
+
+**計算**：$M_F$ 的源極接地，所以它的 $v_{gs}$ 就是 $v_{out}$。
+
+$$
+\begin{aligned}
+i_F &= g_{mF}v_{gs,F} = g_{mF}v_{out}\\
+K &= \frac{i_F}{v_{out}} = g_{mF}
+\end{aligned}
+$$
+
+**檢查**：兩種方式。單位：前饋系統輸入電流、輸出電壓，增益 $R_0$ 的單位是 $\Omega$，$KR_0$ 沒有單位，正確。極性：$v_{out}\uparrow \Rightarrow i_F\uparrow$，$M_1$ 閘極電壓下降，$M_1$ 汲極電壓上升，$M_2$ 再反相一次使 $v_{out}\downarrow$，所以是負回授。
+
+**總結**：$M_F$ 感測電壓、回送電流，$K$ 等於它的轉導。
+
+**陷阱**：
+
+- $K$ 不一定是沒有單位的比值；感測電壓、回送電流時是 $\Omega^{-1}$。
+- $i_F$ 的方向是從輸入節點流出，作用是從 $I_{in}$ 減掉一部分。
+:::
+
+### Example 12-15：電壓–電壓回授的閉迴路增益（第 37 頁）
+
+{/* @ai-reference
+id: ex-12-15
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 37
+status: suggested
+excerpt: Determine the closed-loop gain of the circuit shown in Fig. 12.32, assuming R_1 + R_2 is very large.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={37} status="suggested" excerpt={"Determine the closed-loop gain of the circuit shown in Fig. 12.32, assuming R_1 + R_2 is very large."} client:visible />
+
+> 求下圖電路的閉迴路增益，假設 $R_1+R_2$ 很大。
+> :en[Determine the closed-loop gain of the circuit shown in Fig. 12.32, assuming $R_1 + R_2$ is very large.]
+
+![差動對 M1、M2 配電流鏡負載 M3、M4，輸出 Vout 經 R1、R2 分壓得到 VF，接回 M2 的閘極](/note-images/ec-final-mock/ex12-10.svg)
+
+**第 20 題，和實驗的差別**：Lab 4 把運放當黑盒子，開路增益查規格書；這題自己算出這個簡單運放的開路增益。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$\dfrac{V_{out}}{V_{in}} = \dfrac{g_{mN}(r_{ON}\parallel r_{OP})}{1+\dfrac{R_2}{R_1+R_2}g_{mN}(r_{ON}\parallel r_{OP})}$。
+
+**核心觀念**：先把 $V_F$ 的接線切開，求差動級的開迴路增益 $A_0$；再由分壓器求 $K$，最後套閉迴路公式。
+
+**公式**：
+
+- $A_0 = g_{mN}(r_{ON}\parallel r_{OP})$：電流鏡負載差動對的增益
+- $K = \dfrac{R_2}{R_1+R_2}$
+- $\dfrac{V_{out}}{V_{in}} = \dfrac{A_0}{1+KA_0}$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$R_1+R_2$ 很大，不會拉低輸出節點的電阻
+- 題目留符號：$g_{mN}$、$r_{ON}$（$M_1$、$M_2$）、$r_{OP}$（$M_3$、$M_4$）
+
+**計算**：$M_1$、$M_2$ 各分到一半的差動輸入，電流鏡把 $M_1$ 那一半複製到輸出，兩份相加得到 $g_{mN}(V_{in}-V_F)$，流過輸出節點的電阻 $r_{ON}\parallel r_{OP}$。
+
+$$
+\begin{aligned}
+A_0 &= \frac{V_{out}}{V_{in}-V_F} = g_{mN}(r_{ON}\parallel r_{OP})\\
+K &= \frac{V_F}{V_{out}} = \frac{R_2}{R_1+R_2}\\
+\frac{V_{out}}{V_{in}} &= \frac{A_0}{1+KA_0} = \frac{g_{mN}(r_{ON}\parallel r_{OP})}{1+\dfrac{R_2}{R_1+R_2}g_{mN}(r_{ON}\parallel r_{OP})}
+\end{aligned}
+$$
+
+**檢查**：$KA_0 \gg 1$ 時，增益趨近 $1+\frac{R_1}{R_2}$，和非反相放大器一致。
+
+**總結**：先求 $A_0$、再求 $K$，公式和 Example 12-1 相同，只是 $A_1$ 換成 $g_{mN}(r_{ON}\parallel r_{OP})$。
+
+**陷阱**：
+
+- $g_{mN}$ 是輸入對 $M_1$、$M_2$ 的轉導，不是 $M_3$、$M_4$ 的。
+- $R_1+R_2$ 不夠大時，$A_0$ 要改成 $g_{mN}[r_{ON}\parallel r_{OP}\parallel(R_1+R_2)]$。
+:::
+
+### Example 12-16：電壓–電壓回授的輸入阻抗（第 39 頁）
+
+{/* @ai-reference
+id: ex-12-16
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 39
+status: suggested
+excerpt: Determine the input impedance of the stage shown in Fig. 12.34(a) if R_1 + R_2 is very large.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={39} status="suggested" excerpt={"Determine the input impedance of the stage shown in Fig. 12.34(a) if R_1 + R_2 is very large."} client:visible />
+
+> 求下圖 (a) 電路的輸入阻抗，假設 $R_1+R_2$ 很大。
+> :en[Determine the input impedance of the stage shown in Fig. 12.34(a) if $R_1 + R_2$ is very large.]
+
+![Example 12-16：(a) 共閘級加 R1、R2 回授的完整電路；(b) 把閘極接地後，從源極看進去的開迴路 Rin](/note-images/ec-week11-ch12/30-example-vv-input-impedance.png)
+
+**第 21 題，和實驗的差別**：Lab 4 的輸入阻抗由外接電阻或運放決定。這題算回授本身怎麼改變輸入阻抗。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$\dfrac{V_{in}}{I_{in}} = \dfrac{1}{g_m}\left(1+\dfrac{R_2}{R_1+R_2}g_mR_D\right)$。
+
+**核心觀念**：回送電壓時，回授電壓和輸入電壓反向串聯，真正落在元件上的電壓只剩 $\frac{V_{in}}{1+KA_0}$，輸入電流跟著變小，所以輸入阻抗變大。
+
+**公式**：
+
+- 開迴路共閘級 $R_{in} = \dfrac{1}{g_m}$、$A_0 = g_mR_D$
+- $K = \dfrac{R_2}{R_1+R_2}$
+- $R_{in,closed} = R_{in}(1+KA_0)$：回送電壓
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$R_1+R_2$ 很大
+- 沿用 Example 12-7：$\lambda = 0$
+
+**計算**：先求開迴路的三個量，再套倍率。
+
+$$
+\begin{aligned}
+R_{in} &= \frac{1}{g_m},\qquad A_0 = g_mR_D,\qquad K = \frac{R_2}{R_1+R_2}\\
+\frac{V_{in}}{I_{in}} &= R_{in}(1+KA_0) = \frac{1}{g_m}\left(1+\frac{R_2}{R_1+R_2}g_mR_D\right)
+\end{aligned}
+$$
+
+**檢查**：不用回授公式，直接列式。輸入電流全部流過 $R_D$，$V_{out} = I_{in}R_D$、$V_F = KI_{in}R_D$，而 $I_{in} = g_m(V_{in}-V_F)$。解出 $\frac{V_{in}}{I_{in}} = \frac{1}{g_m}+KR_D$，展開上面的答案也是這個結果。
+
+**總結**：回送電壓使輸入阻抗乘上 $1+KA_0$。
+
+**陷阱**：
+
+- 輸入阻抗乘或除，看的是「回送」什麼：回送電壓就乘，回送電流就除。
+- 共閘級加了回授後，輸入阻抗多出 $KR_D$，不再只是 $\frac{1}{g_m}$。
+:::
+
+### Example 12-17：電壓–電壓回授的輸出阻抗（第 41 頁）
+
+{/* @ai-reference
+id: ex-12-17
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 41
+status: suggested
+excerpt: Calculate the output impedance of the stage shown in Fig. 12.36 if R_1 + R_2 is very large.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={41} status="suggested" excerpt={"Calculate the output impedance of the stage shown in Fig. 12.36 if R_1 + R_2 is very large."} client:visible />
+
+> 求下圖電路的輸出阻抗，假設 $R_1+R_2$ 很大。
+> :en[Calculate the output impedance of the stage shown in Fig. 12.36 if $R_1 + R_2$ is very large.]
+
+![差動對 M1、M2 配電流鏡負載 M3、M4，輸出 Vout 經 R1、R2 分壓得到 VF，接回 M2 的閘極](/note-images/ec-final-mock/ex12-10.svg)
+
+**第 22 題，和實驗的差別**：Lab 4 把運放的輸出阻抗當成 0。這題說明為什麼可以：回授會把很大的開迴路輸出阻抗壓下來。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$R_{out,closed} = \dfrac{r_{ON}\parallel r_{OP}}{1+\dfrac{R_2}{R_1+R_2}g_{mN}(r_{ON}\parallel r_{OP})}$。迴路增益遠大於 1 時約為 $\left(1+\dfrac{R_1}{R_2}\right)\dfrac{1}{g_{mN}}$。
+
+**核心觀念**：感測電壓時，輸出電壓一有變動，回授就推出反方向的電流把它拉回來，等效輸出阻抗因此變小。
+
+**公式**：
+
+- 開迴路 $R_{out} = r_{ON}\parallel r_{OP}$
+- $A_0 = g_{mN}(r_{ON}\parallel r_{OP})$、$K = \dfrac{R_2}{R_1+R_2}$
+- $R_{out,closed} = \dfrac{R_{out}}{1+KA_0}$：感測電壓
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$R_1+R_2$ 很大
+- 沿用 Example 12-15：$A_0$ 與 $K$
+
+**計算**：開迴路值代入，再取 $KA_0 \gg 1$ 的近似。
+
+$$
+\begin{aligned}
+KA_0 &= \frac{R_2}{R_1+R_2}\,g_{mN}(r_{ON}\parallel r_{OP})\\
+R_{out,closed} &= \frac{r_{ON}\parallel r_{OP}}{1+KA_0}\\
+KA_0 \gg 1:\quad R_{out,closed} &\approx \frac{r_{ON}\parallel r_{OP}}{KA_0} = \left(1+\frac{R_1}{R_2}\right)\frac{1}{g_{mN}}
+\end{aligned}
+$$
+
+**檢查**：代數字：$r_{ON}\parallel r_{OP} = 50\ \text{k}\Omega$、$g_{mN} = 1\ \text{mS}$、$K = \frac14$。精確值 $\frac{50\ \text{k}\Omega}{1+12.5} = 3.70\ \text{k}\Omega$，近似值 $4\times1\ \text{k}\Omega = 4\ \text{k}\Omega$，差 8%，和 $\frac{1}{KA_0} = 8\%$ 相符。
+
+**總結**：近似式裡沒有 $r_{ON}$、$r_{OP}$：回授把很高又不準的輸出阻抗，換成 $\frac{1}{g_{mN}}$ 的幾倍。
+
+**陷阱**：
+
+- 近似只在 $KA_0 \gg 1$ 成立，題目沒給這個條件時先寫完整式。
+- 輸出阻抗乘或除，看的是「感測」什麼：感測電壓就除。
+:::
+
+### Example 12-18：兩級電壓–電流回授的極性與增益（第 43–44 頁）
+
+{/* @ai-reference
+id: ex-12-18
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 43
+status: suggested
+excerpt: For the circuit shown in Fig. 12.38(a), assume lambda = 0 and R_F is very large and (a) prove that the feedback is negative; (b) calculate the open-loop gain; (c) calculate the closed-loop gain.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={43} status="suggested" excerpt={"For the circuit shown in Fig. 12.38(a), assume lambda = 0 and R_F is very large and (a) prove that the feedback is negative; (b) calculate the open-loop gain; (c) calculate the closed-loop gain."} client:visible />
+
+> 下圖電路假設 $\lambda = 0$、$R_F$ 很大。(a) 證明這是負回授；(b) 求開迴路增益；(c) 求閉迴路增益。
+> :en[For the circuit shown in Fig. 12.38(a), assume $\lambda = 0$ and $R_F$ is very large and (a) prove that the feedback is negative; (b) calculate the open-loop gain; (c) calculate the closed-loop gain.]
+
+![Example 12-18 電路：iin 進共閘級 M1 的源極，M1 汲極節點 X 接 RD1 並驅動共源級 M2，輸出 vout 經 RF 接回輸入節點](/note-images/ec-week11-ch12/33-example-vc-circuit.png)
+
+**第 23 題，和實驗的差別**：Lab 4、Lab 5 的回授極性看接到運放哪一端就知道。這題沒有運放，要沿迴路追正負號。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：(a) $I_{in}$ 增加時，$R_F$ 回送的電流減少，兩者變化相反，是負回授。(b) $R_0 = -g_{m2}R_{D1}R_{D2}$。(c) $\left.\dfrac{V_{out}}{I_{in}}\right|_{closed} = \dfrac{-g_{m2}R_{D1}R_{D2}}{1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}}$。
+
+**核心觀念**：輸入是電流、輸出是電壓，所以前饋增益是轉阻 $R_0$，單位 $\Omega$；回授把輸出電壓轉成電流，$K$ 的單位是 $\Omega^{-1}$。
+
+**公式**：
+
+- 共閘級：輸入電流全部流到 $R_{D1}$，$V_X = I_{in}R_{D1}$
+- 共源級：$V_{out} = -g_{m2}R_{D2}V_X$
+- $\dfrac{V_{out}}{I_{in}} = \dfrac{R_0}{1+KR_0}$：電壓–電流回授
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$\lambda = 0$；$R_F$ 很大，即 $R_F \gg \frac{1}{g_{m1}}$、$R_F \gg R_{D2}$
+- 題目留符號：$g_{m1}$、$g_{m2}$、$R_{D1}$、$R_{D2}$、$R_F$
+
+**計算**：(a) 假設輸入電流增加，沿迴路追一圈。$I_F$ 是 $R_F$ 送進輸入節點的電流。
+
+$$
+I_{in}\uparrow \;\Rightarrow\; I_{D1}\downarrow \;\Rightarrow\; V_X\uparrow \;\Rightarrow\; V_{out}\downarrow \;\Rightarrow\; I_F\downarrow
+$$
+
+$I_{in}$ 增加、$I_F$ 減少，回授抵銷輸入的變化，所以是負回授。
+
+(b) 拿掉 $R_F$，把兩級增益相乘。
+
+$$
+R_0 = \frac{V_X}{I_{in}}\cdot\frac{V_{out}}{V_X} = R_{D1}\cdot(-g_{m2}R_{D2}) = -g_{m2}R_{D1}R_{D2}
+$$
+
+(c) 從 $V_{out}$ 經 $R_F$ 看到 $M_1$ 的源極，串聯 $\frac{1}{g_{m1}}$。回授電流定義成從輸入減掉的電流，所以 $KV_{out} = -I_F$。
+
+$$
+\begin{aligned}
+I_F &= \frac{V_{out}}{R_F+1/g_{m1}} \approx \frac{V_{out}}{R_F} \;\Rightarrow\; K = -\frac{1}{R_F}\\
+KR_0 &= \frac{g_{m2}R_{D1}R_{D2}}{R_F}\\
+\left.\frac{V_{out}}{I_{in}}\right|_{closed} &= \frac{R_0}{1+KR_0} = \frac{-g_{m2}R_{D1}R_{D2}}{1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}}
+\end{aligned}
+$$
+
+**檢查**：$KR_0 \gg 1$ 時，閉迴路增益趨近 $\frac{1}{K} = -R_F$，單位是 $\Omega$，和轉阻相符；$KR_0$ 為正，也和 (a) 的負回授一致。
+
+**總結**：$K$ 和 $R_0$ 都是負的，乘積為正，所以是負回授；迴路增益夠大時，增益只由 $R_F$ 決定。
+
+**陷阱**：
+
+- $K$ 的負號不能漏。寫成 $+\frac{1}{R_F}$ 會得到 $1-\frac{g_{m2}R_{D1}R_{D2}}{R_F}$，變成正回授。
+- $I_{D1}$ 的正方向是汲極往源極，$I_{in}$ 從源極灌入，方向相反，所以 $I_{in}\uparrow$ 使 $I_{D1}\downarrow$。
+:::
+
+### Example 12-19：電壓–電流回授的輸入阻抗（第 46 頁）
+
+{/* @ai-reference
+id: ex-12-19
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 46
+status: suggested
+excerpt: Determine the closed-loop input impedance of the circuit studied in Example 12-18.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={46} status="suggested" excerpt={"Determine the closed-loop input impedance of the circuit studied in Example 12-18."} client:visible />
+
+> 求 Example 12-18 電路的閉迴路輸入阻抗。（電路如下圖，$\lambda = 0$、$R_F$ 很大）
+> :en[Determine the closed-loop input impedance of the circuit studied in Example 12-18.]
+
+![Example 12-18 電路：iin 進共閘級 M1 的源極，M1 汲極節點 X 接 RD1 並驅動共源級 M2，輸出 vout 經 RF 接回輸入節點](/note-images/ec-week11-ch12/33-example-vc-circuit.png)
+
+**第 24 題，和實驗的差別**：Lab 沒有量電流輸入的放大器。和 Example 12-16 對照：回送電壓讓輸入阻抗變大，回送電流讓它變小。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$R_{in,closed} = \dfrac{1}{g_{m1}}\cdot\dfrac{1}{1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}}$。
+
+**核心觀念**：回送電流時，回授支路和輸入端並聯，同樣的輸入電壓會多吸走一份電流，所以輸入阻抗變小。
+
+**公式**：
+
+- 開迴路共閘級 $R_{in} = \dfrac{1}{g_{m1}}$
+- $KR_0 = \dfrac{g_{m2}R_{D1}R_{D2}}{R_F}$：來自 Example 12-18
+- $R_{in,closed} = \dfrac{R_{in}}{1+KR_0}$：回送電流
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$\lambda = 0$、$R_F \gg \frac{1}{g_{m1}}$
+- 沿用 Example 12-18：$R_0 = -g_{m2}R_{D1}R_{D2}$、$K = -\frac{1}{R_F}$
+
+**計算**：開迴路輸入阻抗是共閘級的 $\frac{1}{g_{m1}}$，再除以 $1+KR_0$。
+
+$$
+\begin{aligned}
+1+KR_0 &= 1+\frac{g_{m2}R_{D1}R_{D2}}{R_F}\\
+R_{in,closed} &= \frac{R_{in}}{1+KR_0} = \frac{1}{g_{m1}}\cdot\frac{1}{1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}}
+\end{aligned}
+$$
+
+**註記**：講義第 46 頁寫成 $1+KR_0 = \dfrac{1}{1+g_{m2}R_{D1}R_{D2}/R_F}$，上下顛倒，是筆誤。正確的是 $1+KR_0 = 1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}$；講義最後的答案是對的。
+
+**檢查**：直接在輸入加 $V_T$：$M_1$ 吸走 $g_{m1}V_T$，使 $V_{out} = -g_{m1}g_{m2}R_{D1}R_{D2}V_T$，$R_F$ 吸走 $\frac{V_T-V_{out}}{R_F}$。總電流除以 $V_T$ 是 $g_{m1}\left(1+\frac{g_{m2}R_{D1}R_{D2}}{R_F}\right)+\frac{1}{R_F}$；$R_F \gg \frac{1}{g_{m1}}$ 時忽略最後一項，取倒數就是答案。
+
+**總結**：回送電流使輸入阻抗除以 $1+KR_0$，更接近理想的電流輸入端。
+
+**陷阱**：
+
+- 輸入阻抗變小，不是變大；和 Example 12-16 相反，因為這裡回送的是電流。
+- 這裡用 $\frac{1}{g_{m1}}$，不是 $\frac{1}{g_{m2}}$。
+:::
+
+### Example 12-20：電壓–電流回授的輸出阻抗（第 48 頁）
+
+{/* @ai-reference
+id: ex-12-20
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 48
+status: suggested
+excerpt: Calculate the closed-loop output impedance of the circuit studied in Example 12-18.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={48} status="suggested" excerpt={"Calculate the closed-loop output impedance of the circuit studied in Example 12-18."} client:visible />
+
+> 求 Example 12-18 電路的閉迴路輸出阻抗。（電路如下圖，$\lambda = 0$、$R_F$ 很大）
+> :en[Calculate the closed-loop output impedance of the circuit studied in Example 12-18.]
+
+![Example 12-18 電路：iin 進共閘級 M1 的源極，M1 汲極節點 X 接 RD1 並驅動共源級 M2，輸出 vout 經 RF 接回輸入節點](/note-images/ec-week11-ch12/33-example-vc-circuit.png)
+
+**第 25 題，和實驗的差別**：和 Example 12-17 對照：兩題都感測輸出電壓，所以輸出阻抗都變小。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：$R_{out,closed} = \dfrac{R_{D2}}{1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}}$。
+
+**核心觀念**：輸出阻抗只看感測什麼。這個電路感測輸出電壓，所以輸出阻抗除以 $1+KR_0$。
+
+**公式**：
+
+- 開迴路 $R_{out} \approx R_{D2}$（$\lambda = 0$、$R_F \gg R_{D2}$）
+- $KR_0 = \dfrac{g_{m2}R_{D1}R_{D2}}{R_F}$：來自 Example 12-18
+- $R_{out,closed} = \dfrac{R_{out}}{1+KR_0}$：感測電壓
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$\lambda = 0$、$R_F \gg R_{D2}$
+- 沿用 Example 12-18：$R_0 = -g_{m2}R_{D1}R_{D2}$、$K = -\frac{1}{R_F}$
+
+**計算**：$\lambda = 0$ 所以 $M_2$ 的 $r_o$ 無限大，開迴路輸出阻抗只剩 $R_{D2}$。
+
+$$
+\begin{aligned}
+1+KR_0 &= 1+\frac{g_{m2}R_{D1}R_{D2}}{R_F}\\
+R_{out,closed} &= \frac{R_{out}}{1+KR_0} = \frac{R_{D2}}{1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}}
+\end{aligned}
+$$
+
+**註記**：講義第 48 頁寫成 $1+KR_0 = \dfrac{1}{1+g_{m2}R_{D1}R_{D2}/R_F}$，上下顛倒，是筆誤。正確的是 $1+KR_0 = 1+\dfrac{g_{m2}R_{D1}R_{D2}}{R_F}$；講義最後的答案是對的。
+
+**檢查**：直接在輸出加 $V_T$（輸入電流源開路）：$R_F$ 的電流約 $\frac{V_T}{R_F}$，流過 $R_{D1}$ 使 $V_X = \frac{R_{D1}}{R_F}V_T$，$M_2$ 再吸走 $\frac{g_{m2}R_{D1}}{R_F}V_T$。加上 $R_{D2}$ 的 $\frac{V_T}{R_{D2}}$、忽略很小的 $\frac{V_T}{R_F}$，總電導是 $\frac{1}{R_{D2}}\left(1+\frac{g_{m2}R_{D1}R_{D2}}{R_F}\right)$，取倒數就是答案。
+
+**總結**：感測電壓的回授都會降低輸出阻抗，和回送的是電壓或電流無關。
+
+**陷阱**：
+
+- 求輸出阻抗時，獨立電流源 $I_{in}$ 要開路，不是短路。
+- 迴路增益很大時趨近 $\frac{R_F}{g_{m2}R_{D1}}$，$R_{D2}$ 會消掉。
+:::
+
+### Example 12-34：由振幅響應畫相位響應（第 50 頁）
+
+{/* @ai-reference
+id: ex-12-34
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 50
+status: suggested
+excerpt: Figure 12.63(a) depicts the magnitude response of an amplifier. Using Bode's rule, plot the phase response.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={50} status="suggested" excerpt={"Figure 12.63(a) depicts the magnitude response of an amplifier. Using Bode's rule, plot the phase response."} client:visible />
+
+> 下圖是一個放大器的振幅響應。用 Bode 規則畫出它的相位響應。
+> :en[Figure 12.63(a) depicts the magnitude response of an amplifier. Using Bode's rule, plot the phase response.]
+
+![Example 12-34 的題目：振幅響應在 ωp1 開始下降、在 ωz 變回水平、在 ωp2 再次下降](/note-images/ec-week11-ch12/37a-magnitude-response.png)
+
+**第 26 題，和實驗的差別**：Lab 6 量的是單一頻率的相位差。這題要畫整條相位曲線，而且多了零點。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：相位從 $0°$ 開始，在 $\omega_{p1}$ 是 $-45°$，往 $-90°$ 下降；零點把它拉回接近 $0°$；最後在 $\omega_{p2}$ 再到約 $-45°$，高頻趨近 $-90°$。
+
+**核心觀念**：振幅圖的轉折告訴你極點和零點的位置：斜率變陡是極點，斜率變緩是零點。每個極點貢獻 $-90°$，每個零點貢獻 $+90°$，從十分之一頻率開始、到十倍頻率結束，中點是一半。
+
+**公式**：
+
+- 極點：$0.1\omega_p$ 開始下降，$\omega_p$ 處 $-45°$，$10\omega_p$ 約 $-90°$
+- 零點：$0.1\omega_z$ 開始上升，$\omega_z$ 處 $+45°$，$10\omega_z$ 約 $+90°$
+- 檢查用：$\angle H = -\arctan\dfrac{\omega}{\omega_{p1}}+\arctan\dfrac{\omega}{\omega_z}-\arctan\dfrac{\omega}{\omega_{p2}}$
+
+**常數**：
+
+- 物理常數：無
+- 由圖讀出：$\omega_{p1} < \omega_z < \omega_{p2}$
+
+**計算**：先認出每個轉折，再依序累加相位。
+
+| 頻率 | 振幅斜率的變化 | 相位 |
+| --- | --- | --- |
+| 低頻 | 水平 | $0°$ |
+| $\omega_{p1}$ | $0 \to -20\ \text{dB/dec}$，極點 | 下降，在 $\omega_{p1}$ 約 $-45°$，之後往 $-90°$ |
+| $\omega_z$ | $-20 \to 0\ \text{dB/dec}$，零點 | 回升，在 $\omega_z$ 約 $-45°$，之後往 $0°$ |
+| $\omega_{p2}$ | $0 \to -20\ \text{dB/dec}$，極點 | 再下降，在 $\omega_{p2}$ 約 $-45°$ |
+| 高頻 | $-20\ \text{dB/dec}$ | 趨近 $-90°$ |
+
+![Example 12-34 的答案：下圖的相位在 ωp1 處為 −45°、降到接近 −90°，被零點拉回接近 0，再被 ωp2 拉到 −90°](/note-images/ec-week11-ch12/37-bode-phase-response.png)
+
+**檢查**：高頻相位等於「零點數減極點數」乘 $90°$：$(1-2)\times90° = -90°$，也和最後的斜率 $-20\ \text{dB/dec}$ 相符。
+
+**總結**：振幅每個轉折，對應相位一段 90° 的變化。
+
+**陷阱**：
+
+- 相位在極點**之前**十倍頻就開始變，不是到了極點才變。
+- 講義的圖畫到 $-90°$ 與 $0°$，前提是三個頻率彼此差很多（百倍以上）；靠得近時，曲線到不了這兩個值就會折返。
+:::
+
+### Example 12-35：一、二、三個極點的頻率響應（第 51 頁）
+
+{/* @ai-reference
+id: ex-12-35
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 51
+status: suggested
+excerpt: Construct the magnitude and phase response of an amplifier having (a) one pole, (b) two poles, or (c) three poles.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={51} status="suggested" excerpt={"Construct the magnitude and phase response of an amplifier having (a) one pole, (b) two poles, or (c) three poles."} client:visible />
+
+> 畫出具有 (a) 一個極點、(b) 兩個極點、(c) 三個極點的放大器的振幅與相位響應。
+> :en[Construct the magnitude and phase response of an amplifier having (a) one pole, (b) two poles, or (c) three poles.]
+
+**第 27 題，和實驗的差別**：Lab 6 要三級 RC 才湊得到 $180°$ 相移，這題說明為什麼一、二級不夠。（Lab 6 的 RC 是高通，相位方向相反，數極點的道理相同。）
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：
+
+| 極點數 | 最後的振幅斜率 | 高頻相位趨近 | 有限頻率內會不會到 $-180°$ |
+| --- | --- | --- | --- |
+| (a) 1 | $-20\ \text{dB/dec}$ | $-90°$ | 不會 |
+| (b) 2 | $-40\ \text{dB/dec}$ | $-180°$ | 不會，只有 $\omega \to \infty$ 才到 |
+| (c) 3 | $-60\ \text{dB/dec}$ | $-270°$ | 會 |
+
+**核心觀念**：每個極點讓振幅斜率多 $-20\ \text{dB/dec}$、相位多 $-90°$，依序累加就能畫出整條曲線。
+
+**公式**：
+
+- 每個極點：斜率 $-20\ \text{dB/dec}$，$\omega_p$ 處相位 $-45°$，高頻 $-90°$
+- $n$ 個極點：高頻斜率 $-20n\ \text{dB/dec}$、相位 $-90°n$
+
+**常數**：
+
+- 物理常數：無
+- 前提：極點彼此分得很開，$\omega_{p1} \ll \omega_{p2} \ll \omega_{p3}$，且沒有零點
+
+**計算**：極點分得很開時，走到第 $k$ 個極點，前面 $k-1$ 個已經各貢獻完 $-90°$，這一個剛好貢獻 $-45°$。
+
+| 頻率 | 該頻率之後的斜率 | 該頻率的相位 |
+| --- | --- | --- |
+| $\omega_{p1}$ | $-20\ \text{dB/dec}$ | $-45°$ |
+| $\omega_{p2}$ | $-40\ \text{dB/dec}$ | $-135°$ |
+| $\omega_{p3}$ | $-60\ \text{dB/dec}$ | $-225°$ |
+
+三極點的相位在 $\omega_{p2}$ 是 $-135°$、在 $\omega_{p3}$ 是 $-225°$，所以中間一定有一個 $\omega_1$ 讓相位等於 $-180°$。在這個頻率，輸出和輸入反相。
+
+![Example 12-35 的答案：一個、兩個、三個極點的振幅與相位響應，三極點系統在 ω1 的相位為 −180°，輸出波形反相](/note-images/ec-week11-ch12/38-pole-count-phase.png)
+
+**檢查**：三個相同極點是特例：$-3\arctan\frac{\omega}{\omega_p} = -180°$，得 $\omega = \sqrt3\,\omega_p$，是有限頻率，和 Example 12-38 相同。
+
+**總結**：至少要三個極點，相位才會在有限頻率到達 −180°。
+
+**陷阱**：
+
+- 兩個極點的相位會「趨近」−180°，但不會「等於」。
+- 斜率從極點開始變，相位從極點的十分之一就開始變，兩張圖的轉折位置不同。
+:::
+
+### Example 12-36：兩極點系統為什麼不會振盪（第 54 頁）
+
+{/* @ai-reference
+id: ex-12-36
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 54
+status: suggested
+excerpt: Explain why a two-pole system cannot oscillate.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={54} status="suggested" excerpt={"Explain why a two-pole system cannot oscillate."} client:visible />
+
+> 說明為什麼兩極點系統不會振盪。
+> :en[Explain why a two-pole system cannot oscillate.]
+
+**第 28 題，和實驗的差別**：Lab 6 用三級 RC 讓電路振盪；這題反過來說明兩個極點為什麼不行。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：兩個極點的相位只有在 $\omega \to \infty$ 才到 $-180°$，而那時 $|H| \to 0$。沒有任何頻率能同時滿足 $\angle KH = -180°$ 和 $|KH| = 1$，所以不會振盪。
+
+**核心觀念**：負回授系統要振盪，相位條件和振幅條件必須在同一個頻率成立。兩極點系統滿足相位條件的地方，振幅已經是 0。
+
+**公式**：
+
+- Barkhausen 判據：$|KH(j\omega_1)| = 1$ 且 $\angle KH(j\omega_1) = -180°$
+- $H(s) = \dfrac{A_0}{(1+s/\omega_{p1})(1+s/\omega_{p2})}$：兩極點系統
+
+**常數**：
+
+- 物理常數：無
+- 前提：$K$ 是和頻率無關的正數（電阻分壓）
+
+**計算**：寫出兩極點的相位與振幅，分別檢查。
+
+$$
+\begin{aligned}
+\angle KH &= -\arctan\frac{\omega}{\omega_{p1}} - \arctan\frac{\omega}{\omega_{p2}}\\
+|KH| &= \frac{KA_0}{\sqrt{1+(\omega/\omega_{p1})^2}\,\sqrt{1+(\omega/\omega_{p2})^2}}
+\end{aligned}
+$$
+
+$\omega$ 有限時，每個 $\arctan$ 都小於 $90°$，相加小於 $180°$，相位條件不成立。$\omega \to \infty$ 時相位趨近 $-180°$，但 $|KH| \to 0$，振幅條件不成立。
+
+**檢查**：代一個很高的頻率：兩個極點相同、$\omega = 100\,\omega_p$ 時，相位是 $-2\times89.43° = -178.9°$，還差 $1.1°$；振幅已經只剩 $KA_0$ 的約 $\frac{1}{10^4}$。
+
+**總結**：相位到不了 −180°（有限頻率），或到了時增益已經是 0，所以兩個條件湊不齊。
+
+**陷阱**：
+
+- 不要只寫「相位到不了 −180°」。完整的答案要同時說明 $\omega \to \infty$ 時增益趨近 0。
+- 不會振盪不代表表現良好：相位邊限可能很小，階躍響應仍會過衝、振鈴。
+:::
+
+### Example 12-42：在主極點節點加補償電容（第 63–64 頁）
+
+{/* @ai-reference
+id: ex-12-42
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 63
+status: suggested
+excerpt: The amplifier shown in Fig. 12.75(a) employs a cascode stage and a CS stage. Assuming that the pole at node B is dominant, sketch the frequency response and explain how the circuit can be "compensated."
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={63} status="suggested" excerpt={"The amplifier shown in Fig. 12.75(a) employs a cascode stage and a CS stage. Assuming that the pole at node B is dominant, sketch the frequency response and explain how the circuit can be \"compensated.\""} client:visible />
+
+> 下圖的放大器由一個疊接級（cascode）和一個共源級組成。假設節點 $B$ 的極點是主極點，畫出頻率響應，並說明如何補償這個電路。
+> :en[The amplifier shown in Fig. 12.75(a) employs a cascode stage and a CS stage. Assuming that the pole at node B is dominant, sketch the frequency response and explain how the circuit can be "compensated."]
+
+![Example 12-42 電路：M1 到 M4 組成疊接級，輸出在節點 B；B 驅動 M5、M6 組成的共源級，輸出 Vout 在節點 X](/note-images/ec-final-mock/ex12-42.svg)
+
+**第 29 題，和實驗的差別**：Lab 6 要讓電路振盪，補償則是避免振盪。Lab 4 用的 uA741 內部已經做好補償，所以接負回授不會自己振。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：三個極點依序是 $\omega_{p,B} < \omega_{p,out} < \omega_{p,A}$。在節點 $B$ 對地加一顆電容 $C_{comp}$，把主極點移到更低的 $\omega_{p,B}^{\prime}$，增益交越頻率 $\omega_{GX}$ 提早、相位交越頻率 $\omega_{PX}$ 幾乎不動，相位邊限變大。
+
+**核心觀念**：訊號路徑上的每個節點各有一個極點，頻率是 $\frac{1}{RC}$。節點 $B$ 的電阻最大（疊接級輸出），所以是主極點。補償就是讓主極點更低，使增益在相位到 $-180°$ 之前先降到 1。
+
+**公式**：
+
+- 節點的極點 $\omega_p = \dfrac{1}{R_{node}C_{node}}$
+- 補償後 $\omega_{p,B}^{\prime} = \dfrac{1}{R_B(C_B+C_{comp})}$
+- $\text{PM} = \angle KH(\omega_{GX})+180°$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：節點 $B$ 是主極點
+- 沿用講義的順序：$\omega_{p,B} < \omega_{p,out} < \omega_{p,A}$
+
+**計算**：先由各節點的電阻排出極點順序。
+
+| 節點 | 看到的電阻 | 極點 |
+| --- | --- | --- |
+| $B$ | 疊接級的輸出電阻，最大 | $\omega_{p,B}$，最低（主極點） |
+| $X$（輸出） | $r_{O5}\parallel r_{O6}$，中等 | $\omega_{p,out}$ |
+| $A$ | 約 $\frac{1}{g_{m2}}$，最小 | $\omega_{p,A}$，最高 |
+
+振幅在三個極點後的斜率依序是 $-20$、$-40$、$-60\ \text{dB/dec}$，相位最後趨近 $-270°$。補償前，增益降到 0 dB 時相位可能已經超過 $-180°$，所以會不穩定。
+
+在節點 $B$ 與地之間接上 $C_{comp}$：
+
+$$
+\omega_{p,B} = \frac{1}{R_BC_B} \;\longrightarrow\; \omega_{p,B}^{\prime} = \frac{1}{R_B(C_B+C_{comp})} < \omega_{p,B}
+$$
+
+主極點變低，增益提早下降，$\omega_{GX}$ 往左移；$\omega_{p,out}$、$\omega_{p,A}$ 沒有變，$\omega_{PX}$ 幾乎不動，所以相位邊限增加。
+
+![Example 12-42 的答案：左圖是補償前三個極點的響應；右圖加上 Ccomp 後，主極點左移、增益提早降到 0 dB](/note-images/ec-week11-ch12/49-cascode-compensation-bode.png)
+
+**檢查**：主極點在 $\omega_{PX}$ 的相位貢獻，補償前後都約 $-90°$（$\omega_{PX}$ 遠高於兩個主極點），所以 $\omega_{PX}$ 由另外兩個極點決定，確實幾乎不動。
+
+**總結**：在電阻最大的節點加電容，用頻寬換相位邊限。
+
+**陷阱**：
+
+- 補償電容加在主極點的節點 $B$，不是輸出端。加在 $X$ 會把第二個極點拉低，相位邊限反而變差。
+- $C_{comp}$ 往往很大，講義第 67 頁改用米勒補償，把小電容 $C_c$ 跨接在第二級的輸入與輸出之間。
+:::
+
+### Example 12-43：補償到 45° 相位邊限（第 66 頁）
+
+{/* @ai-reference
+id: ex-12-43
+file: _references/電子學實作系列/第九週/Ch 12 - Feedback.pdf
+page: 66
+status: suggested
+excerpt: A multipole amplifier exhibits the frequency response plotted in Fig. 12.77(a). Assuming the poles are far apart, compensate the amplifier for a phase margin of 45° with K = 1.
+*/}
+<PdfRefChip file="_references/電子學實作系列/第九週/Ch 12 - Feedback.pdf" page={66} status="suggested" excerpt={"A multipole amplifier exhibits the frequency response plotted in Fig. 12.77(a). Assuming the poles are far apart, compensate the amplifier for a phase margin of 45° with K = 1."} client:visible />
+
+> 一個多極點放大器的頻率響應如下圖。假設各極點相距很遠，$K = 1$，把它補償到相位邊限 $45°$。
+> :en[A multipole amplifier exhibits the frequency response plotted in Fig. 12.77(a). Assuming the poles are far apart, compensate the amplifier for a phase margin of 45° with $K = 1$.]
+
+![Example 12-43 的題目：多極點放大器的振幅與相位響應，標出 ωp1、ωp2、ωp3，尚未補償](/note-images/ec-final-mock/ex12-43.svg)
+
+**第 30 題，和實驗的差別**：Lab 只看有沒有振盪。這題給定相位邊限，反推主極點要放在哪裡。
+
+:::tip{collapsible open title="答案與詳解"}
+**答案**：補償後的增益交越頻率要落在 $\omega_{p2}$，主極點從 $\omega_{p1}$ 移到 $\omega_{p1}^{\prime} = \dfrac{\omega_{p2}}{A_0}$（$K = 1$，$A_0$ 是低頻增益）。
+
+**核心觀念**：相位邊限 $45°$ 代表增益交越處的相位是 $-135°$。極點相距很遠時，$-135°$ 恰好出現在第二個極點：第一個已經貢獻 $-90°$，第二個貢獻 $-45°$。再從那一點沿 $-20\ \text{dB/dec}$ 往左上回推，就得到新的主極點。
+
+**公式**：
+
+- $\angle KH(\omega_{GX}) = -180°+\text{PM}$
+- 單極點下滑段：增益 × 頻率為定值，$A_0\,\omega_{p1}^{\prime} = 1\times\omega_{GX}$（$K = 1$）
+- 一般的 $K$：$\omega_{p1}^{\prime} = \dfrac{\omega_{p2}}{KA_0}$
+
+**常數**：
+
+- 物理常數：無
+- 題目給定：$\text{PM} = 45°$、$K = 1$、極點相距很遠
+- 題目留符號：低頻增益 $A_0$、$\omega_{p1}$、$\omega_{p2}$
+
+**計算**：先用相位決定新的 $\omega_{GX}$，再用振幅決定新的主極點。
+
+$$
+\begin{aligned}
+\angle KH(\omega_{GX}) &= -180°+45° = -135°\\
+-135° &= -90°-45° \;\Rightarrow\; \omega_{GX} = \omega_{p2}\\
+20\log A_0 - 20\log\frac{\omega_{p2}}{\omega_{p1}^{\prime}} &= 0 \;\Rightarrow\; \omega_{p1}^{\prime} = \frac{\omega_{p2}}{A_0}
+\end{aligned}
+$$
+
+作圖時，在 0 dB 線上標出 $\omega_{p2}$，往左上畫 $20\ \text{dB/dec}$ 的斜線，碰到低頻平台的位置就是 $\omega_{p1}^{\prime}$。實作上在主極點的節點加電容，把 $\omega_{p1}$ 降到這個頻率。
+
+![Example 12-43 的答案：灰線是補償後的響應，從 ωp2 的 0 dB 點以 20 dB/dec 往左上回推，碰到低頻平台的頻率就是 ωp1′；ωp2 的相位是 −135°](/note-images/ec-week11-ch12/51-example-45deg-pm.png)
+
+**註記**：上面用的是折線近似。精確計算時，第二個極點在 $\omega_{p2}$ 使增益多降 $3\ \text{dB}$，真正的交越點在約 $0.79\,\omega_{p2}$，相位邊限約 $52°$，比要求的 $45°$ 略好。
+
+**檢查**：代數字：$A_0 = 1000$、$\omega_{p2} = 10^7\ \text{rad/s}$，得 $\omega_{p1}^{\prime} = 10^4\ \text{rad/s}$。在 $\omega_{p2}$ 處，主極點的相位是 $-\arctan(1000) = -89.9°$，加上 $-45°$ 約 $-135°$，正確。
+
+**總結**：相位決定 $\omega_{GX}$ 放哪裡，$-20\ \text{dB/dec}$ 的斜線決定主極點放哪裡。
+
+**陷阱**：
+
+- PM 是 $45°$，相位要找 $-135°$，不是 $-45°$。
+- 回推的起點是 0 dB 線上的 $\omega_{p2}$，不是原本振幅曲線上的 $\omega_{p2}$。
+:::
+
 {/* FORMULAS:BEGIN（由 docs/cheatsheets/build-ec-formulas.py 產生，不要手改） */}
 
 ## 解題模板
@@ -820,7 +2008,7 @@ $$
 
 ## 例題用到的公式
 
-上面 10 題各自要寫出的公式。答題時先把這幾條寫上去，再代數字。
+上面 30 題各自要寫出的公式。答題時先把這幾條寫上去，再代數字。
 
 | 例題 | 用到的公式 |
 | --- | --- |
@@ -834,6 +2022,26 @@ $$
 | Example 4-11：加上集極電阻後的電壓增益 | 主動區條件／$R_C$ 上限（active region; max $R_C$）、轉導（transconductance）、共射極電壓增益（CE voltage gain） |
 | Example 12-37：三極點系統會不會振盪 | 不穩定（振盪）條件（instability / Barkhausen） |
 | Example 12-38：三級放大器要穩定的條件 | 單一極點的響應（single pole response）、三級相同共源的穩定條件（three-stage stability） |
+| Example 12-1：用回授觀點分析非反相放大器 | 閉迴路增益（closed-loop gain）、非反相放大器（noninverting amplifier） |
+| Example 12-3：換一個切點量迴路增益 | 迴路增益的量法（loop gain measurement） |
+| Example 12-4：開路增益掉一半，閉迴路增益變多少 | 閉迴路增益（closed-loop gain）、增益靈敏度（gain desensitization） |
+| Example 12-5：回授越強，頻寬越寬 | 閉迴路增益（closed-loop gain）、頻寬延展（bandwidth extension） |
+| Example 12-7：共閘級回授電路的增益與輸入輸出阻抗 | 共閘級（common-gate (CG)）、閉迴路增益（closed-loop gain）、電壓–電壓回授（voltage-voltage (series-shunt)） |
+| Example 12-8：接上負載後增益掉多少 | 共閘級（common-gate (CG)）、閉迴路增益（closed-loop gain）、增益靈敏度（gain desensitization） |
+| Example 12-9：電流增益為 1 的共閘級有什麼用 | 共閘級（common-gate (CG)） |
+| Example 12-10：判斷感測與回送的是電壓還是電流 | 電壓–電壓回授（voltage-voltage (series-shunt)） |
+| Example 12-11：一顆電晶體當回授網路 | 電壓–電流回授（voltage-current (shunt-shunt)） |
+| Example 12-15：電壓–電壓回授的閉迴路增益 | 閉迴路增益（closed-loop gain）、電壓–電壓回授（voltage-voltage (series-shunt)） |
+| Example 12-16：電壓–電壓回授的輸入阻抗 | 共閘級（common-gate (CG)）、電壓–電壓回授（voltage-voltage (series-shunt)） |
+| Example 12-17：電壓–電壓回授的輸出阻抗 | 電壓–電壓回授（voltage-voltage (series-shunt)） |
+| Example 12-18：兩級電壓–電流回授的極性與增益 | 共閘級（common-gate (CG)）、共源級（common-source (CS)）、電壓–電流回授（voltage-current (shunt-shunt)） |
+| Example 12-19：電壓–電流回授的輸入阻抗 | 共閘級（common-gate (CG)）、電壓–電流回授（voltage-current (shunt-shunt)） |
+| Example 12-20：電壓–電流回授的輸出阻抗 | 共源級（common-source (CS)）、電壓–電流回授（voltage-current (shunt-shunt)） |
+| Example 12-34：由振幅響應畫相位響應 | 單一極點的響應（single pole response） |
+| Example 12-35：一、二、三個極點的頻率響應 | 單一極點的響應（single pole response） |
+| Example 12-36：兩極點系統為什麼不會振盪 | 不穩定（振盪）條件（instability / Barkhausen）、單一極點的響應（single pole response） |
+| Example 12-42：在主極點節點加補償電容 | 頻率補償（frequency compensation）、相位邊限（phase margin）、米勒等效電容（Miller compensation） |
+| Example 12-43：補償到 45° 相位邊限 | 頻率補償（frequency compensation）、相位邊限（phase margin） |
 
 {/* FORMULAS:END */}
 

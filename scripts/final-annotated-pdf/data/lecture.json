@@ -1199,5 +1199,1892 @@
       "mag": "$20\\log_{10}|L|$",
       "ph": "$\\angle L$"
     }
+  },
+  {
+    "title": "用回授觀點分析非反相放大器",
+    "parts": [
+      {
+        "label": "指出四個部分",
+        "steps": [
+          {
+            "note": "前饋：運放 $A_1$。感測：$R_1$ 上端接在輸出 $Y$。回授網路：$R_1$、$R_2$ 分壓器。比較：運放兩個輸入端相減。"
+          }
+        ]
+      },
+      {
+        "label": "求回授因數 $K$",
+        "steps": [
+          {
+            "note": "運放輸入端不吃電流，$X_F$ 由分壓得到。",
+            "math": [
+              "X_F=\\frac{R_2}{R_1+R_2}Y",
+              "K=\\frac{X_F}{Y}=\\frac{R_2}{R_1+R_2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "代入運放的式子求閉迴路增益",
+        "steps": [
+          {
+            "note": "運放放大兩個輸入端的差，把 $X_F$ 換成 $KY$ 再移項。",
+            "math": [
+              "Y=A_1(X-X_F)=A_1(X-KY)",
+              "Y(1+KA_1)=A_1X",
+              "\\frac{Y}{X}=\\frac{A_1}{1+KA_1}=\\frac{A_1}{1+\\frac{R_2}{R_1+R_2}A_1}"
+            ]
+          },
+          {
+            "note": "檢查：$KA_1\\gg1$ 時回到虛短路的結果。",
+            "math": [
+              "\\frac{Y}{X}\\approx\\frac1K=1+\\frac{R_1}{R_2}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$K=\\frac{R_2}{R_1+R_2}$，$\\frac{Y}{X}=\\frac{A_1}{1+KA_1}$；$KA_1\\gg1$ 時約為 $1+\\frac{R_1}{R_2}$。",
+    "source": "第 2 頁 CH12 閉迴路增益",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "非反相放大器，$R_2$ 接地",
+        "rects": [
+          [
+            206,
+            101,
+            490,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "用回授觀點求 $K$ 與 $Y/X$",
+        "rects": [
+          [
+            110,
+            101,
+            179,
+            124
+          ],
+          [
+            544,
+            101,
+            729,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The divider is the feedback network with $K=\\frac{R_2}{R_1+R_2}$, so $\\frac{Y}{X}=\\frac{A_1}{1+KA_1}\\approx1+\\frac{R_1}{R_2}$ when $KA_1\\gg1$."
+  },
+  {
+    "title": "換一個切點量迴路增益",
+    "parts": [
+      {
+        "label": "沿迴路走一圈",
+        "steps": [
+          {
+            "note": "輸入接地，所以 $X=0$。從 $V_{test}$ 出發，先經過 $A_1$。",
+            "math": [
+              "Y=A_1V_{test}"
+            ]
+          },
+          {
+            "note": "再經過回授網路 $K$。",
+            "math": [
+              "X_F=KY=KA_1V_{test}"
+            ]
+          },
+          {
+            "note": "最後經過比較器，回授訊號接減號端。",
+            "math": [
+              "V_N=0-X_F=-KA_1V_{test}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "解出迴路增益",
+        "steps": [
+          {
+            "note": "兩邊除以 $V_{test}$，負號移到右邊。",
+            "math": [
+              "KA_1=-\\frac{V_N}{V_{test}}"
+            ]
+          },
+          {
+            "note": "檢查：改在 $K$ 與比較器之間切開，繞一圈仍是 $-1$、$A_1$、$K$ 三個因子相乘，答案相同。"
+          }
+        ]
+      }
+    ],
+    "answer": "$V_N=-KA_1V_{test}$，$KA_1=-\\frac{V_N}{V_{test}}$。",
+    "source": "第 2 頁 CH12 迴路增益的量法",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "輸入接地，$X=0$",
+        "rects": [
+          [
+            284,
+            101,
+            429,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "在 $A_1$ 的輸入端切開",
+        "rects": [
+          [
+            521,
+            100,
+            718,
+            127
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_{\\mathrm{test}}$ 加在 $A_1$ 的輸入端",
+        "rects": [
+          [
+            110,
+            129,
+            292,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求 $V_N$",
+        "rects": [
+          [
+            294,
+            129,
+            410,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "用 $V_N$、$V_{\\mathrm{test}}$ 表示 $KA_1$",
+        "rects": [
+          [
+            449,
+            129,
+            671,
+            156
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$V_N=-KA_1V_{test}$, so the loop gain is $KA_1=-V_N/V_{test}$, independent of where the loop is broken."
+  },
+  {
+    "title": "開路增益減半時的增益變化",
+    "parts": [
+      {
+        "label": "由標稱增益求 $K$",
+        "steps": [
+          {
+            "note": "標稱增益是 $A_1$ 無限大時的增益，等於 $1/K$。",
+            "math": [
+              "1+\\frac{R_1}{R_2}=4",
+              "K=\\frac{R_2}{R_1+R_2}=\\frac14"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(a) 代入 $A_1=1000$",
+        "steps": [
+          {
+            "note": "先算迴路增益，再算閉迴路增益。",
+            "math": [
+              "KA_1=\\frac{1000}{4}=250",
+              "\\frac{Y}{X}=\\frac{A_1}{1+KA_1}=\\frac{1000}{251}\\approx3.984"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 代入 $A_1=500$",
+        "steps": [
+          {
+            "note": "同樣的步驟再算一次，並和 (a) 比較。",
+            "math": [
+              "KA_1=\\frac{500}{4}=125",
+              "\\frac{Y}{X}=\\frac{500}{126}\\approx3.968",
+              "\\frac{3.984-3.968}{3.984}\\approx0.4\\%"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $3.984$。(b) 降到 $3.968$，變化約 $0.4\\%$。",
+    "source": "第 2 頁 CH12 閉迴路增益、增益靈敏度",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "標稱增益 $4$",
+        "rects": [
+          [
+            434,
+            101,
+            580,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "(a) $A_1=1000$",
+        "rects": [
+          [
+            362,
+            133,
+            462,
+            159
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "(b) $A_1$ 降到 $500$",
+        "rects": [
+          [
+            506,
+            165,
+            640,
+            191
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 求實際增益",
+        "rects": [
+          [
+            144,
+            133,
+            347,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求增益變化的百分比",
+        "rects": [
+          [
+            144,
+            165,
+            490,
+            188
+          ]
+        ]
+      }
+    ],
+    "answer_en": "(a) The actual gain is $3.984$. (b) It drops to $3.968$, a change of only about $0.4\\%$ although $A_1$ is halved."
+  },
+  {
+    "title": "不同回授因數的頻率響應",
+    "parts": [
+      {
+        "label": "先讀出兩個量",
+        "steps": [
+          {
+            "note": "轉移函數的分子是低頻增益，分母的極點是頻寬。",
+            "math": [
+              "\\mathrm{gain}=\\frac{A_0}{1+KA_0}",
+              "\\mathrm{BW}=(1+KA_0)\\omega_0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "逐一代入 $K$",
+        "steps": [
+          {
+            "note": "$K=0$，沒有回授。",
+            "math": [
+              "1+KA_0=1,\\quad\\mathrm{gain}=200\\ (46.0\\,\\mathrm{dB}),\\quad\\mathrm{BW}=\\omega_0"
+            ]
+          },
+          {
+            "note": "$K=0.1$。",
+            "math": [
+              "1+KA_0=21,\\quad\\mathrm{gain}=9.52\\ (19.6\\,\\mathrm{dB}),\\quad\\mathrm{BW}=21\\omega_0"
+            ]
+          },
+          {
+            "note": "$K=0.5$。",
+            "math": [
+              "1+KA_0=101,\\quad\\mathrm{gain}=1.98\\ (5.9\\,\\mathrm{dB}),\\quad\\mathrm{BW}=101\\omega_0"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "畫圖並檢查",
+        "steps": [
+          {
+            "note": "先畫三個平台，在各自的轉角往右下畫 $-20$ dB/dec。增益乘頻寬都是 $200\\omega_0$，所以三條斜線重合。"
+          }
+        ]
+      }
+    ],
+    "answer": "低頻增益 $200$、$9.52$、$1.98$；頻寬 $\\omega_0$、$21\\omega_0$、$101\\omega_0$。高頻段重合。",
+    "source": "第 2 頁 CH12 頻寬延展",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "單極點的閉迴路轉移函數",
+        "rects": [
+          [
+            757,
+            94,
+            829,
+            144
+          ],
+          [
+            112,
+            135,
+            301,
+            189
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$K=0$、$0.1$、$0.5$",
+        "rects": [
+          [
+            656,
+            149,
+            835,
+            174
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$A_0=200$",
+        "rects": [
+          [
+            176,
+            188,
+            266,
+            214
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "畫閉迴路頻率響應",
+        "rects": [
+          [
+            303,
+            149,
+            623,
+            172
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Feedback lowers the gain and extends the bandwidth by the same factor, $1+KA_0=1$, $21$, $101$; the three curves merge at high frequencies.",
+    "figure": {
+      "src": "ec-week11-ch12/08-bandwidth-k-sweep.png",
+      "crop": [
+        30,
+        30,
+        900,
+        600
+      ],
+      "height": 150
+    }
+  },
+  {
+    "title": "共閘級回授電路的增益與阻抗",
+    "parts": [
+      {
+        "label": "(a) 指出四個部分",
+        "steps": [
+          {
+            "note": "前饋：$M_1$ 與 $R_D$ 的共閘級。感測：$R_1$ 上端接在 $V_{out}$。回授網路：$R_1$、$R_2$ 分壓器。比較：$M_1$ 本身，電流由 $v_{in}-v_F$ 決定。"
+          }
+        ]
+      },
+      {
+        "label": "(b) 開迴路與閉迴路增益",
+        "steps": [
+          {
+            "note": "$R_1+R_2\\gg R_D$，汲極的負載近似為 $R_D$。共閘級增益為正。",
+            "math": [
+              "A_0=g_m[R_D\\parallel(R_1+R_2)]\\approx g_mR_D",
+              "K=\\frac{v_F}{v_{out}}=\\frac{R_2}{R_1+R_2}",
+              "\\frac{v_{out}}{v_{in}}=\\frac{A_0}{1+KA_0}=\\frac{g_mR_D}{1+\\frac{R_2}{R_1+R_2}g_mR_D}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(c) 輸入與輸出阻抗",
+        "steps": [
+          {
+            "note": "開迴路：從源極看進去，以及從汲極看進去。",
+            "math": [
+              "R_{in}=\\frac{1}{g_m},\\quad R_{out}=R_D"
+            ]
+          },
+          {
+            "note": "閉迴路：回送電壓讓輸入阻抗變大，感測電壓讓輸出阻抗變小。",
+            "math": [
+              "R_{in,closed}=\\frac{1}{g_m}\\left(1+\\frac{R_2}{R_1+R_2}g_mR_D\\right)",
+              "R_{out,closed}=\\frac{R_D}{1+\\frac{R_2}{R_1+R_2}g_mR_D}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$A_0\\approx g_mR_D$、$K=\\frac{R_2}{R_1+R_2}$。增益與 $R_{out}$ 除以 $1+KA_0$，$R_{in}$ 乘上 $1+KA_0$。",
+    "source": "第 2 頁 CH7 共閘級、CH12 電壓–電壓回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$\\lambda=0$，$r_o$ 視為無限大",
+        "rects": [
+          [
+            176,
+            129,
+            230,
+            154
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$R_1+R_2\\gg R_D$",
+        "rects": [
+          [
+            261,
+            129,
+            395,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 指出四個部分",
+        "rects": [
+          [
+            144,
+            162,
+            557,
+            185
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求開、閉迴路增益",
+        "rects": [
+          [
+            144,
+            194,
+            571,
+            217
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(c) 求輸入與輸出阻抗",
+        "rects": [
+          [
+            144,
+            226,
+            597,
+            249
+          ]
+        ]
+      }
+    ],
+    "answer_en": "With $KA_0=\\frac{R_2}{R_1+R_2}g_mR_D$, feedback divides the gain and $R_{out}$ by $1+KA_0$ and multiplies $R_{in}$ by $1+KA_0$."
+  },
+  {
+    "title": "負載變動時的增益變化",
+    "parts": [
+      {
+        "label": "(a) 沒有回授",
+        "steps": [
+          {
+            "note": "小訊號時 $V_{DD}$ 接地，所以 $R_L$ 與 $R_D$ 並聯。",
+            "math": [
+              "R_D\\parallel\\frac{R_D}{2}=\\frac{R_D}{3}",
+              "\\frac{v_{out}}{v_{in}}=g_m\\frac{R_D}{3}=\\frac{g_mR_D}{3}"
+            ]
+          },
+          {
+            "note": "未接負載時是 $g_mR_D$，所以只剩三分之一。"
+          }
+        ]
+      },
+      {
+        "label": "(b) 有回授",
+        "steps": [
+          {
+            "note": "開迴路增益變成三分之一，代入閉迴路公式。",
+            "math": [
+              "K=\\frac{R_2}{R_1+R_2}",
+              "\\frac{v_{out}}{v_{in}}=\\frac{g_mR_D/3}{1+Kg_mR_D/3}=\\frac{g_mR_D}{3+Kg_mR_D}"
+            ]
+          },
+          {
+            "note": "舉例取 $Kg_mR_D=10$，比較有沒有接負載。",
+            "math": [
+              "\\mathrm{unloaded}=\\frac{g_mR_D}{11},\\quad\\mathrm{loaded}=\\frac{g_mR_D}{13}",
+              "\\frac{13}{11}-1\\approx18\\%"
+            ]
+          },
+          {
+            "note": "以未接負載的增益為基準則是下降 $15.4\\%$，答題時寫明基準。"
+          }
+        ]
+      }
+    ],
+    "answer": "(a) 剩 $\\frac13$。(b) $\\frac{g_mR_D}{3+Kg_mR_D}$；$Kg_mR_D=10$ 時相差約 $18\\%$。",
+    "source": "第 2 頁 CH7 共閘級、CH12 閉迴路增益",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "共閘級",
+        "rects": [
+          [
+            145,
+            101,
+            301,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "負載 $R_L=R_D/2$",
+        "rects": [
+          [
+            513,
+            100,
+            743,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 無回授時的增益變化",
+        "rects": [
+          [
+            149,
+            130,
+            443,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 有回授時的增益變化",
+        "rects": [
+          [
+            441,
+            130,
+            590,
+            153
+          ]
+        ]
+      }
+    ],
+    "answer_en": "(a) The gain drops by a factor of three. (b) It becomes $\\frac{g_mR_D}{3+Kg_mR_D}$, a difference of only about $18\\%$ for $Kg_mR_D=10$."
+  },
+  {
+    "title": "共閘級如何提高頻寬",
+    "parts": [
+      {
+        "label": "(a) 直接接 $R_D$",
+        "steps": [
+          {
+            "note": "$C_P$ 的節點看到的電阻就是 $R_D$。",
+            "math": [
+              "\\omega_{p,a}=\\frac{1}{R_DC_P}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 改接共閘級",
+        "steps": [
+          {
+            "note": "$C_P$ 接在 $M_1$ 的源極，看進去的電阻是 $1/g_m$。$I_1$ 是偏壓電流源，小訊號開路。",
+            "math": [
+              "R_{in}=\\frac{1}{g_m}",
+              "\\omega_{p,b}=\\frac{1}{(1/g_m)C_P}=\\frac{g_m}{C_P}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "比較兩個極點",
+        "steps": [
+          {
+            "note": "因為 $1/g_m<R_D$，共閘級的輸入極點頻率較高。",
+            "math": [
+              "\\frac{\\omega_{p,b}}{\\omega_{p,a}}=g_mR_D>1"
+            ]
+          },
+          {
+            "note": "低頻時訊號電流都流過 $R_D$，輸出電壓大小一樣，所以頻寬增加而轉阻增益不變。"
+          }
+        ]
+      }
+    ],
+    "answer": "輸入阻抗低（$1/g_m$），輸入極點由 $\\frac{1}{R_DC_P}$ 升到 $\\frac{g_m}{C_P}$，頻寬較大。",
+    "source": "第 2 頁 CH7 共閘級",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "電流增益是 $1$",
+        "rects": [
+          [
+            165,
+            101,
+            332,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "共閘級，電路 (b)",
+        "rects": [
+          [
+            359,
+            101,
+            618,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "和 (a) 相比有什麼優點",
+        "rects": [
+          [
+            218,
+            130,
+            573,
+            153
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Its low input impedance, $1/g_m$, moves the input pole from $\\frac{1}{R_DC_P}$ to $\\frac{g_m}{C_P}$, a much higher frequency."
+  },
+  {
+    "title": "判斷回授的種類",
+    "parts": [
+      {
+        "label": "看輸出端：感測什麼",
+        "steps": [
+          {
+            "note": "$R_1$、$R_2$ 並聯在 $V_{out}$ 與地之間，取出輸出電壓的一部分。",
+            "math": [
+              "V_F=\\frac{R_2}{R_1+R_2}V_{out}"
+            ]
+          },
+          {
+            "note": "並聯取樣，所以感測的是電壓。"
+          }
+        ]
+      },
+      {
+        "label": "看輸入端：回送什麼",
+        "steps": [
+          {
+            "note": "$V_F$ 接到 $M_2$ 的閘極，閘極不吃電流。$M_1$、$M_2$ 差動對放大兩個閘極的電壓差。",
+            "math": [
+              "V_{error}=V_{in}-V_F"
+            ]
+          },
+          {
+            "note": "差動對是電壓減法器，所以回送的是電壓。"
+          }
+        ]
+      },
+      {
+        "label": "用 $K$ 的單位檢查",
+        "steps": [
+          {
+            "note": "兩個都是電壓，$K$ 應該沒有單位。",
+            "math": [
+              "K=\\frac{V_F}{V_{out}}=\\frac{R_2}{R_1+R_2}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "感測電壓、回送電壓，是電壓–電壓回授。",
+    "source": "第 2 頁 CH12 電壓–電壓回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "輸出經 $R_1$、$R_2$ 分壓得到 $V_F$",
+        "rects": [
+          [
+            611,
+            351,
+            640,
+            379
+          ],
+          [
+            611,
+            437,
+            640,
+            465
+          ],
+          [
+            609,
+            394,
+            637,
+            422
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_{\\mathrm{in}}$ 與 $V_F$ 進差動對",
+        "rects": [
+          [
+            205,
+            394,
+            237,
+            422
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "判斷感測與回送的訊號種類",
+        "rects": [
+          [
+            110,
+            101,
+            504,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The divider senses the output voltage and the differential pair subtracts a returned voltage: voltage-voltage feedback, also called series-shunt."
+  },
+  {
+    "title": "電晶體回授網路的回授因數",
+    "parts": [
+      {
+        "label": "判斷感測與回送的訊號",
+        "steps": [
+          {
+            "note": "$M_F$ 的閘極接 $V_{out}$，感測電壓。$M_F$ 的汲極從輸入節點抽走 $i_F$，回送電流。所以回授因數這樣定義：",
+            "math": [
+              "K=\\frac{i_F}{v_{out}}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "用 $M_F$ 的小訊號電流求 $K$",
+        "steps": [
+          {
+            "note": "$M_F$ 源極接地，$v_{gs}$ 等於 $v_{out}$；$\\lambda=0$，電流與汲極電壓無關。",
+            "math": [
+              "i_F=g_{mF}v_{gs,F}=g_{mF}v_{out}",
+              "K=\\frac{i_F}{v_{out}}=g_{mF}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "檢查極性",
+        "steps": [
+          {
+            "note": "$V_{out}$ 上升，$i_F$ 變大，$M_1$ 閘極電壓下降。經 $M_1$、$M_2$ 兩次反相後 $V_{out}$ 下降，抵銷原本的變化，是負回授。"
+          }
+        ]
+      }
+    ],
+    "answer": "$K=g_{mF}$，單位 $\\mathrm{A/V}$。",
+    "source": "第 2 頁 CH12 電壓–電流回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$\\lambda=0$",
+        "rects": [
+          [
+            651,
+            100,
+            709,
+            125
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$M_F$ 閘極接 $V_{\\mathrm{out}}$",
+        "rects": [
+          [
+            278,
+            451,
+            309,
+            479
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$M_F$ 汲極抽走 $i_F$",
+        "rects": [
+          [
+            327,
+            377,
+            347,
+            404
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求回授因數 $K$",
+        "rects": [
+          [
+            110,
+            100,
+            368,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$M_F$ senses the output voltage and returns a current, so $K=i_F/v_{out}=g_{mF}$."
+  },
+  {
+    "title": "電壓–電壓回授的閉迴路增益",
+    "parts": [
+      {
+        "label": "求開迴路增益 $A_0$",
+        "steps": [
+          {
+            "note": "切開 $V_F$。電流鏡把 $M_1$ 的訊號電流複製到輸出，與 $M_2$ 的相加。$R_1+R_2$ 很大，輸出節點的電阻只有 $r_{ON}$ 與 $r_{OP}$ 並聯。",
+            "math": [
+              "A_0=g_{mN}(r_{ON}\\parallel r_{OP})"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "求回授因數 $K$",
+        "steps": [
+          {
+            "note": "$M_2$ 的閘極不吃電流，直接用分壓。",
+            "math": [
+              "K=\\frac{V_F}{V_{out}}=\\frac{R_2}{R_1+R_2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "套閉迴路公式",
+        "steps": [
+          {
+            "note": "回送的是電壓，接到差動對的減號端。",
+            "math": [
+              "\\frac{V_{out}}{V_{in}}=\\frac{A_0}{1+KA_0}=\\frac{g_{mN}(r_{ON}\\parallel r_{OP})}{1+\\frac{R_2}{R_1+R_2}g_{mN}(r_{ON}\\parallel r_{OP})}"
+            ]
+          },
+          {
+            "note": "檢查：$KA_0\\gg1$ 時，結果回到電阻比。",
+            "math": [
+              "\\frac{V_{out}}{V_{in}}\\approx1+\\frac{R_1}{R_2}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$\\frac{V_{out}}{V_{in}}=\\frac{A_0}{1+KA_0}$，$A_0=g_{mN}(r_{ON}\\parallel r_{OP})$、$K=\\frac{R_2}{R_1+R_2}$。",
+    "source": "第 2 頁 CH12 電壓–電壓回授、閉迴路增益",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$R_1+R_2$ 很大，不影響輸出電阻",
+        "rects": [
+          [
+            643,
+            100,
+            823,
+            127
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求閉迴路增益",
+        "rects": [
+          [
+            110,
+            101,
+            356,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The closed-loop gain is $\\frac{A_0}{1+KA_0}$ with $A_0=g_{mN}(r_{ON}\\parallel r_{OP})$ and $K=\\frac{R_2}{R_1+R_2}$."
+  },
+  {
+    "title": "電壓–電壓回授的輸入阻抗",
+    "parts": [
+      {
+        "label": "求開迴路的三個量",
+        "steps": [
+          {
+            "note": "把閘極的回授訊號歸零（閘極接地），從源極看進去。",
+            "math": [
+              "R_{in}=\\frac{1}{g_m}",
+              "A_0=g_mR_D,\\quad K=\\frac{R_2}{R_1+R_2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "加上回授",
+        "steps": [
+          {
+            "note": "回授電壓接在閘極，與輸入電壓相減，所以輸入阻抗乘上 $1+KA_0$。",
+            "math": [
+              "\\frac{V_{in}}{I_{in}}=R_{in}(1+KA_0)",
+              "\\frac{V_{in}}{I_{in}}=\\frac{1}{g_m}\\left(1+\\frac{R_2}{R_1+R_2}g_mR_D\\right)"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "直接列式檢查",
+        "steps": [
+          {
+            "note": "輸入電流全部流過 $R_D$。",
+            "math": [
+              "V_F=KI_{in}R_D",
+              "I_{in}=g_m(V_{in}-KI_{in}R_D)",
+              "\\frac{V_{in}}{I_{in}}=\\frac{1}{g_m}+KR_D"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$\\frac{V_{in}}{I_{in}}=\\frac{1}{g_m}\\left(1+\\frac{R_2}{R_1+R_2}g_mR_D\\right)$。",
+    "source": "第 2 頁 CH7 共閘級、CH12 電壓–電壓回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "共閘級，$V_F$ 接閘極",
+        "rects": [
+          [
+            403,
+            101,
+            555,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$R_1+R_2$ 很大",
+        "rects": [
+          [
+            570,
+            100,
+            750,
+            127
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求輸入阻抗",
+        "rects": [
+          [
+            110,
+            101,
+            356,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Returning a voltage raises the input impedance by $1+KA_0$: $R_{in,closed}=\\frac{1}{g_m}\\left(1+\\frac{R_2}{R_1+R_2}g_mR_D\\right)$."
+  },
+  {
+    "title": "電壓–電壓回授的輸出阻抗",
+    "parts": [
+      {
+        "label": "列出開迴路的量",
+        "steps": [
+          {
+            "note": "切開回授，從輸出看進去是 $M_2$ 與 $M_4$ 的輸出電阻並聯。",
+            "math": [
+              "R_{out}=r_{ON}\\parallel r_{OP}",
+              "A_0=g_{mN}(r_{ON}\\parallel r_{OP}),\\quad K=\\frac{R_2}{R_1+R_2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "加上回授",
+        "steps": [
+          {
+            "note": "感測的是輸出電壓，所以輸出阻抗除以 $1+KA_0$。",
+            "math": [
+              "R_{out,closed}=\\frac{r_{ON}\\parallel r_{OP}}{1+\\frac{R_2}{R_1+R_2}g_{mN}(r_{ON}\\parallel r_{OP})}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "迴路增益遠大於 1 的近似",
+        "steps": [
+          {
+            "note": "分母的 1 可以忽略，$r_{ON}\\parallel r_{OP}$ 上下消去。",
+            "math": [
+              "R_{out,closed}\\approx\\frac{1}{Kg_{mN}}=\\left(1+\\frac{R_1}{R_2}\\right)\\frac{1}{g_{mN}}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$\\frac{r_{ON}\\parallel r_{OP}}{1+KA_0}$；$KA_0\\gg1$ 時約為 $\\left(1+\\frac{R_1}{R_2}\\right)\\frac{1}{g_{mN}}$。",
+    "source": "第 2 頁 CH12 電壓–電壓回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$R_1+R_2$ 很大",
+        "rects": [
+          [
+            571,
+            100,
+            751,
+            127
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求輸出阻抗",
+        "rects": [
+          [
+            110,
+            101,
+            357,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$R_{out,closed}=\\frac{r_{ON}\\parallel r_{OP}}{1+KA_0}\\approx\\left(1+\\frac{R_1}{R_2}\\right)\\frac{1}{g_{mN}}$ when $KA_0\\gg1$, independent of $r_{ON}$ and $r_{OP}$."
+  },
+  {
+    "title": "電壓–電流回授的極性與增益",
+    "parts": [
+      {
+        "label": "(a) 沿迴路判斷極性",
+        "steps": [
+          {
+            "note": "令 $I_{in}$ 增加。$I_F$ 是 $R_F$ 送進輸入節點的電流。",
+            "math": [
+              "I_{in}\\uparrow\\Rightarrow I_{D1}\\downarrow\\Rightarrow V_X\\uparrow",
+              "\\Rightarrow V_{out}\\downarrow\\Rightarrow I_F\\downarrow"
+            ]
+          },
+          {
+            "note": "送進同一節點的兩個電流變化相反，所以是負回授。"
+          }
+        ]
+      },
+      {
+        "label": "(b) 開迴路增益",
+        "steps": [
+          {
+            "note": "拿掉 $R_F$。共閘級把電流送到 $R_{D1}$，共源級再反相放大。",
+            "math": [
+              "R_0=\\frac{V_X}{I_{in}}\\cdot\\frac{V_{out}}{V_X}",
+              "R_0=R_{D1}(-g_{m2}R_{D2})=-g_{m2}R_{D1}R_{D2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(c) 閉迴路增益",
+        "steps": [
+          {
+            "note": "$R_F\\gg1/g_{m1}$。$K$ 定義為從輸入減掉的電流，所以帶負號。",
+            "math": [
+              "I_F=\\frac{V_{out}}{R_F+1/g_{m1}}\\approx\\frac{V_{out}}{R_F}",
+              "KV_{out}=-I_F\\Rightarrow K=-\\frac{1}{R_F}",
+              "R_{0,closed}=\\frac{R_0}{1+KR_0}=\\frac{-g_{m2}R_{D1}R_{D2}}{1+\\frac{g_{m2}R_{D1}R_{D2}}{R_F}}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "(a) 負回授。(b) $-g_{m2}R_{D1}R_{D2}$。(c) $\\frac{-g_{m2}R_{D1}R_{D2}}{1+g_{m2}R_{D1}R_{D2}/R_F}$。",
+    "source": "第 2 頁 CH7 共閘級、共源級、CH12 電壓–電流回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$\\lambda=0$",
+        "rects": [
+          [
+            393,
+            100,
+            447,
+            125
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$R_F$ 很大",
+        "rects": [
+          [
+            478,
+            100,
+            615,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 證明是負回授",
+        "rects": [
+          [
+            144,
+            133,
+            422,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求開迴路增益",
+        "rects": [
+          [
+            144,
+            165,
+            375,
+            188
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(c) 求閉迴路增益",
+        "rects": [
+          [
+            144,
+            197,
+            387,
+            220
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$I_{in}$ and $I_F$ change in opposite directions, so the feedback is negative. $R_0=-g_{m2}R_{D1}R_{D2}$ and $K=-1/R_F$."
+  },
+  {
+    "title": "電壓–電流回授的輸入阻抗",
+    "parts": [
+      {
+        "label": "開迴路輸入阻抗",
+        "steps": [
+          {
+            "note": "$R_F\\gg1/g_{m1}$，從 $M_1$ 源極看進去。",
+            "math": [
+              "R_{in}=\\frac{1}{g_{m1}}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "求 $1+KR_0$",
+        "steps": [
+          {
+            "note": "拿掉 $R_F$ 求 $R_0$；$R_F$ 回送電流，求 $K$。",
+            "math": [
+              "R_0=-g_{m2}R_{D1}R_{D2},\\quad K=-\\frac{1}{R_F}",
+              "1+KR_0=1+\\frac{g_{m2}R_{D1}R_{D2}}{R_F}"
+            ]
+          },
+          {
+            "note": "講義第 46 頁把這一行的分數印顛倒，最後答案正確。"
+          }
+        ]
+      },
+      {
+        "label": "加上回授",
+        "steps": [
+          {
+            "note": "回送電流，回授支路並聯在輸入端，所以輸入阻抗除以 $1+KR_0$。",
+            "math": [
+              "R_{in,closed}=\\frac{R_{in}}{1+KR_0}=\\frac{1}{g_{m1}}\\cdot\\frac{1}{1+\\frac{g_{m2}R_{D1}R_{D2}}{R_F}}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$R_{in,closed}=\\frac{1}{g_{m1}}\\cdot\\frac{1}{1+g_{m2}R_{D1}R_{D2}/R_F}$。",
+    "source": "第 2 頁 CH7 共閘級、CH12 電壓–電流回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$\\lambda=0$",
+        "rects": [
+          [
+            308,
+            129,
+            362,
+            154
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$R_F$ 很大",
+        "rects": [
+          [
+            393,
+            129,
+            529,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求閉迴路輸入阻抗",
+        "rects": [
+          [
+            110,
+            101,
+            472,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Returning a current lowers the input impedance by $1+KR_0$, where $KR_0=\\frac{g_{m2}R_{D1}R_{D2}}{R_F}$."
+  },
+  {
+    "title": "電壓–電流回授的輸出阻抗",
+    "parts": [
+      {
+        "label": "開迴路輸出阻抗",
+        "steps": [
+          {
+            "note": "$\\lambda=0$，$M_2$ 的輸出電阻無限大；$R_F\\gg R_{D2}$，可忽略。",
+            "math": [
+              "R_{out}\\approx R_{D2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "求 $1+KR_0$",
+        "steps": [
+          {
+            "note": "拿掉 $R_F$ 求 $R_0$；$R_F$ 回送電流，求 $K$。",
+            "math": [
+              "R_0=-g_{m2}R_{D1}R_{D2},\\quad K=-\\frac{1}{R_F}",
+              "1+KR_0=1+\\frac{g_{m2}R_{D1}R_{D2}}{R_F}"
+            ]
+          },
+          {
+            "note": "講義第 48 頁把這一行的分數印顛倒，最後答案正確。"
+          }
+        ]
+      },
+      {
+        "label": "加上回授",
+        "steps": [
+          {
+            "note": "感測輸出電壓，所以輸出阻抗除以 $1+KR_0$。",
+            "math": [
+              "R_{out,closed}=\\frac{R_{out}}{1+KR_0}=\\frac{R_{D2}}{1+\\frac{g_{m2}R_{D1}R_{D2}}{R_F}}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$R_{out,closed}=\\frac{R_{D2}}{1+g_{m2}R_{D1}R_{D2}/R_F}$。",
+    "source": "第 2 頁 CH7 共源級、CH12 電壓–電流回授",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$\\lambda=0$",
+        "rects": [
+          [
+            308,
+            129,
+            362,
+            154
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$R_F$ 很大",
+        "rects": [
+          [
+            393,
+            129,
+            529,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求閉迴路輸出阻抗",
+        "rects": [
+          [
+            110,
+            101,
+            473,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Sensing a voltage lowers the output impedance by $1+KR_0$: $R_{out,closed}=\\frac{R_{D2}}{1+g_{m2}R_{D1}R_{D2}/R_F}$."
+  },
+  {
+    "title": "由振幅響應畫相位響應",
+    "parts": [
+      {
+        "label": "由斜率認出極點與零點",
+        "steps": [
+          {
+            "note": "在 $\\omega_{p1}$ 與 $\\omega_{p2}$ 斜率變陡，是極點。在 $\\omega_z$ 斜率由 $-20$ dB/dec 變回水平，是零點。"
+          }
+        ]
+      },
+      {
+        "label": "依序累加相位",
+        "steps": [
+          {
+            "note": "極點 $\\omega_{p1}$：從 $0.1\\omega_{p1}$ 開始下降，在 $\\omega_{p1}$ 為 $-45°$，往 $-90°$。"
+          },
+          {
+            "note": "零點 $\\omega_z$：貢獻 $+90°$，把相位拉回接近 $0°$。"
+          },
+          {
+            "note": "極點 $\\omega_{p2}$：再貢獻 $-90°$，在 $\\omega_{p2}$ 約 $-45°$，高頻趨近 $-90°$。"
+          }
+        ]
+      },
+      {
+        "label": "檢查高頻相位",
+        "steps": [
+          {
+            "note": "一個零點、兩個極點。",
+            "math": [
+              "\\angle H(\\infty)=(1-2)\\times90^\\circ=-90^\\circ"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$0°\\to-90°$（$\\omega_{p1}$ 處 $-45°$）$\\to$ 接近 $0°\\to-90°$。",
+    "source": "第 2 頁 CH12 單一極點的響應",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "圖給振幅響應",
+        "rects": [
+          [
+            249,
+            101,
+            497,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "用 Bode 規則",
+        "rects": [
+          [
+            622,
+            101,
+            770,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "畫相位響應",
+        "rects": [
+          [
+            770,
+            101,
+            835,
+            124
+          ],
+          [
+            110,
+            130,
+            235,
+            153
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The phase falls toward $-90°$ (passing $-45°$ at $\\omega_{p1}$), returns toward $0°$ because of the zero, and approaches $-90°$ again after $\\omega_{p2}$.",
+    "figure": {
+      "src": "ec-week11-ch12/37-bode-phase-response.png",
+      "crop": [
+        36,
+        500,
+        1106,
+        322
+      ],
+      "height": 108
+    }
+  },
+  {
+    "title": "一、二、三個極點的頻率響應",
+    "parts": [
+      {
+        "label": "每個極點的貢獻",
+        "steps": [
+          {
+            "note": "過了極點，斜率多 $-20$ dB/dec；相位總共多 $-90°$，在極點處剛好一半。"
+          }
+        ]
+      },
+      {
+        "label": "(a) 一個極點",
+        "steps": [
+          {
+            "note": "斜率 $-20$ dB/dec。相位在 $\\omega_{p1}$ 為 $-45°$，高頻 $-90°$。"
+          }
+        ]
+      },
+      {
+        "label": "(b) 兩個極點",
+        "steps": [
+          {
+            "note": "斜率 $-20$ 再變 $-40$ dB/dec。相位在 $\\omega_{p2}$ 約 $-135°$，$\\omega\\to\\infty$ 才趨近 $-180°$。"
+          }
+        ]
+      },
+      {
+        "label": "(c) 三個極點",
+        "steps": [
+          {
+            "note": "斜率最後是 $-60$ dB/dec，相位趨近 $-270°$。在 $\\omega_{p3}$ 約 $-225°$，所以中間某個有限頻率 $\\omega_1$ 的相位等於 $-180°$。",
+            "math": [
+              "\\angle H(j\\omega_1)=-180^\\circ,\\quad\\omega_{p2}<\\omega_1<\\omega_{p3}"
+            ]
+          },
+          {
+            "note": "輸入這個頻率的訊號，輸出會反相。"
+          }
+        ]
+      }
+    ],
+    "answer": "高頻相位依序趨近 $-90°$、$-180°$、$-270°$；只有三極點在有限頻率到達 $-180°$。",
+    "source": "第 2 頁 CH12 單一極點的響應",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "(a) 一個極點",
+        "rects": [
+          [
+            660,
+            101,
+            768,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "(b) 兩個極點",
+        "rects": [
+          [
+            770,
+            101,
+            835,
+            124
+          ],
+          [
+            110,
+            130,
+            161,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "(c) 三個極點",
+        "rects": [
+          [
+            180,
+            130,
+            300,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "畫振幅與相位響應",
+        "rects": [
+          [
+            110,
+            101,
+            471,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Each pole adds $-20$ dB/dec and $-90°$. Only the three-pole system reaches $-180°$ at a finite frequency, where its output is inverted.",
+    "figure": {
+      "src": "ec-week11-ch12/38-pole-count-phase.png",
+      "crop": [
+        30,
+        30,
+        2110,
+        625
+      ],
+      "height": 158
+    }
+  },
+  {
+    "title": "兩極點系統不會振盪的理由",
+    "parts": [
+      {
+        "label": "寫出振盪條件",
+        "steps": [
+          {
+            "note": "兩個條件要在同一個頻率 $\\omega_1$ 成立。",
+            "math": [
+              "|KH(j\\omega_1)|=1",
+              "\\angle KH(j\\omega_1)=-180^\\circ"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "檢查有限頻率",
+        "steps": [
+          {
+            "note": "設 $K$ 與頻率無關。每個 $\\arctan$ 都小於 $90°$。",
+            "math": [
+              "\\angle KH=-\\arctan\\frac{\\omega}{\\omega_{p1}}-\\arctan\\frac{\\omega}{\\omega_{p2}}>-180^\\circ"
+            ]
+          },
+          {
+            "note": "相位條件不成立。"
+          }
+        ]
+      },
+      {
+        "label": "檢查頻率趨近無限大",
+        "steps": [
+          {
+            "note": "相位趨近 $-180°$，但振幅趨近 $0$。",
+            "math": [
+              "|KH|=\\frac{KA_0}{\\sqrt{1+(\\omega/\\omega_{p1})^2}\\sqrt{1+(\\omega/\\omega_{p2})^2}}\\to0"
+            ]
+          },
+          {
+            "note": "振幅條件不成立。所以沒有任何頻率同時滿足兩個條件。"
+          }
+        ]
+      }
+    ],
+    "answer": "相位只在 $\\omega\\to\\infty$ 到 $-180°$，那時 $|H|\\to0$，兩個條件無法同時成立。",
+    "source": "第 2 頁 CH12 不穩定（振盪）條件、單一極點的響應",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "兩極點系統",
+        "rects": [
+          [
+            211,
+            101,
+            356,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "說明不會振盪的理由",
+        "rects": [
+          [
+            110,
+            101,
+            213,
+            124
+          ],
+          [
+            355,
+            101,
+            485,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The phase reaches $-180°$ only at $\\omega=\\infty$, where $|H|\\to0$, so both oscillation conditions are never satisfied at the same frequency."
+  },
+  {
+    "title": "在主極點節點加補償電容",
+    "parts": [
+      {
+        "label": "排出極點順序",
+        "steps": [
+          {
+            "note": "節點 $B$ 是疊接級輸出，電阻最大，極點最低。節點 $A$ 看到約 $1/g_{m2}$，極點最高。",
+            "math": [
+              "\\omega_{p,B}<\\omega_{p,out}<\\omega_{p,A}"
+            ]
+          },
+          {
+            "note": "振幅斜率依序 $-20$、$-40$、$-60$ dB/dec，相位趨近 $-270°$（左圖）。"
+          }
+        ]
+      },
+      {
+        "label": "加上補償電容",
+        "steps": [
+          {
+            "note": "在節點 $B$ 與地之間接 $C_{comp}$，把主極點移到更低頻（右圖）。",
+            "math": [
+              "\\omega_{p,B}^{\\prime}=\\frac{1}{R_B(C_B+C_{comp})}<\\omega_{p,B}"
+            ]
+          },
+          {
+            "note": "$\\omega_{GX}$ 往低頻移，$\\omega_{PX}$ 由另外兩個極點決定，幾乎不動，所以相位邊限增加。代價是頻寬變小。",
+            "math": [
+              "\\mathrm{PM}=\\angle KH(\\omega_{GX})+180^\\circ"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "在節點 $B$ 對地加 $C_{comp}$，降低主極點，$\\omega_{GX}$ 提早而 $\\omega_{PX}$ 不動，相位邊限變大。",
+    "source": "第 2 頁 CH12 頻率補償、相位邊限",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "疊接級加共源級",
+        "rects": [
+          [
+            399,
+            101,
+            651,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "節點 $B$ 是主極點",
+        "rects": [
+          [
+            796,
+            101,
+            835,
+            124
+          ],
+          [
+            110,
+            130,
+            300,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "畫頻率響應",
+        "rects": [
+          [
+            302,
+            130,
+            547,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "說明如何補償",
+        "rects": [
+          [
+            584,
+            130,
+            835,
+            153
+          ],
+          [
+            110,
+            158,
+            236,
+            181
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Tie $C_{comp}$ from node $B$ to ground. It lowers the dominant pole, so $\\omega_{GX}$ moves to a lower frequency and the phase margin increases.",
+    "figure": {
+      "src": "ec-week11-ch12/49-cascode-compensation-bode.png",
+      "crop": [
+        34,
+        34,
+        2250,
+        662
+      ],
+      "height": 156
+    }
+  },
+  {
+    "title": "補償到相位邊限 45°",
+    "parts": [
+      {
+        "label": "由相位邊限決定 $\\omega_{GX}$",
+        "steps": [
+          {
+            "note": "增益交越處的相位應該是：",
+            "math": [
+              "\\angle KH(\\omega_{GX})=-180^\\circ+45^\\circ=-135^\\circ"
+            ]
+          },
+          {
+            "note": "極點相距很遠。在 $\\omega_{p2}$，第一個極點已貢獻 $-90°$，第二個貢獻 $-45°$。",
+            "math": [
+              "\\omega_{GX}=\\omega_{p2}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "回推新的主極點",
+        "steps": [
+          {
+            "note": "在 0 dB 線上標出 $\\omega_{p2}$，以 20 dB/dec 往左上畫，碰到低頻平台就是新主極點。$K=1$，低頻增益為 $A_0$。",
+            "math": [
+              "20\\log A_0=20\\log\\frac{\\omega_{p2}}{\\omega_{p1}^{\\prime}}",
+              "\\omega_{p1}^{\\prime}=\\frac{\\omega_{p2}}{A_0}"
+            ]
+          },
+          {
+            "note": "在主極點節點加電容，把 $\\omega_{p1}$ 降到這個頻率。"
+          }
+        ]
+      }
+    ],
+    "answer": "令 $\\omega_{GX}=\\omega_{p2}$（相位 $-135°$），主極點移到 $\\omega_{p1}^{\\prime}=\\omega_{p2}/A_0$。",
+    "source": "第 2 頁 CH12 頻率補償、相位邊限",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "圖給頻率響應",
+        "rects": [
+          [
+            378,
+            101,
+            648,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "各極點相距很遠",
+        "rects": [
+          [
+            759,
+            101,
+            835,
+            124
+          ],
+          [
+            110,
+            130,
+            184,
+            153
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$K=1$",
+        "rects": [
+          [
+            619,
+            129,
+            684,
+            154
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "補償到相位邊限 $45°$",
+        "rects": [
+          [
+            183,
+            130,
+            581,
+            153
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Lower the dominant pole to $\\omega_{p1}^{\\prime}=\\omega_{p2}/A_0$ so that the gain crosses 0 dB at $\\omega_{p2}$, where the phase is $-135°$.",
+    "figure": {
+      "src": "ec-week11-ch12/51-example-45deg-pm.png",
+      "crop": [
+        30,
+        30,
+        890,
+        770
+      ],
+      "height": 190
+    }
   }
 ]

@@ -42,7 +42,7 @@ class Fig:
     def text(self, x, y, s, anchor='start', size=FS):
         """y 是文字的垂直中線。"""
         out, width, pend = [], 0.0, ''
-        for m in re.finditer(r'([A-Za-zμλ])_\{(.*?)\}|\$(.*?)\$|(.)', s):
+        for m in re.finditer(r'([A-Za-zμλω])_\{(.*?)\}|\$(.*?)\$|(.)', s):
             dy = f' dy="{pend}"' if pend else ''
             pend = ''
             if m[1]:
@@ -188,21 +188,32 @@ class Fig:
                 self.text(px, py, n, 'middle', 13)
         return (x, y - 20), (x, y + 20), (x + 78, y)
 
-    def mos(self, x, y, label='', p=False):
-        """閘極接點 (x,y)；回傳 (上端, 下端)。NMOS 上 D 下 S，PMOS 上 S 下 D。"""
+    def mos(self, x, y, label='', p=False, flip=False):
+        """閘極接點 (x,y)；回傳 (上端, 下端)。NMOS 上 D 下 S，PMOS 上 S 下 D；flip 把閘極放到右邊。"""
+        k = -1 if flip else 1
         self.wire((x, y - 14), (x, y + 14), w=4)
-        self.wire((x + 8, y - 18), (x + 8, y + 18), w=4)
-        ex = x + 32
+        self.wire((x + 8 * k, y - 18), (x + 8 * k, y + 18), w=4)
+        ex = x + 32 * k
         if p:
-            self.arrow((ex, y - 13), (x + 10, y - 13), 1.8, 11)
-            self.wire((x + 8, y + 13), (ex, y + 13), (ex, y + 34))
+            self.arrow((ex, y - 13), (x + 10 * k, y - 13), 1.8, 11)
+            self.wire((x + 8 * k, y + 13), (ex, y + 13), (ex, y + 34))
             self.wire((ex, y - 13), (ex, y - 34))
         else:
-            self.wire((x + 8, y - 13), (ex, y - 13), (ex, y - 34))
-            self.arrow((x + 8, y + 13), (ex, y + 13), 1.8, 11)
+            self.wire((x + 8 * k, y - 13), (ex, y - 13), (ex, y - 34))
+            self.arrow((x + 8 * k, y + 13), (ex, y + 13), 1.8, 11)
             self.wire((ex, y + 13), (ex, y + 34))
-        self.text(ex + 8, y, label)
+        self.text(ex + 8 * k, y, label, 'end' if flip else 'start')
         return (ex, y - 34), (ex, y + 34)
+
+    def isrc(self, x, y1, y2, label='', side='l', up=False):
+        cy = (y1 + y2) / 2
+        self.wire((x, y1), (x, cy - 16))
+        self.wire((x, cy + 16), (x, y2))
+        self.el.append(f'<circle cx="{x}" cy="{cy}" r="16" fill="none" stroke-width="1.8"/>')
+        self.see((x - 16, cy), (x + 16, cy))
+        d = -9 if up else 9
+        self.arrow((x, cy - d), (x, cy + d))
+        self.text(x + (-23 if side == 'l' else 23), cy, label, 'end' if side == 'l' else 'start')
 
     def npn(self, x, y, label=''):
         self.wire((x, y - 20), (x, y + 20), w=4)
@@ -723,7 +734,150 @@ def ex8():
     save('ex8-4', [[(inv('R_{1}', 'R_{2}'), '')]])
 
 
+# ---------- 講義 CH12 例題（第 11 題之後）：原圖有框線提示、C_comp 或補償後的極點，這裡只留題目 ----------
+def ex12():
+    def cg(feedback):
+        f = Fig()
+        f.rail(60, 20, 'V_{DD}')
+        f.res((60, 20), (60, 90), 'R_{D}', 'l')
+        d, s = f.mos(92, 170, 'M_{1}', flip=True)
+        f.wire((60, 90), d)
+        f.wire(s, (60, 225), (24, 225))
+        f.term(20, 225, 'V_{in}', 'l')
+        f.dot(60, 105)
+        rl = 250 if feedback else 190
+        f.wire((60, 105), (rl + 60, 105))
+        f.term(rl + 64, 105, 'V_{out}')
+        if feedback:
+            f.dot(165, 105)
+            f.res((165, 105), (165, 170), 'R_{1}', 'r')
+            f.dot(165, 170)
+            f.wire((92, 170), (165, 170))
+            f.res((165, 170), (165, 235), 'R_{2}', 'r')
+            f.gnd(165, 235)
+        else:
+            f.wire((92, 170), (122, 170))
+            f.term(126, 170, 'V_{b}')
+        f.dot(rl, 105)
+        f.res((rl, 105), (rl, 215), 'R_{L} = R_{D}/2', 'r')
+        f.gnd(rl, 215)
+        return f
+    save('ex12-8', [[(cg(False), '(a) without feedback'), (cg(True), '(b) with feedback')]])
+
+    f = Fig()
+    f.wire((96, 20), (264, 20), w=3.4)
+    f.text(274, 20, 'V_{DD}')
+    u3, d3_ = f.mos(150, 80, 'M_{3}', p=True, flip=True)
+    u4, d4_ = f.mos(210, 80, 'M_{4}', p=True)
+    f.wire((118, 20), u3)
+    f.wire((242, 20), u4)
+    f.wire((150, 80), (210, 80))
+    f.dot(180, 80)
+    f.wire((180, 80), (180, 130), (118, 130))
+    f.dot(118, 130)
+    u1, s1 = f.mos(86, 220, 'M_{1}')
+    u2, s2 = f.mos(274, 220, 'M_{2}', flip=True)
+    f.wire(d3_, u1)
+    f.wire(d4_, u2)
+    f.wire((46, 220), (86, 220))
+    f.term(42, 220, 'V_{in}', 'l')
+    f.dot(242, 145)
+    f.wire((242, 145), (396, 145))
+    f.term(400, 145, 'V_{out}')
+    f.dot(350, 145)
+    f.res((350, 145), (350, 220), 'R_{1}', 'r')
+    f.dot(350, 220)
+    f.wire((274, 220), (350, 220))
+    f.res((350, 220), (350, 295), 'R_{2}', 'r')
+    f.gnd(350, 295)
+    f.text(362, 220, 'V_{F}')
+    f.wire(s1, (118, 264), (242, 264), s2)
+    f.dot(180, 264)
+    f.isrc(180, 264, 330, 'I_{SS}', 'r')
+    f.gnd(180, 330)
+    save('ex12-10', [[(f, '')]])
+
+    f = Fig()
+    f.wire((160, 20), (345, 20), w=3.4)
+    f.text(355, 20, 'V_{DD}')
+    f.res((182, 20), (182, 110), 'R_{D1}', 'l')
+    u, s = f.mos(150, 160, 'M_{1}')
+    f.wire((182, 110), u)
+    f.gnd(*s)
+    f.dot(182, 110)
+    f.wire((182, 110), (290, 110))
+    u, s = f.mos(290, 110, 'M_{2}')
+    f.res((322, 20), (322, 76), 'R_{D2}', 'l')
+    f.gnd(*s)
+    f.dot(322, 76)
+    f.wire((322, 76), (446, 76))
+    f.term(450, 76, 'V_{out}')
+    f.dot(410, 76)
+    f.wire((410, 76), (410, 270), (142, 270))
+    u, s = f.mos(142, 270, 'M_{F}', flip=True)
+    f.gnd(*s)
+    f.wire((110, 160), u)
+    f.dot(110, 160)
+    f.current(110, 205, 'i_{F}', 'r')
+    f.wire((20, 160), (150, 160))
+    f.isrc(20, 160, 240, 'I_{in}', up=True)
+    f.gnd(20, 240)
+    save('ex12-11', [[(f, '')]])
+
+    f = Fig()
+    f.wire((66, 20), (298, 20), w=3.4)
+    f.text(308, 20, 'V_{DD}')
+    prev = (92, 20)
+    for y, n, p, g in ((80, 4, True, 'V_{b3}'), (160, 3, True, 'V_{b2}'), (250, 2, False, 'V_{b1}'), (330, 1, False, 'V_{in}')):
+        u, s = f.mos(60, y, f'M_{{{n}}}', p=p)
+        f.wire(prev, u)
+        prev = s
+        f.wire((34, y), (60, y))
+        f.term(30, y, g, 'l')
+    f.gnd(*prev)
+    f.dot(92, 205)
+    f.text(80, 205, '$B$', 'end')
+    f.text(80, 290, '$A$', 'end')
+    f.wire((92, 205), (180, 205), (180, 80), (240, 80))
+    u, s = f.mos(240, 80, 'M_{5}', p=True)
+    f.wire((272, 20), u)
+    u6, s6 = f.mos(240, 270, 'M_{6}')
+    f.wire(s, u6)
+    f.gnd(*s6)
+    f.wire((214, 270), (240, 270))
+    f.term(210, 270, 'V_{b4}', 'l')
+    f.dot(272, 175)
+    f.text(260, 175, '$X$', 'end')
+    f.wire((272, 175), (326, 175))
+    f.term(330, 175, 'V_{out}')
+    save('ex12-42', [[(f, '')]])
+
+    f = Fig()
+    p1, p2, p3, dec = 150, 270, 345, 60
+    f.arrow((60, 210), (60, 10))
+    f.arrow((50, 170), (450, 170))
+    f.text(54, 20, '20log|$H$|', 'end')
+    f.text(44, 170, '0', 'end')
+    f.text(458, 170, 'ω (log scale)')
+    f.wire((60, 50), (p1, 50), (p2, 106), (p3, 176), (p3 + 16, 198), w=2.6)
+    f.arrow((60, 250), (60, 450))
+    f.arrow((50, 270), (450, 270))
+    f.text(44, 270, '0', 'end')
+    f.text(458, 270, 'ω (log scale)')
+    f.text(50, 440, '∠$H$', 'end')
+    import math
+    ph = lambda x: -sum(math.degrees(math.atan(10 ** ((x - p) / dec))) for p in (p1, p2, p3))
+    f.wire(*[(x, 270 - ph(x) * .55) for x in range(60, 441, 4)], w=2.6)
+    for deg in (90, 180, 270):
+        f.wire((55, 270 + deg * .55), (65, 270 + deg * .55))
+        f.text(50, 270 + deg * .55 - (8 if deg == 270 else 0), f'−{deg}°', 'end', 15)
+    for x, y, n in ((p1, 50, 1), (p2, 106, 2), (p3, 176, 3)):
+        f.el.append(f'<path d="M{x},{y}V{270 - ph(x) * .55:.0f}" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>')
+        f.text(x + 4, 188 if n < 3 else 158, f'ω_{{p{n}}}')
+    save('ex12-43', [[(f, '')]])
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for fn in (a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, c1, c2, c3, c4, c5, d1, d2, d3, d4, d5, ex8):
+    for fn in (a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, c1, c2, c3, c4, c5, d1, d2, d3, d4, d5, ex8, ex12):
         fn()
