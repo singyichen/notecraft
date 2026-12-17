@@ -85,13 +85,19 @@ def text(layout, text, width, size, indent=0, gap=2, color=INK, font='Text', kin
 def formula_group(layout, formulas, width, size, indent):
     boxes = [layout.math(formula, size, True) for formula in formulas]
     anchors = [relation_anchor(layout.markup(formula, True), size) for formula in formulas]
-    positions = [anchor for anchor in anchors if anchor is not None]
+    positions = [anchor for formula, anchor in zip(formulas, anchors)
+                 if anchor is not None and not formula.startswith('=')]
     shared = max(positions, default=0)
     if positions and shared - min(positions) > size * 1.30:
         shared = min(positions)
     lines = []
-    for i, (box, anchor) in enumerate(zip(boxes, anchors)):
-        dx = max(0, shared - anchor) if anchor is not None else 0
+    hang = 0  # 上一行關係符號的位置，供「= …」這類接續行對齊
+    for i, (formula, box, anchor) in enumerate(zip(formulas, boxes, anchors)):
+        if i and formula.startswith('='):
+            dx = hang
+        else:
+            dx = max(0, shared - anchor) if anchor is not None else 0
+            hang = dx + (anchor or 0)
         dx = min(dx, max(0, width - indent - box.width))
         scale = min(1, (width - indent - dx) / box.width) if box.width else 1
         height = max(size * 1.20, (box.up + box.down) * scale + 2.5)
@@ -413,7 +419,10 @@ def render_page(layout, raw_page, exam, index, q, raster_path, d1_diagram):
     paint(canvas, glyphs('分步作答', 'Strong', 11.2), M, y, GIVEN)
     if q.get('source'):
         ref = q['source'] if isinstance(q['source'], str) else '、'.join(q['source'])
-        reference = layout.wrap('小抄　' + ref, CONTENT - 65, 7.5)
+        slide = f'講義　{q["slide"]}　｜　' if q.get('slide') else ''
+        reference = layout.wrap(slide + '小抄　' + ref, CONTENT - 59, 7.5)
+        if len(reference) > 1:
+            raise ValueError(f'Reference line too long for {question_name(exam, index)}')
         paint(canvas, reference[0], M+59, y+.75, GRAY)
     y -= 11
 
