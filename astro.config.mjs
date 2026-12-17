@@ -59,7 +59,9 @@ export default defineConfig({
     "/view": `${basePrefix}/plugins`,
   },
   integrations: [
-    mdx(),
+    // optimize：把靜態段落（主要是 KaTeX 的大量 span）合併成 set:html。公式多的筆記會編出龐大的 JSX，
+    // 沒開時 build 吃掉 6 GB 以上 heap，GitHub Pages 與 Azure 的 CI 都 OOM（2026-12-17）。
+    mdx({ optimize: true }),
     react(),
     tailwind({ applyBaseStyles: false }),
     devApi(),
