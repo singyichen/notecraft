@@ -3,7 +3,7 @@
 //
 //   node scripts/final-blank-pdf/build-blank.mjs
 //
-// 題目直接取自兩篇筆記的 :en[…]，改了筆記重跑即可；期中範圍的例題（「附錄」之後）不收。
+// 題目直接取自兩篇筆記的 :en[…]，改了筆記重跑即可；正文第 31–42 題是和 Lab 1／Lab 2 相關的期中範圍例題，「附錄」之後的其他期中例題不收。
 // 圖：模擬卷用 public/note-images/ec-final-mock/；講義例題見下方 EXAMPLE_FIGS，露出答案的部分一律裁掉。
 import fs from "node:fs";
 import os from "node:os";
@@ -54,6 +54,19 @@ const EXAMPLE_FIGS = {
   "12-36": null,
   "12-42": { src: "ec-final-mock/ex12-42.svg" }, // 原圖已畫上補償電容
   "12-43": { src: "ec-final-mock/ex12-43.svg" }, // 原圖已畫上補償後的極點
+  // ── 第 31 題之後：期中範圍、和 Lab 1／Lab 2 相關的例題 ──
+  "2-19": null, // 原題沒有圖
+  "2-21": { src: "ec-week1-ch2/33-example-2-21-circuit.png", width: 300 },
+  "3-18": null,
+  "3-27": { src: "ec-week2-ch3/23-diode-capacitor-load-resistor-ripple.png", crop: [0, 80, 345, 160], width: 360 }, // (b) 波形標了 V_R
+  "3-28": { src: "ec-week2-ch3/27-maximum-diode-current.png", crop: [0, 0, 545, 230], width: 360 }, // 右半是推導用的波形
+  "3-31": { src: "ec-week2-ch3/31-complete-full-wave-rectifier.png", crop: [0, 0, 335, 165], width: 380 }, // 右半波形與 (b) 的導通分析是解題過程
+  "3-33": { src: "ec-week2-ch3/35-line-vs-load-regulation.png", crop: [0, 0, 255, 185], width: 300 }, // (b)(c) 是小訊號模型（答案）
+  "4-3": { src: "ec-final-mock/ex4-3.png", width: 480 }, // 原圖是 JPEG，轉成 PNG 才讀得到尺寸
+  "4-8": null, // 講義的圖就是答案
+  "4-13": null,
+  "4-14": null,
+  "4-16": { src: "ec-week4-ch4/34-example-4-16-soft-saturation-region.png", crop: [0, 0, 345, 245], width: 340 }, // (b) 是答案的可接受區域
 };
 // 投影片題幹引用的教科書圖號，單獨印出來沒有對應的圖
 const REWORD = [
@@ -77,6 +90,8 @@ const REWORD = [
   ["Figure 12.63(a) depicts the magnitude response of an amplifier.", "The figure below depicts the magnitude response of an amplifier."],
   ["shown in Fig. 12.75(a) employs", "shown below employs"],
   ["plotted in Fig. 12.77(a)", "plotted below"],
+  ["The circuit in the previous page: $V_{in}$ has", "In the circuit shown below, $V_{in}$ has"],
+  ["peak diode current in Example 3-27 assuming", "peak diode current in Example 3-27 (Problem 34) assuming"],
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -170,13 +185,13 @@ render("電子學期末模擬卷空白作答卷", mock.map(({ head: [, set, no],
   foot: `Mock Paper ${set} — Problem ${no}`,
 })));
 
-// ── 講義例題（Lab 3–6 範圍） ──
+// ── 講義例題（Lab 1–6 範圍） ──
 const ex = questions("電子學實作系列-期末考講義練習題.mdx", /^### Example (\d+)-(\d+)：.*（第 ([\d–]+) 頁）$/gm, /^## 附錄：期中範圍/m);
 if (ex.length !== Object.keys(EXAMPLE_FIGS).length) throw new Error(`講義例題應有 ${Object.keys(EXAMPLE_FIGS).length} 題，抓到 ${ex.length}`);
 render("電子學期末講義例題空白作答卷", ex.map(({ head: [, ch, n, slides], en }, i) => ({
   no: i + 1, en,
   title: i === 0 && "Final Exam — Worked Examples from the Lecture Slides",
-  sub: `${ex.length} Problems (Chapters 4, 6, 8 and 12)`,
+  sub: `${ex.length} Problems (Chapters 2, 3, 4, 6, 8 and 12)`,
   src: `Example ${ch}-${n}`,
   fig: figure(EXAMPLE_FIGS[`${ch}-${n}`]),
   foot: `Example ${ch}-${n} — Ch. ${ch} slides, p. ${slides}`,

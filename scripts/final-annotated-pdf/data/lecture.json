@@ -73,7 +73,7 @@
       }
     ],
     "answer": "$I_D=200\\,\\mathrm{\\mu A}$。閘極電壓增加 $10\\,\\mathrm{mV}$，汲極電壓下降 $35\\,\\mathrm{mV}$。",
-    "source": "第 1 頁 B② MOS、C 6-6 CS 偏壓與小訊號",
+    "source": "第 1 頁 C 6-6 CS 偏壓與小訊號",
     "annotations": [
       {
         "kind": "given",
@@ -331,7 +331,7 @@
       }
     ],
     "answer": "$A_0=5000$、$R_2=10\\,\\mathrm{k\\Omega}$、$R_1=40\\,\\mathrm{k\\Omega}$。",
-    "source": "第 1 頁 B③ 運放 KCL、C 8-4 反相放大器",
+    "source": "第 1 頁 C 8-4 反相放大器",
     "annotations": [
       {
         "kind": "given",
@@ -436,7 +436,7 @@
       }
     ],
     "answer": "$V_{out}=1.31\\,\\mathrm{V}$。",
-    "source": "第 1 頁 B① BJT、C 4-5 簡單偏壓級、第 2 頁常數",
+    "source": "第 1 頁 C 4-5 簡單偏壓級、第 2 頁常數",
     "annotations": [
       {
         "kind": "given",
@@ -665,7 +665,7 @@
       }
     ],
     "answer": "(a) $I_C=1.153\\,\\mathrm{mA}$、$I_B=11.53\\,\\mathrm{\\mu A}$、$I_E=1.165\\,\\mathrm{mA}$、$V_X=1.424\\,\\mathrm{V}$，在主動區。(b) $R_C$ 最大 $1041\\,\\mathrm{\\Omega}$。",
-    "source": "第 1 頁 B① BJT、C 4-7 主動區與集極電阻上限",
+    "source": "第 1 頁 C 4-7 主動區與集極電阻上限",
     "annotations": [
       {
         "kind": "given",
@@ -799,7 +799,7 @@
       }
     ],
     "answer": "(a) $g_m=1/(3.75\\,\\mathrm{\\Omega})$、$r_\\pi=375\\,\\mathrm{\\Omega}$。(b) $\\Delta I_C=0.267\\,\\mathrm{mA}$、$\\Delta I_B=2.67\\,\\mathrm{\\mu A}$。",
-    "source": "第 1 頁 B① BJT、C 4-10 小訊號參數、第 2 頁 CH4",
+    "source": "第 1 頁 C 4-10 小訊號參數、第 2 頁 CH4",
     "annotations": [
       {
         "kind": "given",
@@ -950,7 +950,7 @@
       }
     ],
     "answer": "(a) $V_{out}=1.108\\,\\mathrm{V}>0.8\\,\\mathrm{V}$，在主動區。(b) $v_{out}=-26.7\\,\\mathrm{mV}$，電壓增益 $-26.7$。",
-    "source": "第 1 頁 B① BJT、C 4-11 CE 電壓增益、第 2 頁 CH4",
+    "source": "第 1 頁 C 4-11 CE 電壓增益、第 2 頁 CH4",
     "annotations": [
       {
         "kind": "given",
@@ -1070,7 +1070,7 @@
       }
     ],
     "answer": "會振盪。相位到 $-180^\\circ$ 時，增益大於 1。",
-    "source": "第 1 頁 B④ 回授與振盪、C 12-37、第 2 頁 CH12 相位邊限",
+    "source": "第 1 頁 C 12-37、第 2 頁 CH12 相位邊限",
     "annotations": [
       {
         "kind": "given",
@@ -3066,5 +3066,1136 @@
       "height": 190
     },
     "slide": "CH12 第 66 頁"
+  },
+  {
+    "title": "電流增加十倍所需的二極體電壓",
+    "given": [
+      "二極體順偏，電流用 $I_D\\approx I_S\\exp(V_D/V_T)$ 描述。",
+      "依小抄取 $V_T=26\\,\\mathrm{mV}$。求電流變為 10 倍時 $V_D$ 的變化量。"
+    ],
+    "parts": [
+      {
+        "label": "寫出電流變 10 倍後的電壓",
+        "steps": [
+          {
+            "note": "由指數式反解 $V_D=V_T\\ln(I_D/I_S)$，再把 $10I_D$ 代進去。",
+            "math": [
+              "V_{D1}=V_T\\ln\\frac{10I_D}{I_S}",
+              "=V_T\\ln10+V_T\\ln\\frac{I_D}{I_S}",
+              "=V_T\\ln10+V_D"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "兩者相減",
+        "steps": [
+          {
+            "math": [
+              "\\Delta V_D=V_{D1}-V_D=V_T\\ln10",
+              "=26\\,\\mathrm{mV}\\times2.303\\approx60\\,\\mathrm{mV}"
+            ]
+          },
+          {
+            "note": "$I_S$ 消掉，結果和原本的電流大小無關。"
+          }
+        ]
+      }
+    ],
+    "answer": "$\\Delta V_D=V_T\\ln10\\approx60\\,\\mathrm{mV}$。",
+    "source": "第 1 頁 B 指數模型、第 2 頁常數 $V_T\\ln10$",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "順偏、指數模型 $I_D\\approx I_S e^{V_D/V_T}$",
+        "rects": [
+          [
+            185,
+            99,
+            836,
+            124
+          ],
+          [
+            111,
+            129,
+            218,
+            160
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "電流變 10 倍時 $V_D$ 要變多少",
+        "rects": [
+          [
+            553,
+            130,
+            836,
+            155
+          ],
+          [
+            111,
+            163,
+            233,
+            190
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Since $I_D\\propto\\exp(V_D/V_T)$, a tenfold increase requires $\\Delta V_D=V_T\\ln10\\approx60\\,\\mathrm{mV}$.",
+    "slide": "CH2 第 62 頁"
+  },
+  {
+    "title": "指數模型與定電壓模型",
+    "given": [
+      "$V_X$ 串 $R_1=1\\,\\mathrm{k\\Omega}$ 與二極體 $D_1$。",
+      "(a) 指數模型 $I_S=10^{-16}\\,\\mathrm{A}$；(b) 定電壓模型 $V_{D,on}=800\\,\\mathrm{mV}$。求 $V_X=3\\,\\mathrm V$ 與 $1\\,\\mathrm V$ 的 $I_X$。"
+    ],
+    "parts": [
+      {
+        "label": "(a) 指數模型，$V_X=3\\,\\mathrm V$",
+        "steps": [
+          {
+            "note": "KVL：$V_X=I_XR_1+V_D$。先猜 $V_D=750\\,\\mathrm{mV}$。",
+            "math": [
+              "I_X=\\frac{3-0.75}{1\\,\\mathrm{k\\Omega}}=2.25\\,\\mathrm{mA}"
+            ]
+          },
+          {
+            "note": "用 $I_X$ 更新 $V_D$，再算一次 $I_X$。",
+            "math": [
+              "V_D=V_T\\ln\\frac{I_X}{I_S}=26\\,\\mathrm{mV}\\times\\ln\\frac{2.25\\times10^{-3}}{10^{-16}}=799\\,\\mathrm{mV}",
+              "I_X=\\frac{3-0.799}{1\\,\\mathrm{k\\Omega}}=2.201\\,\\mathrm{mA}"
+            ]
+          },
+          {
+            "note": "講義把這行的 $V_D$ 印成 779 mV，依 $\\ln(2.25\\times10^{13})=30.74$ 應為 799 mV。"
+          }
+        ]
+      },
+      {
+        "label": "(a) 指數模型，$V_X=1\\,\\mathrm V$",
+        "steps": [
+          {
+            "math": [
+              "I_X=\\frac{1-0.75}{1\\,\\mathrm{k\\Omega}}=0.25\\,\\mathrm{mA}",
+              "V_D=26\\,\\mathrm{mV}\\times\\ln\\frac{0.25\\times10^{-3}}{10^{-16}}=742\\,\\mathrm{mV}",
+              "I_X=\\frac{1-0.742}{1\\,\\mathrm{k\\Omega}}=0.258\\,\\mathrm{mA}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 定電壓模型",
+        "steps": [
+          {
+            "math": [
+              "I_X(3\\,\\mathrm V)=\\frac{3-0.8}{1\\,\\mathrm{k\\Omega}}=2.2\\,\\mathrm{mA}",
+              "I_X(1\\,\\mathrm V)=\\frac{1-0.8}{1\\,\\mathrm{k\\Omega}}=0.2\\,\\mathrm{mA}"
+            ]
+          },
+          {
+            "note": "$V_X$ 遠大於 $V_{D,on}$ 時兩種模型幾乎相同；$V_X=1\\,\\mathrm V$ 時定電壓模型低估約 22%。"
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $2.201\\,\\mathrm{mA}$、$0.258\\,\\mathrm{mA}$；(b) $2.2\\,\\mathrm{mA}$、$0.2\\,\\mathrm{mA}$。",
+    "source": "第 1 頁 B 指數模型、定電壓模型",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "指數模型 $I_S=10^{-16}\\,\\mathrm A$",
+        "rects": [
+          [
+            111,
+            127,
+            430,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "定電壓模型 $V_{D,on}=800\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            470,
+            127,
+            836,
+            155
+          ],
+          [
+            111,
+            156,
+            186,
+            182
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "電源 $V_X=3\\,\\mathrm V$、$1\\,\\mathrm V$",
+        "rects": [
+          [
+            512,
+            99,
+            727,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "圖給 $R_1=1\\,\\mathrm{k\\Omega}$",
+        "rects": [
+          [
+            498,
+            286,
+            614,
+            317
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求兩種模型的 $I_X$",
+        "rects": [
+          [
+            368,
+            99,
+            475,
+            126
+          ]
+        ]
+      }
+    ],
+    "answer_en": "(a) $I_X=2.201\\,\\mathrm{mA}$ for $V_X=3\\,\\mathrm V$ and $0.258\\,\\mathrm{mA}$ for $V_X=1\\,\\mathrm V$; (b) $2.2\\,\\mathrm{mA}$ and $0.2\\,\\mathrm{mA}$.",
+    "slide": "CH2 第 64–66 頁"
+  },
+  {
+    "title": "偏壓 1 mA 二極體的小擾動",
+    "given": [
+      "二極體偏壓在 $I_D=1\\,\\mathrm{mA}$。",
+      "(a) $V_D$ 改變 $1\\,\\mathrm{mV}$；(b) $I_D$ 改變 $10\\%$。依小抄取 $V_T=26\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "(a) 電壓變 1 mV",
+        "steps": [
+          {
+            "note": "在偏壓點取指數曲線的切線，斜率是 $I_D/V_T$。",
+            "math": [
+              "\\Delta I_D=\\frac{\\Delta V_D}{V_T}I_D",
+              "=\\frac{1\\,\\mathrm{mV}}{26\\,\\mathrm{mV}}\\times1\\,\\mathrm{mA}=38.5\\,\\mathrm{\\mu A}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "(b) 電流變 10%",
+        "steps": [
+          {
+            "note": "同一條切線反過來用，$\\Delta I_D=0.1\\,\\mathrm{mA}$。",
+            "math": [
+              "\\Delta V_D=\\frac{V_T}{I_D}\\Delta I_D",
+              "=\\frac{26\\,\\mathrm{mV}}{1\\,\\mathrm{mA}}\\times0.1\\,\\mathrm{mA}=2.6\\,\\mathrm{mV}"
+            ]
+          },
+          {
+            "note": "補充：$\\frac{V_T}{I_D}=26\\,\\Omega$ 就是小訊號電阻 $r_d$。"
+          }
+        ]
+      }
+    ],
+    "answer": "(a) $\\Delta I_D=38.5\\,\\mathrm{\\mu A}$；(b) $\\Delta V_D=2.6\\,\\mathrm{mV}$。",
+    "source": "第 1 頁 B 小訊號電阻",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "偏壓電流 $1\\,\\mathrm{mA}$",
+        "rects": [
+          [
+            358,
+            99,
+            409,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "電壓變化 $1\\,\\mathrm{mV}$",
+        "rects": [
+          [
+            393,
+            133,
+            561,
+            158
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "電流變化 $10\\%$",
+        "rects": [
+          [
+            395,
+            163,
+            555,
+            190
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(a) 求電流變化",
+        "rects": [
+          [
+            145,
+            131,
+            377,
+            156
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "(b) 求電壓變化",
+        "rects": [
+          [
+            145,
+            163,
+            378,
+            188
+          ]
+        ]
+      }
+    ],
+    "answer_en": "(a) $\\Delta I_D=38.5\\,\\mathrm{\\mu A}$; (b) $\\Delta V_D=2.6\\,\\mathrm{mV}$, since $r_d=V_T/I_D=26\\,\\Omega$.",
+    "slide": "CH3 第 19 頁"
+  },
+  {
+    "title": "半波整流器的濾波電容",
+    "given": [
+      "峰對峰 $9\\,\\mathrm V$、$60\\,\\mathrm{Hz}$，半波整流供給 $R_L=0.436\\,\\Omega$。",
+      "漣波 $V_R\\le0.1\\,\\mathrm V$，$V_{D,on}=0.8\\,\\mathrm V$。求最小 $C_1$。"
+    ],
+    "parts": [
+      {
+        "label": "負載電流",
+        "steps": [
+          {
+            "note": "峰對峰 9 V 的峰值是 $V_p=4.5\\,\\mathrm V$；負載電流近似定值。",
+            "math": [
+              "I_L\\approx\\frac{V_p-V_{D,on}}{R_L}=\\frac{4.5-0.8}{0.436}=8.49\\,\\mathrm A"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "由漣波求電容",
+        "steps": [
+          {
+            "note": "二極體截止時電容獨自放電，約一整個週期。",
+            "math": [
+              "V_R\\approx\\frac{I_L}{C_1f_{in}}",
+              "C_1\\approx\\frac{I_L}{V_Rf_{in}}=\\frac{8.49}{0.1\\times60}\\approx1.417\\,\\mathrm F"
+            ]
+          },
+          {
+            "note": "1.417 F 是講義的數字，按計算機是 1.414 F。這麼大的電容不實際，所以需要全波整流。"
+          }
+        ]
+      }
+    ],
+    "answer": "$C_1\\approx1.417\\,\\mathrm F$。",
+    "source": "第 1 頁 B 半波整流漣波、C 3-27／3-28 半波整流",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "峰對峰 $9\\,\\mathrm V$、$60\\,\\mathrm{Hz}$",
+        "rects": [
+          [
+            379,
+            99,
+            430,
+            124
+          ],
+          [
+            562,
+            99,
+            776,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "負載 $R_L=0.436\\,\\Omega$",
+        "rects": [
+          [
+            150,
+            156,
+            289,
+            183
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_{D,on}=0.8\\,\\mathrm V$",
+        "rects": [
+          [
+            259,
+            185,
+            446,
+            212
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求最小濾波電容（漣波低於 $0.1\\,\\mathrm V$）",
+        "rects": [
+          [
+            403,
+            156,
+            836,
+            182
+          ],
+          [
+            111,
+            185,
+            260,
+            211
+          ]
+        ]
+      }
+    ],
+    "answer_en": "With $I_L=8.49\\,\\mathrm A$, the minimum filter capacitor is $C_1\\approx I_L/(V_Rf_{in})=1.417\\,\\mathrm F$.",
+    "slide": "CH3 第 31 頁"
+  },
+  {
+    "title": "半波整流器的二極體峰值電流",
+    "given": [
+      "沿用 Example 3-27：$V_p=4.5\\,\\mathrm V$、$R_L=0.436\\,\\Omega$、$f_{in}=60\\,\\mathrm{Hz}$。",
+      "$V_{D,on}=0.8\\,\\mathrm V$、$C_1=1.417\\,\\mathrm F$。求二極體峰值電流。"
+    ],
+    "parts": [
+      {
+        "label": "負載電流與漣波",
+        "steps": [
+          {
+            "math": [
+              "I_L\\approx\\frac{4.5-0.8}{0.436}=8.49\\,\\mathrm A",
+              "V_R\\approx\\frac{I_L}{C_1f_{in}}=\\frac{8.49}{1.417\\times60}=0.0998\\,\\mathrm V"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "峰值電流",
+        "steps": [
+          {
+            "note": "二極體同時替電容充電與供應負載，電容電流在導通窗起點最大。",
+            "math": [
+              "I_p=C_1\\max\\frac{dV_{out}}{dt}+I_L=I_L\\left(1+2\\pi\\sqrt{\\frac{2V_p}{V_R}}\\right)",
+              "=8.49\\left(1+2\\pi\\sqrt{\\frac{9}{0.0998}}\\right)\\approx515\\,\\mathrm A"
+            ]
+          },
+          {
+            "note": "講義附註：直接取 $V_R\\approx0.1\\,\\mathrm V$ 時寫 517 A。"
+          }
+        ]
+      }
+    ],
+    "answer": "$I_p\\approx515\\,\\mathrm A$（取 $V_R\\approx0.1\\,\\mathrm V$ 時 $517\\,\\mathrm A$）。",
+    "source": "第 1 頁 B 二極體峰值電流、C 3-27／3-28 半波整流",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "沿用 Example 3-27 的電路與數字",
+        "rects": [
+          [
+            406,
+            99,
+            634,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_{D,on}\\approx0.8\\,\\mathrm V$",
+        "rects": [
+          [
+            715,
+            99,
+            836,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$C_1=1.417\\,\\mathrm F$",
+        "rects": [
+          [
+            143,
+            127,
+            260,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求二極體峰值電流",
+        "rects": [
+          [
+            229,
+            99,
+            381,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The peak diode current is $I_p=I_L\\left(1+2\\pi\\sqrt{2V_p/V_R}\\right)\\approx515\\,\\mathrm A$.",
+    "slide": "CH3 第 32–35 頁"
+  },
+  {
+    "title": "設計全波整流器",
+    "given": [
+      "全波整流供給 $3.6\\,\\mathrm V$ 手機平均功率 $2\\,\\mathrm W$，漣波 $0.2\\,\\mathrm V$。",
+      "$V_{D,on}=0.8\\,\\mathrm V$，市電 $f_{in}=60\\,\\mathrm{Hz}$（沿用 Example 3-27）。"
+    ],
+    "parts": [
+      {
+        "label": "輸入峰值",
+        "steps": [
+          {
+            "note": "橋式整流每半週有兩顆二極體串在導通路徑上。",
+            "math": [
+              "V_{in,p}=V_{out}+2V_{D,on}=3.6+2\\times0.8=5.2\\,\\mathrm V"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "濾波電容",
+        "steps": [
+          {
+            "math": [
+              "I_L=\\frac{P}{V_{out}}=\\frac{2}{3.6}=0.556\\,\\mathrm A"
+            ]
+          },
+          {
+            "note": "全波每半個週期補充一次電，漣波是半波的一半。",
+            "math": [
+              "V_R=\\frac12\\cdot\\frac{I_L}{C_1f_{in}}",
+              "C_1=\\frac12\\cdot\\frac{I_L}{V_Rf_{in}}=\\frac12\\cdot\\frac{0.556}{0.2\\times60}\\approx23{,}100\\,\\mathrm{\\mu F}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "二極體耐壓",
+        "steps": [
+          {
+            "note": "每顆二極體約承受一個 $V_p$ 的逆向電壓，取 $5.2\\,\\mathrm V$。"
+          }
+        ]
+      }
+    ],
+    "answer": "輸入峰值 $5.2\\,\\mathrm V$，$C_1\\approx23{,}100\\,\\mathrm{\\mu F}$，二極體耐壓 $5.2\\,\\mathrm V$。",
+    "source": "第 1 頁 B 全波橋式整流、C 3-31 全波橋式",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "平均功率 $2\\,\\mathrm W$",
+        "rects": [
+          [
+            546,
+            99,
+            606,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "輸出 $3.6\\,\\mathrm V$、漣波 $0.2\\,\\mathrm V$",
+        "rects": [
+          [
+            111,
+            127,
+            178,
+            155
+          ],
+          [
+            209,
+            127,
+            342,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_{D,on}=0.8\\,\\mathrm V$",
+        "rects": [
+          [
+            408,
+            127,
+            532,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "設計全波整流器",
+        "rects": [
+          [
+            111,
+            99,
+            327,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The transformer must provide a peak of $5.2\\,\\mathrm V$, $C_1\\approx23{,}100\\,\\mathrm{\\mu F}$, and each diode must withstand about $5.2\\,\\mathrm V$ in reverse.",
+    "slide": "CH3 第 41 頁"
+  },
+  {
+    "title": "齊納穩壓器的線調整率與負載調整率",
+    "given": [
+      "$V_{in}=5\\,\\mathrm V$、$R_1=100\\,\\Omega$；$D_2$ 崩潰 $2.7\\,\\mathrm V$、$r_{D2}=5\\,\\Omega$。",
+      "$D_1$ 的 $V_{D,on}\\approx0.8\\,\\mathrm V$，依小抄取 $V_T=26\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "偏壓與 $r_{D1}$",
+        "steps": [
+          {
+            "note": "$R_1$ 的跨壓是輸入扣掉兩顆二極體的壓降（定電壓模型）。",
+            "math": [
+              "I_{D1}=\\frac{V_{in}-V_{D1,on}-V_{DZ}}{R_1}=\\frac{5-0.8-2.7}{100}=15\\,\\mathrm{mA}",
+              "r_{D1}=\\frac{V_T}{I_{D1}}=\\frac{26\\,\\mathrm{mV}}{15\\,\\mathrm{mA}}=1.73\\,\\Omega"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "把二極體換成電阻",
+        "steps": [
+          {
+            "note": "線調整率：輸入變動經 $R_1$ 與 $r_{D1}+r_{D2}$ 分壓。",
+            "math": [
+              "\\frac{v_{out}}{v_{in}}=\\frac{r_{D1}+r_{D2}}{r_{D1}+r_{D2}+R_1}=\\frac{6.73}{106.73}=0.0631"
+            ]
+          },
+          {
+            "note": "負載調整率：輸入固定，從輸出節點看進去的電阻。",
+            "math": [
+              "\\frac{v_{out}}{I_L}=(r_{D1}+r_{D2})\\parallel R_1=\\frac{6.73\\times100}{106.73}=6.31\\,\\Omega"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "線調整率 $0.0631$，負載調整率 $6.31\\,\\Omega$。",
+    "source": "第 1 頁 B 小訊號電阻、線調整率／負載調整率，C 3-33 齊納穩壓",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$V_{in}$ 標稱 $5\\,\\mathrm V$",
+        "rects": [
+          [
+            339,
+            99,
+            604,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$R_1=100\\,\\Omega$",
+        "rects": [
+          [
+            608,
+            99,
+            712,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$D_2$：崩潰 $2.7\\,\\mathrm V$、$r_d=5\\,\\Omega$",
+        "rects": [
+          [
+            111,
+            127,
+            628,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$D_1$：$V_{D,on}\\approx0.8\\,\\mathrm V$",
+        "rects": [
+          [
+            715,
+            127,
+            836,
+            155
+          ],
+          [
+            138,
+            156,
+            168,
+            183
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求線調整率與負載調整率",
+        "rects": [
+          [
+            281,
+            156,
+            466,
+            182
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The line regulation is $v_{out}/v_{in}=0.0631$ and the load regulation is $v_{out}/I_L=6.31\\,\\Omega$.",
+    "slide": "CH3 第 45–46 頁"
+  },
+  {
+    "title": "集極電流差十倍的基射極電壓差",
+    "given": [
+      "$Q_1$、$Q_2$ 相同且在主動區，所以 $I_S$ 相同。",
+      "要求 $I_{C1}=10\\,I_{C2}$，室溫取 $V_T=26\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "兩個集極電流相除",
+        "steps": [
+          {
+            "note": "兩顆相同，$I_S$ 消掉。",
+            "math": [
+              "\\frac{I_{C1}}{I_{C2}}=\\frac{I_S\\exp(V_1/V_T)}{I_S\\exp(V_2/V_T)}=\\exp\\frac{V_1-V_2}{V_T}=10"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "取對數",
+        "steps": [
+          {
+            "math": [
+              "V_1-V_2=V_T\\ln10",
+              "=26\\,\\mathrm{mV}\\times2.303=59.9\\,\\mathrm{mV}"
+            ]
+          }
+        ]
+      }
+    ],
+    "answer": "$V_1-V_2=V_T\\ln10\\approx59.9\\,\\mathrm{mV}$。",
+    "source": "第 2 頁 CH4 集極電流、$V_{BE}$ 差",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$Q_1$、$Q_2$ 相同",
+        "rects": [
+          [
+            302,
+            99,
+            494,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "都在主動區",
+        "rects": [
+          [
+            531,
+            99,
+            747,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$I_{C1}=10\\,I_{C2}$",
+        "rects": [
+          [
+            252,
+            127,
+            360,
+            157
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求 $V_1-V_2$",
+        "rects": [
+          [
+            749,
+            99,
+            836,
+            124
+          ],
+          [
+            111,
+            127,
+            178,
+            157
+          ]
+        ]
+      }
+    ],
+    "answer_en": "Since $I_{C1}/I_{C2}=\\exp[(V_1-V_2)/V_T]=10$, $V_1-V_2=V_T\\ln10\\approx60\\,\\mathrm{mV}$.",
+    "slide": "CH4 第 14 頁"
+  },
+  {
+    "title": "BJT 的四張特性曲線",
+    "given": [
+      "$I_S=5\\times10^{-17}\\,\\mathrm A$、$\\beta=100$，主動區、不計爾利效應。",
+      "取 $V_{BE}=700$、$750$、$800\\,\\mathrm{mV}$ 三點，$V_T=26\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "代入集極電流",
+        "steps": [
+          {
+            "note": "以 $V_{BE}=750\\,\\mathrm{mV}$ 為例，其他兩點做法相同。",
+            "math": [
+              "I_C=I_S\\exp\\frac{V_{BE}}{V_T}=5\\times10^{-17}\\exp\\frac{750}{26}=169\\,\\mathrm{\\mu A}",
+              "I_B=\\frac{I_C}{\\beta}=1.69\\,\\mathrm{\\mu A}"
+            ]
+          },
+          {
+            "note": "700 mV：$I_C=24.6\\,\\mathrm{\\mu A}$、$I_B=0.246\\,\\mathrm{\\mu A}$；800 mV：$I_C=1.153\\,\\mathrm{mA}$、$I_B=11.5\\,\\mathrm{\\mu A}$。"
+          }
+        ]
+      },
+      {
+        "label": "畫圖",
+        "steps": [
+          {
+            "note": "$I_C$–$V_{BE}$、$I_B$–$V_{BE}$ 是指數曲線；$I_C$–$V_{CE}$、$I_B$–$V_{CE}$ 在主動區是三條水平線，因為 $I_C$ 只看 $V_{BE}$。"
+          },
+          {
+            "note": "講義 (c)(d) 標的 0.025 µA、0.169 µA 依公式應為 0.246 µA、1.69 µA。"
+          }
+        ]
+      }
+    ],
+    "answer": "三點：$24.6\\,\\mathrm{\\mu A}$、$169\\,\\mathrm{\\mu A}$、$1.153\\,\\mathrm{mA}$（$I_B$ 為其 1/100）；對 $V_{BE}$ 是指數曲線，對 $V_{CE}$ 是水平線。",
+    "source": "第 2 頁 CH4 集極電流、三隻腳的電流",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$I_S=5\\times10^{-17}\\,\\mathrm A$",
+        "rects": [
+          [
+            304,
+            97,
+            453,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$\\beta=100$",
+        "rects": [
+          [
+            491,
+            99,
+            563,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "畫四張特性曲線",
+        "rects": [
+          [
+            571,
+            99,
+            836,
+            126
+          ],
+          [
+            111,
+            127,
+            406,
+            155
+          ]
+        ]
+      }
+    ],
+    "answer_en": "At $V_{BE}=700/750/800\\,\\mathrm{mV}$, $I_C=24.6\\,\\mathrm{\\mu A}/169\\,\\mathrm{\\mu A}/1.153\\,\\mathrm{mA}$ and $I_B=I_C/100$; versus $V_{CE}$ the curves are horizontal lines.",
+    "slide": "CH4 第 28–29 頁"
+  },
+  {
+    "title": "有無爾利效應時的基射極電壓",
+    "given": [
+      "$I_C=1\\,\\mathrm{mA}$、$V_{CE}=2\\,\\mathrm V$、$I_S=2\\times10^{-16}\\,\\mathrm A$。",
+      "分別取 $V_A=\\infty$ 與 $V_A=20\\,\\mathrm V$，$V_T=26\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "反解 $V_{BE}$",
+        "steps": [
+          {
+            "note": "含爾利效應的集極電流，修正因子移到右邊再取對數。",
+            "math": [
+              "I_C=I_S\\exp\\frac{V_{BE}}{V_T}\\left(1+\\frac{V_{CE}}{V_A}\\right)",
+              "V_{BE}=V_T\\ln\\left(\\frac{I_C}{I_S}\\cdot\\frac{1}{1+V_{CE}/V_A}\\right)"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "代入兩個 $V_A$",
+        "steps": [
+          {
+            "math": [
+              "V_A=\\infty:\\ V_{BE}=26\\,\\mathrm{mV}\\times\\ln\\frac{10^{-3}}{2\\times10^{-16}}=760\\,\\mathrm{mV}",
+              "V_A=20\\,\\mathrm V:\\ V_{BE}=26\\,\\mathrm{mV}\\times\\ln\\left(\\frac{10^{-3}}{2\\times10^{-16}}\\cdot\\frac{1}{1.1}\\right)=758\\,\\mathrm{mV}"
+            ]
+          },
+          {
+            "note": "兩者只差 $V_T\\ln1.1=2.5\\,\\mathrm{mV}$，算偏壓時可忽略爾利效應。"
+          }
+        ]
+      }
+    ],
+    "answer": "$V_A=\\infty$：$760\\,\\mathrm{mV}$；$V_A=20\\,\\mathrm V$：$758\\,\\mathrm{mV}$。",
+    "source": "第 2 頁 CH4 爾利效應",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "$I_C=1\\,\\mathrm{mA}$、$V_{CE}=2\\,\\mathrm V$",
+        "rects": [
+          [
+            515,
+            99,
+            712,
+            126
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$V_A=\\infty$ 或 $20\\,\\mathrm V$",
+        "rects": [
+          [
+            355,
+            127,
+            545,
+            157
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$I_S=2\\times10^{-16}\\,\\mathrm A$",
+        "rects": [
+          [
+            614,
+            125,
+            768,
+            157
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求所需的 $V_{BE}$",
+        "rects": [
+          [
+            717,
+            99,
+            836,
+            124
+          ],
+          [
+            111,
+            127,
+            338,
+            155
+          ]
+        ]
+      }
+    ],
+    "answer_en": "$V_{BE}=760\\,\\mathrm{mV}$ for $V_A=\\infty$ and $758\\,\\mathrm{mV}$ for $V_A=20\\,\\mathrm V$; the Early effect changes it by only $2.5\\,\\mathrm{mV}$.",
+    "slide": "CH4 第 44 頁"
+  },
+  {
+    "title": "含輸出電阻的小訊號模型",
+    "given": [
+      "$I_C=1\\,\\mathrm{mA}$、$\\beta=100$、$V_A=15\\,\\mathrm V$。",
+      "依小抄取 $V_T=26\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "三個參數",
+        "steps": [
+          {
+            "math": [
+              "g_m=\\frac{I_C}{V_T}=\\frac{1\\,\\mathrm{mA}}{26\\,\\mathrm{mV}}=\\frac{1}{26\\,\\Omega}=38.5\\,\\mathrm{mS}",
+              "r_\\pi=\\frac{\\beta}{g_m}=100\\times26\\,\\Omega=2.6\\,\\mathrm{k\\Omega}",
+              "r_o=\\frac{V_A}{I_C}=\\frac{15\\,\\mathrm V}{1\\,\\mathrm{mA}}=15\\,\\mathrm{k\\Omega}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "畫出模型",
+        "steps": [
+          {
+            "note": "補充：B–E 之間接 $r_\\pi$，C–E 之間接受控電流源 $g_mv_\\pi$ 並聯 $r_o$。本質增益 $g_mr_o=V_A/V_T\\approx577$。"
+          }
+        ]
+      }
+    ],
+    "answer": "$g_m=38.5\\,\\mathrm{mS}$、$r_\\pi=2.6\\,\\mathrm{k\\Omega}$、$r_o=15\\,\\mathrm{k\\Omega}$。",
+    "source": "第 2 頁 CH4 轉導、基極輸入電阻、爾利效應",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "偏壓 $I_C=1\\,\\mathrm{mA}$",
+        "rects": [
+          [
+            307,
+            99,
+            510,
+            124
+          ]
+        ]
+      },
+      {
+        "kind": "given",
+        "label": "$\\beta=100$、$V_A=15\\,\\mathrm V$",
+        "rects": [
+          [
+            791,
+            99,
+            836,
+            126
+          ],
+          [
+            111,
+            127,
+            275,
+            157
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求小訊號模型",
+        "rects": [
+          [
+            511,
+            99,
+            774,
+            124
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The small-signal model has $g_m=38.5\\,\\mathrm{mS}$, $r_\\pi=2.6\\,\\mathrm{k\\Omega}$, and $r_o=15\\,\\mathrm{k\\Omega}$.",
+    "slide": "CH4 第 47 頁"
+  },
+  {
+    "title": "保證軟飽和的集極電阻與電源",
+    "given": [
+      "射極接地，基極接 $V_{BE}$，集極經 $R_C$ 接 $V_{CC}$。",
+      "軟飽和判準：$V_{BC}\\le400\\,\\mathrm{mV}$。"
+    ],
+    "parts": [
+      {
+        "label": "由判準出發",
+        "steps": [
+          {
+            "math": [
+              "V_{BC}\\le400\\,\\mathrm{mV}",
+              "\\Leftrightarrow V_{BE}-V_{CE}\\le400\\,\\mathrm{mV}",
+              "\\Leftrightarrow V_{CE}\\ge V_{BE}-400\\,\\mathrm{mV}"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "代入 $V_{CE}$",
+        "steps": [
+          {
+            "note": "$V_{CE}=V_{CC}-I_CR_C$，$I_C=I_S\\exp(V_{BE}/V_T)$。",
+            "math": [
+              "V_{CC}-I_CR_C\\ge V_{BE}-400\\,\\mathrm{mV}",
+              "V_{CC}\\ge I_CR_C+(V_{BE}-400\\,\\mathrm{mV})"
+            ]
+          },
+          {
+            "note": "在 $R_C$–$V_{CC}$ 平面上是一條斜率 $I_C$、截距 $V_{BE}-400\\,\\mathrm{mV}$ 的直線，上方可接受。"
+          }
+        ]
+      }
+    ],
+    "answer": "$V_{CC}\\ge I_CR_C+(V_{BE}-400\\,\\mathrm{mV})$。",
+    "source": "第 2 頁 CH4 軟飽和、主動區條件、常數軟飽和邊界；C 4-16 軟飽和",
+    "annotations": [
+      {
+        "kind": "given",
+        "label": "軟飽和或主動區",
+        "rects": [
+          [
+            508,
+            99,
+            836,
+            124
+          ],
+          [
+            111,
+            127,
+            218,
+            155
+          ]
+        ]
+      },
+      {
+        "kind": "seek",
+        "label": "求 $R_C$ 與 $V_{CC}$ 的關係",
+        "rects": [
+          [
+            228,
+            99,
+            470,
+            126
+          ]
+        ]
+      }
+    ],
+    "answer_en": "The transistor stays in soft saturation or the active region if $V_{CC}\\ge I_CR_C+(V_{BE}-400\\,\\mathrm{mV})$.",
+    "slide": "CH4 第 52–53 頁"
   }
 ]

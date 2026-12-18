@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  電子學實作 期末考 A4 雙面小抄（範圍：CH6 MOS、CH8 運放、CH12 回授、Lab 3–6）
+  電子學實作 期末考 A4 雙面小抄（範圍：Lab 1–6；CH2／CH3 二極體、CH4 BJT、CH6 MOS、CH8 運放、CH12 回授）
   產出 PDF：npm run build-ec-pdfs（或只重印這份：
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --allow-file-access-from-files \
       --virtual-time-budget=5000 --print-to-pdf="src/content/notes/_references/電子學實作系列/電子學期末A4小抄.pdf" \
@@ -21,6 +21,11 @@
   每條公式附中文與英文名稱；第一面（A 符號、B 解題模板：四類題的步驟＋英文句型，取代原本的運放 ＋／−、Lab 6 與四種放大器表、C 講義例題電路卡（圖＋該題核心公式，取代看圖認電路表與英文關鍵詞）、E Lab 6、16 四種放大器、G 英文關鍵詞、H 動詞）。
   2026-12-15：以考生角度逐題試答後補缺口——運放模板拆成負回授／開迴路／正回授三種；卡片加綠底提醒（6-6 重算工作點、4-6 β 趨勢、
   8-4 的 G=5、12-37 讀圖、12-38 畫 Bode）；加 Lab 5 加法器／減法器電路圖，Lab 6 電路圖移到第二面；增益誤差註明 G=1+R1/R2；Lab 6 補 1/29 的推導起點。
+  2026-12-18（二）：CH2／CH3 公式表移到第二面（Lab 6 之後），第二面新增 Lab 2 分壓偏壓與 CE 放大器公式；拿掉第二面的 Lab 6 電路圖與兩塊基本概念（只留在筆記）。
+  第一面左欄改放和 §C 同樣大小的 Lab 1、Lab 2 電路卡（3-27／3-28、3-31、3-33、Lab 2 CE 放大器）。
+  2026-12-18：期末範圍改為 Lab 1–6 全部實驗。第一面左欄拿掉「解題模板」，改放 §B CH2／CH3 二極體與整流（Lab 1）公式表，
+  以及 Lab 1（3-27／3-28、3-31、3-33）與 Lab 2（4-16）的電路卡，由 build-ec-formulas.py 的 LAB12_CARDS 產生。
+  同日發現目前的 Chrome 版本印出來第二面三欄都會溢出（連改版前的原稿也會），table.fx 由 7.6pt 降到 7.3pt、隨耦器圖 14mm → 12.5mm 才放得下。
   2026-12-15（二）：依教授提示補基本概念，原內容全部保留——隨耦器／比較器圖、每個運放電路的用途、uA741 腳位，
   第二面加「基本概念」（CONCEPTS）；積分器／微分器依作者要求不放。空間不夠時先拿掉這次新增的次要列。
   2026-12-13：§F 改成「公式 → 要用到的常數」對照表（講義例題 4-5～4-11、6-6、8-3、8-4、12-37、12-38 與 Lab 6），原本的常數併進表格；拿掉期末用不到的 ε_si、n_i。
@@ -99,7 +104,7 @@
   .sym .op figcaption { letter-spacing: -.02em; margin: 0 -1mm 0 0; }
   table.id td:first-child, table.gl td:first-child { white-space: normal; }
   table.id, table.gl { font-size: 8.3pt; }
-  table.fx { font-size: 7.6pt; line-height: 1.18; }
+  table.fx { font-size: 7.3pt; line-height: 1.16; }
   table.fx td { padding: .25mm .6mm; }
   table.t16 { font-size: 7.3pt; line-height: 1.15; }
   table.ct { font-size: 6.9pt; }
@@ -113,7 +118,7 @@
   .cc ul { margin: 0; padding-left: 3mm; font-size: 7.8pt; line-height: 1.2; }
   .col .cc img { max-height: 19mm; }
   .cc .two svg { height: 19mm; }
-  .cc.opa .two svg { height: 14mm; }
+  .cc.opa .two svg { height: 12.5mm; }
   .cols .col .cc.lab6 img { max-height: 31mm; object-view-box: inset(1% 3.5% 1% 3.5%); }
   .cc .nt { margin: .3mm 0 0; padding: .2mm .8mm; font-size: 7.6pt; line-height: 1.2; background: var(--green-bg); border-left: 1.2pt solid var(--green); }
   .cc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm; font-size: 7.4pt; line-height: 1.2; text-align: center; }
@@ -155,40 +160,15 @@
     <p class="muted">畫實驗電路：先畫運放三角形、標 ＋／−，再接回授電阻（輸出→哪一端），最後接輸入、接地、電源。</p>
   </section>
 
-<!-- TEMPLATES:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->
+<!-- LAB12:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->
   <section>
-    <h2><span class="n">B</span>解題模板：步驟＋英文句型（部分給分，每步都寫）</h2>
-    <h3>① BJT 偏壓／小訊號（4-5、4-7、4-10、4-11、Lab 6）</h3>
-    <ol class="tp">
-      <li>假設主動區 <i>Assume $Q_1$ operates in the active region.</i></li>
-      <li>$I_C=I_Se^{V_{BE}/V_T}$、$I_B=\frac{I_C}{\beta}$ <i>The collector current is $I_C=I_S\exp(V_{BE}/V_T)=\dots$</i></li>
-      <li>$V_X=V_{CC}-I_CR_C$，驗 $V_X\ge V_{BE}$；不成立 → 飽和 <i>Since $V_{BC}\le0$, the assumption is valid.</i> <i>$Q_1$ is in saturation.</i></li>
-      <li>$g_m=\frac{I_C}{V_T}$、$r_\pi=\frac{\beta}{g_m}$、$A_V=-g_mR_C$ <i>The small-signal gain is $A_V=-g_mR_C=\dots$</i></li>
-    </ol>
-    <h3>② MOS（6-6、Lab 3）</h3>
-    <ol class="tp">
-      <li>假設飽和 <i>Assume $M_1$ operates in saturation.</i></li>
-      <li>平方律求 $I_D$ <i>$I_D=\frac12\mu_nC_{ox}\frac WL(V_{GS}-V_{TH})^2=\dots$</i></li>
-      <li>$V_{DS}=V_{DD}-I_DR_D$，驗 $V_{DS}\ge V_{GS}-V_{TH}$；不成立 → 三極管區重算 <i>Since $V_{GD}\lt V_{TH}$, $M_1$ is indeed in saturation.</i> <i>$M_1$ is in the triode region; recompute $I_D$.</i></li>
-      <li>$g_m=\frac{2I_D}{V_{ov}}$ <i>The drain voltage changes by $\Delta V_D\approx-g_mR_D\,\Delta V_G=\dots$</i></li>
-    </ol>
-    <h3>③ 運放（8-3、8-4、Lab 4、Lab 5）</h3>
-    <ol class="tp">
-      <li>先看回授接哪端：<br /><b>接 −（負回授）</b>：沒飽和 → $v_+\approx v_-$，寫 KCL<br /><b>沒回授（比較器）</b>：$v_+\gt v_-$ → $+V_{sat}$，反之 $-V_{sat}$<br /><b>接 ＋（正回授）</b>：$V_{out}$ 分別代 $\pm V_{sat}$，用 $v_+=v_-$ 各解一個翻轉門檻；輸入沒超過門檻就不翻 <i>With negative feedback, $v_-\approx v_+$ (virtual short).</i> <i>Open loop: the output saturates at $\pm V_{sat}$.</i> <i>With positive feedback, the output switches when $v_+=v_-$.</i></li>
-      <li>在 − 端寫 KCL <i>Applying KCL at node $X$: $\frac{V_{in}-V_X}{R_2}=\frac{V_X-V_{out}}{R_1}$.</i></li>
-      <li>解出增益 <i>Hence $A_v=-\frac{R_1}{R_2}$ (or $1+\frac{R_1}{R_2}$).</i></li>
-      <li>檢查擺幅／有限 $A_0$ <i>Since $\lvert V_{out}\rvert\gt V_{sat}$, the output is clipped.</i> <i>The gain error is $\left(1+\frac{R_1}{R_2}\right)\frac{1}{A_0}$.</i></li>
-    </ol>
-    <h3>④ 回授與振盪（12-37、12-38、Lab 6）</h3>
-    <ol class="tp">
-      <li>找 $A_1$、$K$ <i>The feedback factor is $K=\dots$, so the loop gain is $KA_1=\dots$</i></li>
-      <li>閉迴路 <i>The closed-loop gain is $H=\frac{A_1}{1+KA_1}\approx\frac1K$.</i></li>
-      <li>找 $\omega_{PX}$（$\angle KH=-180°$）看 $\lvert KH\rvert$ <i>At $\omega_{PX}$, $\lvert KH\rvert\gt1$, so the system oscillates.</i> <i>$\lvert KH\rvert\lt1$, so it is stable.</i></li>
-      <li>振盪器 <i>The circuit satisfies the Barkhausen criterion, $\lvert A\beta\rvert\ge1$ and $\angle A\beta=360°$, and oscillates at $f_0=\frac{1}{2\pi RC\sqrt6}$.</i></li>
-    </ol>
-    <p class="muted">收尾一律 <i>Therefore, … = (數值＋單位).</i>　近似要說 <i>assuming $\lambda=0$ / $A_0\to\infty$.</i></p>
+    <h2><span class="n">B</span>期中前實驗電路（Lab 1、Lab 2）→ 核心公式</h2>
+    <figure class="cc"><figcaption>3-27／3-28 半波整流（Lab 1 實驗三）</figcaption><p class="en"><b>half-wave rectifier</b>…minimum <b>filter capacitor</b>, <b>ripple</b> below 0.1 V｜<b>peak diode current</b></p><img src="../../public/note-images/ec-week2-ch3/27-maximum-diode-current.png" alt="3-27／3-28 半波整流（Lab 1 實驗三）"><ul><li><b>半波整流漣波</b> $V_p=\frac{V_{pp}}{2}$，$I_L\approx\frac{V_p-V_{D,on}}{R_L}$，$V_R\approx\frac{I_L}{C_1f_{in}}$</li><li><b>二極體峰值電流</b> $I_p\approx I_L\left(1+2\pi\sqrt{\frac{2V_p}{V_R}}\right)$</li></ul><p class="nt">峰對峰 $9$ V → $V_p=4.5$ V；$C_1\approx\frac{I_L}{V_Rf_{in}}$</p></figure>
+    <figure class="cc"><figcaption>3-31 全波橋式（Lab 1 實驗四）</figcaption><p class="en"><b>Design a full-wave rectifier</b>: 2 W, 3.6 V, ripple 0.2 V</p><img src="../../public/note-images/ec-week2-ch3/31-complete-full-wave-rectifier.png" alt="3-31 全波橋式（Lab 1 實驗四）"><ul><li><b>全波橋式整流</b> $V_{in,p}=V_{out}+2V_{D,on}$，$V_R\approx\frac{I_L}{2C_1f_{in}}$，$I_L=\frac{P}{V_{out}}$</li></ul><p class="nt">導通路徑串兩顆：$V_p=3.6+2(0.8)=5.2$ V；漣波分母多一個 2</p></figure>
+    <figure class="cc"><figcaption>3-33 齊納穩壓（Lab 1 實驗四）</figcaption><p class="en"><b>line</b> and <b>load regulation</b>; reverse breakdown 2.7 V, $r_d=5\,\Omega$</p><img src="../../public/note-images/ec-week2-ch3/35-line-vs-load-regulation.png" alt="3-33 齊納穩壓（Lab 1 實驗四）"><ul><li><b>小訊號電阻</b> $r_d=\frac{V_T}{I_D}$，$\Delta I_D=\frac{\Delta V_D}{r_d}$</li><li><b>線調整率／負載調整率</b> $\frac{v_{out}}{v_{in}}=\frac{r_{d1}+r_{d2}}{r_{d1}+r_{d2}+R_1}$，$\frac{v_{out}}{I_L}=(r_{d1}+r_{d2})\parallel R_1$</li></ul><p class="nt">先 $I_{D1}=\frac{V_{in}-V_{D,on}-V_{DZ}}{R_1}$ → $r_{d1}=\frac{V_T}{I_{D1}}$，二極體換成電阻再分壓</p></figure>
+    <figure class="cc"><figcaption>Lab 2 CE 放大器（分壓偏壓＋旁路電容）</figcaption><p class="en"><b>voltage-divider bias</b>｜<b>common-emitter amplifier</b>; remove the <b>bypass capacitor</b> $C_3$</p><img src="../../public/note-images/ec-week6-lab2/11-ce-amplifier-circuit-rc1-re1-c1-c2-c3.png" alt="Lab 2 CE 放大器（分壓偏壓＋旁路電容）"><ul><li><b>射極退化增益</b> $A_v=-\frac{R_C\parallel R_L}{1/g_m+R_E}$</li><li><b>旁路電容增益</b> $R_E$被短路：$A_v=-g_m(R_C\parallel R_L)$</li></ul><p class="nt">先直流（電容開路）求 $I_C$ → $g_m$，再交流（電容短路）求 $A_v$；拿掉 $C_3$ 增益大降</p></figure>
   </section>
-<!-- TEMPLATES:END -->
+<!-- LAB12:END -->
 
   </div>
 
@@ -225,18 +205,18 @@
 <!-- FORMULAS:BEGIN（由 build-ec-formulas.py 產生，不要手改） -->
   <div class="col">
   <section>
-    <h2>CH4 BJT（Lab 6 的放大器）</h2>
+    <h2>CH4 BJT（Lab 2、Lab 6 的放大器）</h2>
     <table class="fx">
-      <tr><td><b>集極電流</b> <i>collector current</i><span class="ex">4-5、4-6、4-7、4-10</span><br>$I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$，$I_S=\frac{A_EqD_nn_i^2}{N_BW_B}$</td></tr>
-      <tr><td><b>三隻腳的電流</b> <i>base / emitter current</i><span class="ex">4-6、4-7</span><br>$I_B=\frac{I_C}{\beta}$，$I_E=\frac{\beta+1}{\beta}I_C$，$I_C=\alpha I_E$，$\alpha=\frac{\beta}{\beta+1}$</td></tr>
-      <tr><td><b>$V_{BE}$ 差</b> <i>$V_{BE}$ difference</i><br>$\Delta V_{BE}=V_T\ln10\approx60\text{ mV}$（$I_C\times10$）；$V_T\ln\frac{A_{E1}}{A_{E2}}$（面積比）</td></tr>
+      <tr><td><b>集極電流</b> <i>collector current</i><span class="ex">4-3～4-8、4-10</span><br>$I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$，$I_S=\frac{A_EqD_nn_i^2}{N_BW_B}$</td></tr>
+      <tr><td><b>三隻腳的電流</b> <i>base / emitter current</i><span class="ex">4-6～4-8、Lab 2</span><br>$I_B=\frac{I_C}{\beta}$，$I_E=\frac{\beta+1}{\beta}I_C$，$I_C=\alpha I_E$，$\alpha=\frac{\beta}{\beta+1}$</td></tr>
+      <tr><td><b>$V_{BE}$ 差</b> <i>$V_{BE}$ difference</i><span class="ex">4-3</span><br>$\Delta V_{BE}=V_T\ln10\approx60\text{ mV}$（$I_C\times10$）；$V_T\ln\frac{A_{E1}}{A_{E2}}$（面積比）</td></tr>
       <tr><td><b>主動區條件／$R_C$ 上限</b> <i>active region; max $R_C$</i><span class="ex">4-5、4-7、4-11</span><br>$V_X=V_{CC}-I_CR_C\ge V_{BE}$，$R_{C,max}=\frac{V_{CC}-V_{BE}}{I_C}$</td></tr>
-      <tr><td><b>軟飽和／深飽和</b> <i>soft / deep saturation</i><br>$V_{BC}\le0.4\text{ V}\Leftrightarrow V_{CC}\ge I_CR_C+V_{BE}-0.4$；$V_{CE,sat}\approx0.2\text{ V}$</td></tr>
+      <tr><td><b>軟飽和／深飽和</b> <i>soft / deep saturation</i><span class="ex">4-16</span><br>$V_{BC}\le0.4\text{ V}\Leftrightarrow V_{CC}\ge I_CR_C+V_{BE}-0.4$；$V_{CE,sat}\approx0.2\text{ V}$</td></tr>
       <tr><td><b>飽和區的 $\beta$</b> <i>forced beta</i><br>$\beta_{forced}=\frac{I_C}{I_B}\lt\beta$</td></tr>
-      <tr><td><b>轉導</b> <i>transconductance</i><span class="ex">4-10、4-11</span><br>$g_m=\frac{I_C}{V_T}$（$\text{S}$）；$i_c=g_mv_{be}$</td></tr>
-      <tr><td><b>基極輸入電阻／射極電阻</b> <i>input resistance $r_\pi$; $r_e$</i><span class="ex">4-10、Lab 6</span><br>$r_\pi=\frac{\beta}{g_m}=\frac{V_T}{I_B}$；$r_e=\frac{1}{g_m}$</td></tr>
-      <tr><td><b>爾利效應</b> <i>Early effect</i><br>$I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right)$，$r_o=\frac{V_A}{I_C}$，$g_mr_o=\frac{V_A}{V_T}$</td></tr>
-      <tr><td><b>共射極電壓增益</b> <i>CE voltage gain</i><span class="ex">4-11、Lab 6</span><br>$A_V=-g_m(R_C\parallel r_o\parallel R_L)$；忽略$r_o$：$-g_mR_C$</td></tr>
+      <tr><td><b>轉導</b> <i>transconductance</i><span class="ex">4-10、4-11、4-14</span><br>$g_m=\frac{I_C}{V_T}$（$\text{S}$）；$i_c=g_mv_{be}$</td></tr>
+      <tr><td><b>基極輸入電阻／射極電阻</b> <i>input resistance $r_\pi$; $r_e$</i><span class="ex">4-10、4-14、Lab 6</span><br>$r_\pi=\frac{\beta}{g_m}=\frac{V_T}{I_B}$；$r_e=\frac{1}{g_m}$</td></tr>
+      <tr><td><b>爾利效應</b> <i>Early effect</i><span class="ex">4-13、4-14</span><br>$I_C=I_Se^{V_{BE}/V_T}\left(1+\frac{V_{CE}}{V_A}\right)$，$r_o=\frac{V_A}{I_C}$，$g_mr_o=\frac{V_A}{V_T}$</td></tr>
+      <tr><td><b>共射極電壓增益</b> <i>CE voltage gain</i><span class="ex">4-11、Lab 2／6</span><br>$A_V=-g_m(R_C\parallel r_o\parallel R_L)$；忽略$r_o$：$-g_mR_C$</td></tr>
       <tr><td><b>PNP 電流</b> <i>PNP current</i><br>$I_C=I_S\exp\!\left(\frac{V_{EB}}{V_T}\right)\left(1+\frac{V_{EC}}{V_A}\right)$</td></tr>
     </table>
   </section>
@@ -302,12 +282,19 @@
       <tr><td><b>三級 RC 階梯（推導 1/29）</b> <i>RC-ladder transfer function</i><span class="ex">Lab 6</span><br>$\beta=\frac{1}{1+6a+5a^2+a^3}$，$a=\frac{1}{j\omega RC}$；虛部$=0\Rightarrow(\omega RC)^2=\frac16$，實部$=1-5\times6=-29$</td></tr>
       <tr><td><b>時間差換相位</b> <i>phase from time delay</i><span class="ex">Lab 6</span><br>$\Delta\phi=\frac{\Delta T}{T}\times360°$</td></tr>
     </table>
-    <table class="fx"><tr><td><b>振幅不會無限變大</b> <i>amplitude limiting</i><br>$\lvert A\beta\rvert\gt1$ 起振；振幅變大後電晶體進入非線性，增益下降到 $\lvert A\beta\rvert=1$ 就穩住</td></tr></table>
-    <figure class="cc lab6"><figcaption>Lab 6 電路：CE（180°）＋三級 RC（180°）</figcaption><img src="../../public/note-images/ec-week13-handout/lab6-schematic.png" alt="Lab 6 相移振盪器"></figure>
   </section>
   <section>
-    <h2>基本概念（回授、偏壓、電容）</h2>
-    <table class="fx"><tr><td><b>負回授與正回授</b> <i>negative / positive feedback</i><br>負：增益變小，換來穩定、失真小、頻寬大（放大器）；正：同相、加強輸入（振盪器、遲滯比較器）</td></tr><tr><td><b>偏壓的目的</b> <i>biasing</i><br>直流把工作點定在放大區；偏錯 → 削平、不起振</td></tr><tr><td><b>耦合電容與旁路電容</b> <i>coupling / bypass capacitor</i><br>耦合：隔直流、通交流，不動到偏壓；旁路：並在 $R_E$ 上，交流視為短路 → 增益變大</td></tr></table>
+    <h2>CH2／CH3 二極體與整流（Lab 1）</h2>
+    <table class="fx">
+      <tr><td><b>指數模型</b> <i>exponential model</i><span class="ex">2-19、2-21、Lab 1</span><br>$I_D=I_S\exp\!\left(\frac{V_D}{V_T}\right)$，$V_D=V_T\ln\frac{I_D}{I_S}$；電流$\times10 \Rightarrow V_D+V_T\ln10\approx60\text{ mV}$</td></tr>
+      <tr><td><b>定電壓模型</b> <i>constant-voltage model</i><span class="ex">2-21、Lab 1</span><br>$V_D=V_{D,on}$，$I_X=\frac{V_X-V_{D,on}}{R_1}$</td></tr>
+      <tr><td><b>小訊號電阻</b> <i>small-signal resistance</i><span class="ex">3-18、3-33</span><br>$r_d=\frac{V_T}{I_D}$，$\Delta I_D=\frac{\Delta V_D}{r_d}$</td></tr>
+      <tr><td><b>半波整流漣波</b> <i>half-wave ripple</i><span class="ex">3-27、Lab 1</span><br>$V_p=\frac{V_{pp}}{2}$，$I_L\approx\frac{V_p-V_{D,on}}{R_L}$，$V_R\approx\frac{I_L}{C_1f_{in}}$</td></tr>
+      <tr><td><b>二極體峰值電流</b> <i>peak diode current</i><span class="ex">3-28</span><br>$I_p\approx I_L\left(1+2\pi\sqrt{\frac{2V_p}{V_R}}\right)$</td></tr>
+      <tr><td><b>全波橋式整流</b> <i>full-wave (bridge) rectifier</i><span class="ex">3-31、Lab 1</span><br>$V_{in,p}=V_{out}+2V_{D,on}$，$V_R\approx\frac{I_L}{2C_1f_{in}}$，$I_L=\frac{P}{V_{out}}$</td></tr>
+      <tr><td><b>整流效率</b> <i>rectifier efficiency</i><span class="ex">Lab 1</span><br>$\eta=\frac{V_{avg}^2}{V_{rms}^2}$；半波$\frac{V_p}{\pi}$、$\frac{V_p}{2}$（$40.5\%$）；全波$\frac{2V_p}{\pi}$、$\frac{V_p}{\sqrt2}$（$81.1\%$）</td></tr>
+      <tr><td><b>線調整率／負載調整率</b> <i>line / load regulation</i><span class="ex">3-33、Lab 1</span><br>$\frac{v_{out}}{v_{in}}=\frac{r_{d1}+r_{d2}}{r_{d1}+r_{d2}+R_1}$，$\frac{v_{out}}{I_L}=(r_{d1}+r_{d2})\parallel R_1$</td></tr>
+    </table>
   </section>
   </div>
   <div class="col">
@@ -331,12 +318,20 @@
     </table>
   </section>
   <section>
-    <h2>常數</h2>
-    <table class="fx ct"><tr><th>常數</th><th>值／公式</th><th>用在</th></tr><tr><td><b>熱電壓</b> <i>thermal voltage</i></td><td>$V_T=\frac{kT}{q}\approx26\text{ mV}$，$T=300\text{ K}$</td><td>$I_C$、$g_m$、$r_\pi$</td></tr><tr><td><b>波茲曼常數</b> <i>Boltzmann constant</i></td><td>$k=1.38\times10^{-23}\text{ J/K}$</td><td>$V_T$</td></tr><tr><td><b>電子電荷</b> <i>electron charge</i></td><td>$q=1.6\times10^{-19}\text{ C}$</td><td>$V_T$</td></tr><tr><td><b>電流十倍的 $V_{BE}$ 差</b> <i>per decade</i></td><td>$V_T\ln10=60\text{ mV}$</td><td>$\Delta V_{BE}$</td></tr><tr><td><b>氧化層介電常數</b> <i>oxide permittivity</i></td><td>$\varepsilon_{ox}=3.45\times10^{-13}\text{ F/cm}$</td><td>$C_{ox}$</td></tr><tr><td><b>軟飽和邊界</b> <i>soft-saturation limit</i></td><td>$V_{BC}\le400\text{ mV}$</td><td>主動區判斷</td></tr><tr><td><b>uA741 開路增益</b> <i>open-loop gain</i></td><td>$A_0=2\times10^5$</td><td>增益誤差</td></tr><tr><td><b>uA741 增益頻寬積</b> <i>GBW</i></td><td>$\approx1\text{ MHz}$</td><td>$f_{-3\text{dB}}$</td></tr><tr><td><b>uA741 迴轉率</b> <i>slew rate</i></td><td>$0.5\text{ V/}\mu\text{s}$</td><td>大訊號失真</td></tr><tr><td><b>uA741 輸出擺幅</b> <i>output swing</i></td><td>$\pm15\text{ V}$供電$\approx\pm14\text{ V}$</td><td>削平</td></tr><tr><td><b>相移振盪器常數</b> <i>phase-shift constants</i></td><td>$\sqrt6=2.449$，$\beta=-\frac{1}{29}$</td><td>Lab 6</td></tr></table>
+    <h2>Lab 2 分壓偏壓與 CE 放大器</h2>
+    <table class="fx">
+      <tr><td><b>分壓偏壓（戴維寧等效）</b> <i>voltage-divider bias</i><br>$V_{TH}=V_{CC}\frac{R_2}{R_1+R_2}$，$R_{TH}=R_1\parallel R_2$</td></tr>
+      <tr><td><b>射極電流</b> <i>emitter current</i><br>$I_E=\frac{V_{TH}-V_{BE}}{R_E+R_{TH}/(\beta+1)}\approx\frac{V_{TH}-V_{BE}}{R_E}$（不依賴$\beta$）</td></tr>
+      <tr><td><b>直流負載線／Q 點</b> <i>DC load line; Q-point</i><br>$V_{CE}=V_{CC}-I_C(R_C+R_E)$，$I_{C,sat}=\frac{V_{CC}}{R_C+R_E}$；理想$Q$點$V_{CE}=\frac{V_{CC}}{2}$</td></tr>
+      <tr><td><b>射極退化增益</b> <i>CE with emitter degeneration</i><br>$A_v=-\frac{R_C\parallel R_L}{1/g_m+R_E}$</td></tr>
+      <tr><td><b>旁路電容增益</b> <i>bypassed $R_E$</i><br>$R_E$被短路：$A_v=-g_m(R_C\parallel R_L)$</td></tr>
+      <tr><td><b>輸入阻抗與訊號源分壓</b> <i>input impedance</i><br>$R_{in}=R_1\parallel R_2\parallel r_\pi$（有旁路）；整體$A_v\frac{R_{in}}{R_{in}+R_S}$</td></tr>
+      <tr><td><b>容抗</b> <i>capacitive reactance</i><br>$X_C=\frac{1}{2\pi fC}$；旁路要$X_C\ll\frac{1}{g_m}+R_E$，耦合要$X_C\ll R_{in}$</td></tr>
+    </table>
   </section>
   <section>
-    <h2>基本概念（運放、振盪、工作區）</h2>
-    <table class="fx"><tr><td><b>理想運放</b> <i>ideal op amp</i><br>$A_0=\infty$ → 負回授且輸出沒飽和時 $v_+\approx v_-$；$R_{in}=\infty$ → $i_\pm=0$，KCL 不計流入運放的電流；$R_{out}=0$ → 輸出不受負載影響；頻寬 $=\infty$；共模增益 $=0$</td></tr><tr><td><b>訊號進哪一端</b> <i>noninverting / inverting input</i><br>進 ＋ → 同相（in phase）；進 − → 反相 $180°$</td></tr><tr><td><b>虛接地</b> <i>virtual ground</i><br>負回授且 ＋ 端接地 → $v_-\approx0$，但沒有真的接到地</td></tr><tr><td><b>增益看位置、不看編號</b> <i>feedback / input resistor</i><br>反相 $=-\frac{R_{\text{回授}}}{R_{\text{輸入}}}$，非反相 $=1+\frac{R_{\text{回授}}}{R_{\text{接地}}}$；Lab 4 講義的 $R_1$、$R_2$ 和 Razavi 相反</td></tr><tr><td><b>輸入阻抗比較</b> <i>input impedance</i><br>非反相：極高，不拉低訊號源；反相：＝輸入電阻</td></tr><tr><td><b>混音用反相加法器</b> <i>audio mixing</i><br>− 端是虛接地，各路互不干擾，權重 $\frac{R_f}{R_k}$ 各自調</td></tr></table>
+    <h2>常數</h2>
+    <table class="fx ct"><tr><th>常數</th><th>值／公式</th><th>用在</th></tr><tr><td><b>熱電壓</b> <i>thermal voltage</i></td><td>$V_T=\frac{kT}{q}\approx26\text{ mV}$，$T=300\text{ K}$</td><td>$I_C$、$g_m$、$r_\pi$</td></tr><tr><td><b>波茲曼常數</b> <i>Boltzmann constant</i></td><td>$k=1.38\times10^{-23}\text{ J/K}$</td><td>$V_T$</td></tr><tr><td><b>電子電荷</b> <i>electron charge</i></td><td>$q=1.6\times10^{-19}\text{ C}$</td><td>$V_T$</td></tr><tr><td><b>電流十倍的 $V_{BE}$ 差</b> <i>per decade</i></td><td>$V_T\ln10=60\text{ mV}$</td><td>$\Delta V_{BE}$</td></tr><tr><td><b>氧化層介電常數</b> <i>oxide permittivity</i></td><td>$\varepsilon_{ox}=3.45\times10^{-13}\text{ F/cm}$</td><td>$C_{ox}$</td></tr><tr><td><b>軟飽和邊界</b> <i>soft-saturation limit</i></td><td>$V_{BC}\le400\text{ mV}$</td><td>主動區判斷</td></tr><tr><td><b>uA741 開路增益</b> <i>open-loop gain</i></td><td>$A_0=2\times10^5$</td><td>增益誤差</td></tr><tr><td><b>uA741 增益頻寬積</b> <i>GBW</i></td><td>$\approx1\text{ MHz}$</td><td>$f_{-3\text{dB}}$</td></tr><tr><td><b>uA741 迴轉率</b> <i>slew rate</i></td><td>$0.5\text{ V/}\mu\text{s}$</td><td>大訊號失真</td></tr><tr><td><b>uA741 輸出擺幅</b> <i>output swing</i></td><td>$\pm15\text{ V}$供電$\approx\pm14\text{ V}$</td><td>削平</td></tr><tr><td><b>相移振盪器常數</b> <i>phase-shift constants</i></td><td>$\sqrt6=2.449$，$\beta=-\frac{1}{29}$</td><td>Lab 6</td></tr></table>
   </section>
   </div>
 <!-- FORMULAS:END -->
