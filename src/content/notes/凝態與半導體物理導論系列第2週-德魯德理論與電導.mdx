@@ -1,0 +1,197 @@
+---
+title: "凝態與半導體物理導論第 2 週：德魯德理論與電導"
+description: "把金屬裡的電子當成會碰撞的古典氣體，推出歐姆定律、霍爾係數、交流電導與熱導率，並用銅的數字檢查哪些結果對、哪些差了上百倍。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 第 2 週：德魯德理論與電導
+
+> 上課日：2027-02-23（二）。老師指定章節：[Kittel](/notes/introduction-to-solid-state-physics) CH6；[Ashcroft & Mermin](/notes/solid-state-physics-ashcroft-mermin) CH1。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這一週要回答的問題**：為什麼電流正比於電壓？只用古典力學加上「電子會碰撞」，能把金屬解釋到什麼程度？
+
+## 前提盤點
+
+| 概念 | 一句話定義 |
+| --- | --- |
+| 電場 $\boldsymbol{\mathcal E}$ | 每單位電荷所受的力；用花體是為了和能量 $E$ 區分 |
+| 電流密度 $\mathbf J$ | 每秒通過單位面積的電荷 |
+| 載子密度 $n$ | 單位體積內可移動的電子數 |
+| 弛豫時間（relaxation time）$\tau$ | 電子平均多久碰撞一次 |
+| 熱速度 | 電子因溫度而有的隨機速度，古典值由 $\frac{1}{2}mv^2=\frac{3}{2}kT$ 決定 |
+
+## 數學對應
+
+| 物理 | 數學 |
+| --- | --- |
+| 碰撞事件 | 發生率為 $\frac{1}{\tau}$ 的卜瓦松過程（Poisson process） |
+| 電子的平均動量 | 帶阻尼項的一階線性常微分方程 |
+| 直流電導 | 該方程式的穩態解 |
+| 交流電導 | 同一方程式對弦波輸入的頻率響應 |
+| 磁場中的電導 | 純量 $\sigma$ 變成矩陣 |
+
+## 德魯德的四個假設
+
+| 假設 | 內容 | 後來的評價 |
+| --- | --- | --- |
+| 獨立電子 | 電子之間不互相作用 | 意外地好 |
+| 自由電子 | 兩次碰撞之間不受離子影響 | 要改成能帶（第 9–10 週） |
+| 碰撞 | 每單位時間的碰撞機率是 $\frac{1}{\tau}$，與過去無關 | 保留，但碰撞對象不是離子 |
+| 熱平衡 | 碰撞後方向隨機，速度由當地溫度決定 | 要改成費米–狄拉克分佈（第 3 週） |
+
+## 從碰撞機率推出運動方程式
+
+令 $\mathbf p(t)$ 為每顆電子的平均動量。在極短的 $dt$ 內，有 $\frac{dt}{\tau}$ 的比例發生碰撞，碰撞後平均動量歸零；其餘 $1-\frac{dt}{\tau}$ 受力 $\mathbf F$ 加速：
+
+$$
+\begin{aligned}
+\mathbf p(t+dt) &= \left(1-\frac{dt}{\tau}\right)\left[\mathbf p(t)+\mathbf F\,dt\right]+O(dt^2)\\
+\frac{\mathbf p(t+dt)-\mathbf p(t)}{dt} &= \mathbf F-\frac{\mathbf p(t)}{\tau}+O(dt)\\
+\Rightarrow\quad \frac{d\mathbf p}{dt} &= \mathbf F-\frac{\mathbf p}{\tau}
+\end{aligned}
+$$
+
+碰撞的隨機性平均之後，就是一個阻尼項。沒有外力時 $\mathbf p(t)=\mathbf p(0)\,e^{-t/\tau}$，所以 $\tau$ 稱為弛豫時間。
+
+## 直流電導：歐姆定律
+
+電子帶電 $-e$，受力 $\mathbf F=-e\boldsymbol{\mathcal E}$。穩態時 $\frac{d\mathbf p}{dt}=0$：
+
+$$
+\begin{aligned}
+\mathbf p &= -e\tau\boldsymbol{\mathcal E}\quad\Rightarrow\quad \mathbf v_d = -\frac{e\tau}{m}\boldsymbol{\mathcal E}\\
+\mathbf J &= -ne\mathbf v_d = \frac{ne^2\tau}{m}\boldsymbol{\mathcal E}\equiv\sigma\boldsymbol{\mathcal E}
+\end{aligned}
+$$
+
+$\sigma$ 是電導率（conductivity），$\rho=\frac{1}{\sigma}$ 是電阻率（resistivity）。速度與電場的比例 $\mu=\frac{e\tau}{m}$ 是遷移率（mobility），所以 $\sigma=ne\mu$。電子學裡的 $\sigma=q(\mu_nn+\mu_pp)$ 就是這條式子加上電洞。
+
+從材料的電導率推出電阻，只差幾何：長 $L$、截面積 $A$ 的導線有 $V=\mathcal EL$、$I=JA$，所以
+
+$$
+R = \frac{V}{I} = \frac{\mathcal EL}{\sigma\mathcal EA} = \frac{\rho L}{A}
+$$
+
+### 銅的數字
+
+銅的 $n=8.47\times10^{28}\ \text{m}^{-3}$、$\rho=1.7\times10^{-8}\ \Omega\cdot\text{m}$：
+
+$$
+\tau = \frac{m}{ne^2\rho} \approx 2.5\times10^{-14}\ \text{s}
+$$
+
+| 量 | 算式 | 值 |
+| --- | --- | --- |
+| 古典熱速度（300 K） | $\sqrt{\frac{3kT}{m}}$ | $1.17\times10^5\ \text{m/s}$ |
+| 漂移速度（$J=10^6\ \text{A/m}^2$） | $\frac{J}{ne}$ | $7.4\times10^{-5}\ \text{m/s}$ |
+| 古典平均自由徑 | 熱速度 $\times\,\tau$ | 約 $2.9\ \text{nm}$ |
+
+**漂移速度比熱速度小九個數量級**。電流是大量電子的隨機運動上，疊加一個極小的平均偏移。開燈會立刻亮，是因為電場以接近光速建立，而不是電子跑得快。
+
+## 霍爾效應
+
+加上磁場 $\mathbf B=B\hat z$，運動方程式變成 $\frac{d\mathbf p}{dt}=-e(\boldsymbol{\mathcal E}+\mathbf v\times\mathbf B)-\frac{\mathbf p}{\tau}$。令 $\omega_c=\frac{eB}{m}$，穩態的兩個分量是：
+
+$$
+\begin{aligned}
+\sigma_0\mathcal E_x &= J_x+\omega_c\tau\,J_y\\
+\sigma_0\mathcal E_y &= -\omega_c\tau\,J_x+J_y
+\end{aligned}
+$$
+
+樣品側邊沒有出口，所以 $J_y=0$：
+
+$$
+\begin{aligned}
+\mathcal E_y &= -\frac{\omega_c\tau}{\sigma_0}J_x = -\frac{B}{ne}J_x\\
+R_H &\equiv \frac{\mathcal E_y}{J_xB} = -\frac{1}{ne}
+\end{aligned}
+$$
+
+$\tau$ 完全消去，因此霍爾係數（Hall coefficient）是少數能直接量出 $n$ 的實驗。銅的預測值是 $\lvert R_H\rvert=7.4\times10^{-11}\ \text{m}^3/\text{C}$。第一式在 $J_y=0$ 時還說明 $\rho_{xx}$ 不隨磁場改變，也就是德魯德模型沒有磁阻。
+
+鋁、鈹等金屬在某些條件下的 $R_H$ 是**正的**，德魯德模型無法解釋。答案是電洞，見[補充：半經典動力學與有效質量](/notes/凝態與半導體物理導論系列補充-半經典動力學與有效質量)。
+
+## 交流電導與電漿頻率
+
+電場為 $\boldsymbol{\mathcal E}(t)=\operatorname{Re}\left[\boldsymbol{\mathcal E}_0e^{-i\omega t}\right]$ 時，代入同頻率的解：
+
+$$
+\begin{aligned}
+-i\omega\mathbf p &= -e\boldsymbol{\mathcal E}-\frac{\mathbf p}{\tau}\\
+\sigma(\omega) &= \frac{\sigma_0}{1-i\omega\tau},\qquad \sigma_0=\frac{ne^2\tau}{m}
+\end{aligned}
+$$
+
+這就是一階低通濾波器的頻率響應，截止角頻率為 $\frac{1}{\tau}$。頻率很高、$\omega\tau\gg1$ 時，代入馬克士威方程組得到介電函數：
+
+$$
+\epsilon(\omega) = 1+\frac{i\sigma(\omega)}{\epsilon_0\omega}\approx1-\frac{\omega_p^2}{\omega^2},\qquad \omega_p=\sqrt{\frac{ne^2}{\epsilon_0m}}
+$$
+
+| 頻率 | $\epsilon$ | 光的行為 |
+| --- | --- | --- |
+| $\omega<\omega_p$ | 負 | 波無法傳播，被反射，所以金屬有光澤 |
+| $\omega>\omega_p$ | 正 | 可以穿透 |
+
+以銅的 $n$ 代入，$\omega_p=1.64\times10^{16}\ \text{rad/s}$，對應波長約 $115\ \text{nm}$ 的紫外光。這個模型對鹼金屬最準；銅的顏色來自能帶之間的躍遷，不在這個模型裡。
+
+## 熱導率：一個錯得剛剛好的成功
+
+熱導率 $\kappa=\frac{1}{3}v^2\tau c_v$。德魯德使用古典值 $c_v=\frac{3}{2}nk$ 與 $\frac{1}{2}mv^2=\frac{3}{2}kT$：
+
+$$
+\begin{aligned}
+\kappa &= \frac{1}{3}\cdot\frac{3kT}{m}\cdot\tau\cdot\frac{3}{2}nk = \frac{3nk^2T\tau}{2m}\\
+\frac{\kappa}{\sigma T} &= \frac{3}{2}\left(\frac{k}{e}\right)^2 = 1.11\times10^{-8}\ \text{W}\cdot\Omega/\text{K}^2
+\end{aligned}
+$$
+
+這個比值稱為勞侖茲數（Lorenz number），與材料無關，正是實驗上的維德曼–夫蘭茲定律（Wiedemann–Franz law）。實驗值約 $2.3\times10^{-8}$，數量級正確，差大約 2 倍。
+
+但它是兩個大錯互相抵消：電子比熱高估約 80 倍，速度平方低估約 180 倍。第 3 週換上量子統計後，兩者都會修正。
+
+## 成績單
+
+| 現象 | 德魯德的預測 | 結果 |
+| --- | --- | --- |
+| 歐姆定律 | $\sigma=\frac{ne^2\tau}{m}$ | 形式正確 |
+| 霍爾係數的大小 | $\frac{1}{ne}$ | 鹼金屬很準 |
+| 霍爾係數的符號 | 一定是負的 | 有些金屬是正的 |
+| 勞侖茲數 | $1.11\times10^{-8}$ | 差約 2 倍，靠誤差抵消 |
+| 電子比熱 | $\frac{3}{2}nk$ | 高估約百倍 |
+| 為什麼有絕緣體 | 無法回答 | 需要能帶 |
+
+## 因次檢查
+
+$$
+[\sigma] = \frac{\text{m}^{-3}\cdot\text{C}^2\cdot\text{s}}{\text{kg}} = \frac{\text{C}^2\cdot\text{s}}{\text{kg}\cdot\text{m}^3} = \frac{1}{\Omega\cdot\text{m}}
+$$
+
+最後一步用到 $\Omega=\frac{\text{V}}{\text{A}}=\frac{\text{kg}\cdot\text{m}^2}{\text{C}^2\cdot\text{s}}$。
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 漂移速度（drift velocity） | 所有電子速度的平均，由電場造成 |
+| 平均自由徑（mean free path） | 兩次碰撞之間走的距離 |
+| 遷移率（mobility） | 單位電場造成的漂移速度，$\frac{e\tau}{m}$ |
+| 迴旋頻率（cyclotron frequency） | $\omega_c=\frac{eB}{m}$，電子在磁場中繞圈的角頻率 |
+| 電漿頻率（plasma frequency） | 電子氣體整體振盪的自然頻率，也是金屬反射與透明的分界 |
+
+## 自測
+
+:::details[導線長度與直徑都變成 2 倍，電阻變成幾倍？電阻率呢？]
+$R=\frac{\rho L}{A}$，$L$ 變 2 倍、$A$ 變 4 倍，電阻變成 $\frac{1}{2}$。電阻率是材料性質，不變。
+:::
+
+:::details[溫度升高時銅的電阻率上升，是公式裡的哪個量變了？]
+$n$ 幾乎不隨溫度改變，變的是 $\tau$：晶格振動變強，電子更常被散射，$\tau$ 縮短。半導體相反，溫度升高時 $n$ 指數增加，通常蓋過 $\tau$ 的下降。
+:::
+
+:::details[推導題：一顆電子距離下一次碰撞的平均時間是多少？]
+碰撞率固定為 $\frac{1}{\tau}$，還沒碰撞的機率 $P(t)$ 滿足 $\frac{dP}{dt}=-\frac{P}{\tau}$，所以 $P(t)=e^{-t/\tau}$，機率密度是 $\frac{1}{\tau}e^{-t/\tau}$，期望值為 $\int_0^\infty\frac{t}{\tau}e^{-t/\tau}dt=\tau$。指數分佈沒有記憶性，所以不論從什麼時刻開始計時，答案都是 $\tau$。
+:::

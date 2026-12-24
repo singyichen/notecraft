@@ -1,0 +1,155 @@
+---
+title: "凝態與半導體物理導論第 7 週：倒晶格與布里淵區"
+description: "倒晶格是晶格的對偶晶格：從傅立葉級數推出它的定義與晶面間距，畫出布里淵區，再把第 3 週的費米球放進去，從速度空間重新檢視電子。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 第 7 週：倒晶格與布里淵區
+
+> 上課日：2027-03-30（二）。老師指定章節：[Kittel](/notes/introduction-to-solid-state-physics) CH2；[Ashcroft & Mermin](/notes/solid-state-physics-ashcroft-mermin) CH5。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這一週要回答的問題**：為什麼固態物理總是在「倒晶格」裡工作？電子的速度和波向量有什麼關係？
+
+## 前提盤點
+
+| 概念 | 出處 |
+| --- | --- |
+| 晶格向量 $\mathbf R$、原始單胞、維格納–塞茨單胞 | [第 4–5 週](/notes/凝態與半導體物理導論系列第4-5週-晶體結構) |
+| 費米球、$\mathbf v=\frac{\hbar\mathbf k}{m}$ | [第 3 週](/notes/凝態與半導體物理導論系列第3週-索末菲理論) |
+| 週期邊界條件下允許的 $\mathbf k$ | [先備地圖](/notes/凝態與半導體物理導論系列-先備地圖) |
+
+## 數學對應
+
+| 固態物理 | 數學 |
+| --- | --- |
+| 倒晶格（reciprocal lattice） | 對偶晶格，乘上 $2\pi$ |
+| 倒晶格原始向量 | 反矩陣的轉置，乘上 $2\pi$ |
+| 第一布里淵區（Brillouin zone） | 倒晶格原點的沃羅諾伊胞 |
+| $\mathbf k$ 與 $\mathbf k+\mathbf G$ 等價 | 環面 $\mathbb R^3/\Lambda^*$ 上的同一點 |
+
+## 為什麼叫速度空間
+
+自由電子的波函數是 $e^{i\mathbf k\cdot\mathbf r}$，動量 $\hbar\mathbf k$，所以
+
+$$
+\mathbf v = \frac{\hbar\mathbf k}{m}
+$$
+
+$k$ 空間和速度空間只差一個常數 $\frac{\hbar}{m}$。第 2、3 週其實一直在速度空間裡：德魯德的電子是散布在其中的一團點，索末菲的電子則填滿一顆球。放進晶格之後，這個空間會多出一組由晶格決定的格點，就是倒晶格。
+
+有週期位能時，更一般的關係是 $\mathbf v=\frac{1}{\hbar}\nabla_{\mathbf k}E(\mathbf k)$，自由電子的 $E=\frac{\hbar^2k^2}{2m}$ 代入會回到上式。
+
+## 倒晶格從傅立葉級數來
+
+晶體裡的任何物理量（例如電子密度）都有晶格週期，$f(\mathbf r+\mathbf R)=f(\mathbf r)$。展開成平面波之後，要求每一項都滿足週期性：
+
+$$
+\begin{aligned}
+f(\mathbf r) &= \sum_{\mathbf G}f_{\mathbf G}\,e^{i\mathbf G\cdot\mathbf r}\\
+e^{i\mathbf G\cdot(\mathbf r+\mathbf R)} &= e^{i\mathbf G\cdot\mathbf r}\\
+\Rightarrow\quad e^{i\mathbf G\cdot\mathbf R} &= 1\quad\text{對所有 }\mathbf R
+\end{aligned}
+$$
+
+滿足條件的 $\mathbf G$ 全體就是倒晶格。取基底 $\mathbf b_i$ 使得
+
+$$
+\mathbf b_i\cdot\mathbf a_j = 2\pi\delta_{ij}
+$$
+
+把 $\mathbf a_i$、$\mathbf b_i$ 各自排成矩陣 $A$、$B$ 的行向量，上式就是 $B^{T}A=2\pi I$，所以 $B=2\pi (A^{-1})^{T}$。課本的外積公式只是三維反矩陣的展開：
+
+$$
+\mathbf b_1 = 2\pi\,\frac{\mathbf a_2\times\mathbf a_3}{\mathbf a_1\cdot(\mathbf a_2\times\mathbf a_3)}\qquad\text{（}\mathbf b_2,\mathbf b_3\text{ 依序輪換）}
+$$
+
+由行列式得到倒晶格原始單胞的體積是 $\frac{(2\pi)^3}{v_c}$，$v_c$ 是正晶格原始單胞的體積。
+
+### 例：面心立方的倒晶格是體心立方
+
+代入第 4–5 週的 $\mathbf a_1=\frac{a}{2}(0,1,1)$、$\mathbf a_2=\frac{a}{2}(1,0,1)$、$\mathbf a_3=\frac{a}{2}(1,1,0)$：
+
+$$
+\begin{aligned}
+\mathbf a_2\times\mathbf a_3 &= \frac{a^2}{4}(-1,1,1),\qquad \mathbf a_1\cdot(\mathbf a_2\times\mathbf a_3)=\frac{a^3}{4}\\
+\mathbf b_1 &= \frac{2\pi}{a}(-1,1,1)
+\end{aligned}
+$$
+
+$\mathbf b_2$、$\mathbf b_3$ 是 $\frac{2\pi}{a}(1,-1,1)$ 與 $\frac{2\pi}{a}(1,1,-1)$，三者正是邊長 $\frac{4\pi}{a}$ 的體心立方的原始向量。反過來，體心立方的倒晶格是面心立方。
+
+## 每個 G 對應一組晶面
+
+滿足 $\mathbf G\cdot\mathbf r=2\pi j$（$j$ 為整數）的點構成一組平行平面，垂直於 $\mathbf G$，並且通過所有格點。相鄰兩面的距離是：
+
+$$
+d = \frac{2\pi}{\lvert\mathbf G\rvert}
+$$
+
+以立方單胞的 $\mathbf G=\frac{2\pi}{a}(h,k,l)$ 代入，就回到 $d_{hkl}=\frac{a}{\sqrt{h^2+k^2+l^2}}$。所以**密勒指數就是倒晶格向量的分量**，取倒數的規則由此而來。
+
+## 布里淵區
+
+第一布里淵區是「離原點比離其他任何倒晶格點都近」的區域。它的邊界是各個 $\mathbf G$ 的垂直平分面：
+
+$$
+\lvert\mathbf k\rvert = \lvert\mathbf k-\mathbf G\rvert\quad\Longleftrightarrow\quad \mathbf k\cdot\mathbf G=\frac{1}{2}G^2
+$$
+
+一維晶格常數為 $a$ 時，它是 $-\frac{\pi}{a}<k\le\frac{\pi}{a}$。它的重要性來自三點：
+
+- 邊界上的 $\mathbf k$ 與 $\mathbf k-\mathbf G$ 長度相同，正好是[第 8 週](/notes/凝態與半導體物理導論系列第8週-晶格繞射)的繞射條件，也是[第 9–10 週](/notes/凝態與半導體物理導論系列第9-10週-能帶理論)能隙打開的地方。
+- 相差一個 $\mathbf G$ 的波在每個格點上的值相同，所以電子與聲子的狀態都只需要在第一布里淵區裡標記。
+- 它恰好容納 $N$ 個允許的 $\mathbf k$，$N$ 是晶體的原始單胞數：
+
+$$
+\frac{(2\pi)^3/v_c}{(2\pi)^3/V} = \frac{V}{v_c} = N
+$$
+
+加上自旋，**一個布里淵區可以放 $2N$ 顆電子**。
+
+## 把費米球放進布里淵區
+
+每個原始單胞有 $Z$ 顆價電子時，費米球體積是布里淵區的 $\frac{Z}{2}$ 倍。球會不會碰到邊界，要看最近的邊界有多遠。面心立方最近的邊界在 $(111)$ 方向，距離是 $\frac{1}{2}\cdot\frac{2\pi}{a}\sqrt3=\frac{\sqrt3\pi}{a}$，而 $n=\frac{4Z}{a^3}$：
+
+$$
+\frac{k_F}{\sqrt3\pi/a} = \frac{(12\pi^2Z)^{\frac{1}{3}}}{\sqrt3\pi} = 0.903\,Z^{\frac{1}{3}}
+$$
+
+| 每個原始單胞的價電子數 | 比值 | 意義 |
+| --- | --- | --- |
+| $Z=1$（銅） | 0.903 | 自由電子的球完全在第一布里淵區內，但離 $(111)$ 面很近 |
+| $Z=2$ | 1.137 | 球穿出邊界，部分電子落到第二布里淵區 |
+
+銅的實際費米面在 $(111)$ 方向伸出「頸部」接上邊界，就是因為球離邊界太近，被週期位能拉過去。
+
+**能隙打不打得開是一回事，電子填到哪裡是另一回事**。兩者合起來才決定金屬或絕緣體，這是第 9–10 週的主題。
+
+## 因次檢查
+
+$\mathbf a_i$ 的單位是長度，由 $\mathbf b_i\cdot\mathbf a_j=2\pi\delta_{ij}$ 得 $\mathbf b_i$ 的單位是 $\text{cm}^{-1}$，與 $\mathbf k$ 相同，所以兩者可以畫在同一個空間裡。$\frac{\hbar\mathbf k}{m}$ 的單位是 $\frac{\text{kg}\cdot\text{m}^2\cdot\text{s}^{-1}\cdot\text{m}^{-1}}{\text{kg}}=\text{m/s}$，確實是速度。
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 倒晶格向量 $\mathbf G$ | 使 $e^{i\mathbf G\cdot\mathbf R}=1$ 對所有晶格向量成立的波向量 |
+| 第一布里淵區 | 倒晶格的維格納–塞茨單胞 |
+| 布拉格平面（Bragg plane） | 倒晶格向量的垂直平分面 |
+| $\Gamma$ 點 | 布里淵區的中心，$\mathbf k=0$ |
+
+## 自測
+
+:::details[把晶格常數放大兩倍，第一布里淵區的體積變成幾倍？]
+倒晶格原始單胞體積是 $\frac{(2\pi)^3}{v_c}$，$v_c$ 變成 8 倍，所以布里淵區體積變成 $\frac{1}{8}$。
+:::
+
+:::details[邊長 a 與 b 的二維長方晶格，第一布里淵區是什麼形狀？]
+$\mathbf b_1=\frac{2\pi}{a}\hat x$、$\mathbf b_2=\frac{2\pi}{b}\hat y$，布里淵區是 $\frac{2\pi}{a}\times\frac{2\pi}{b}$ 的長方形。實空間較長的方向，在倒空間較短。
+:::
+
+:::details[推導題：證明倒晶格的倒晶格是原本的晶格]
+倒晶格的矩陣是 $B=2\pi(A^{-1})^T$。再做一次得 $2\pi(B^{-1})^T=2\pi\left(\frac{1}{2\pi}A^T\right)^T=A$。
+:::

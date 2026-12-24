@@ -1,0 +1,158 @@
+---
+title: "凝態與半導體物理導論第 8 週：X 光與晶格繞射"
+description: "繞射儀直接量到倒晶格：推導勞厄條件與布拉格定律，用結構因子判斷哪些峰會消失，並從粉末繞射的角度反推晶格種類與晶格常數。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 第 8 週：X 光與晶格繞射
+
+> 上課日：2027-04-06（二）。老師未指定章節；這裡對照 [Kittel](/notes/introduction-to-solid-state-physics) CH2 與 [Ashcroft & Mermin](/notes/solid-state-physics-ashcroft-mermin) CH6。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這一週要回答的問題**：倒晶格看起來像數學工具，怎麼用儀器直接看到它？量到一組角度之後，怎麼反推晶體結構？
+
+## 前提盤點
+
+| 概念 | 一句話定義 |
+| --- | --- |
+| 倒晶格向量 $\mathbf G$、晶面間距 $d=\frac{2\pi}{\lvert\mathbf G\rvert}$ | 見[第 7 週](/notes/凝態與半導體物理導論系列第7週-倒晶格與布里淵區) |
+| 波長與波向量 | $\lvert\mathbf k\rvert=\frac{2\pi}{\lambda}$ |
+| 彈性散射 | 散射前後能量不變，所以 $\lvert\mathbf k'\rvert=\lvert\mathbf k\rvert$ |
+| 干涉 | 各原子散射的波相加，相位一致時才有明顯強度 |
+
+## 數學對應
+
+| 固態物理 | 數學 |
+| --- | --- |
+| 散射振幅 | 電子密度的傅立葉轉換 |
+| 繞射圖樣 | 傅立葉係數的絕對值平方，相位資訊遺失 |
+| 晶格 + 基底 | 捲積；轉換後變成兩個因子相乘 |
+| 結構因子 | 基底的有限傅立葉和 |
+
+## 為什麼是 X 光
+
+要分辨原子排列，波長必須和原子間距（約 1 Å）相當。三種探測粒子達到 1 Å 所需的能量差很多：
+
+| 探測粒子 | 能量關係 | 波長 1 Å 的能量 | 主要和什麼作用 |
+| --- | --- | --- | --- |
+| X 光 | $E=\frac{hc}{\lambda}$ | 12.4 keV | 電子雲 |
+| 中子 | $E=\frac{h^2}{2m_n\lambda^2}$ | 0.082 eV | 原子核與磁矩 |
+| 電子 | $E=\frac{h^2}{2m\lambda^2}$ | 150 eV | 靜電位；穿透淺，適合看表面 |
+
+可見光的波長是數千埃，比原子間距大太多，只會看到平均的折射率。
+
+## 勞厄條件
+
+入射波 $\mathbf k$ 散射成 $\mathbf k'$，振幅正比於電子密度 $n(\mathbf r)$ 的傅立葉分量：
+
+$$
+\begin{aligned}
+F &= \int n(\mathbf r)\,e^{-i(\mathbf k'-\mathbf k)\cdot\mathbf r}\,d^3r\\
+&= \sum_{\mathbf G}n_{\mathbf G}\int e^{i(\mathbf G-\Delta\mathbf k)\cdot\mathbf r}\,d^3r,\qquad \Delta\mathbf k=\mathbf k'-\mathbf k
+\end{aligned}
+$$
+
+對大晶體，積分只在 $\Delta\mathbf k=\mathbf G$ 時不為零，這是勞厄條件（Laue condition）。**每個繞射點就是一個倒晶格點。**
+
+## 布拉格定律是同一件事
+
+加上彈性散射，入射與出射夾角為 $2\theta$，由等腰三角形得到下式。其中 $\mathbf G$ 是最短平行向量 $\mathbf G_0$ 的 $j$ 倍，$\lvert\mathbf G_0\rvert=\frac{2\pi}{d}$：
+
+$$
+\begin{aligned}
+\lvert\mathbf G\rvert &= 2\lvert\mathbf k\rvert\sin\theta = \frac{4\pi}{\lambda}\sin\theta\\
+\lvert\mathbf G\rvert &= j\,\frac{2\pi}{d}\\
+\Rightarrow\quad 2d\sin\theta &= j\lambda
+\end{aligned}
+$$
+
+最後一式是布拉格定律（Bragg's law）。它也說明 $\lambda>2d$ 時沒有任何繞射。
+
+把 $\lvert\mathbf k+\mathbf G\rvert=\lvert\mathbf k\rvert$ 平方，得到 $2\mathbf k\cdot\mathbf G+G^2=0$。將 $\mathbf G$ 換成 $-\mathbf G$ 就是 $\mathbf k\cdot\mathbf G=\frac{1}{2}G^2$，即第 7 週的布里淵區邊界。**會被繞射的波，恰好是波向量落在布拉格平面上的波。**
+
+## 結構因子：哪些峰會消失
+
+勞厄條件只管晶格，基底決定各峰的強度。基底第 $j$ 顆原子在 $\mathbf r_j=a(x_j,y_j,z_j)$，散射能力為 $f_j$（原子散射因子），則結構因子（structure factor）是：
+
+$$
+S_{hkl} = \sum_jf_j\,e^{-2\pi i(hx_j+ky_j+lz_j)},\qquad \text{強度}\propto\lvert S_{hkl}\rvert^2
+$$
+
+以立方單胞計算，體心立方有 $(0,0,0)$ 與 $\left(\frac12,\frac12,\frac12\right)$ 兩顆原子：
+
+$$
+S = f\left[1+e^{-i\pi(h+k+l)}\right] = \begin{cases}2f & h+k+l\text{ 為偶數}\\ 0 & h+k+l\text{ 為奇數}\end{cases}
+$$
+
+| 結構 | 出現的條件 | 前幾個 $h^2+k^2+l^2$ |
+| --- | --- | --- |
+| 簡單立方 | 全部 | 1、2、3、4、5、6、8 |
+| 體心立方 | $h+k+l$ 為偶數 | 2、4、6、8 |
+| 面心立方 | $h,k,l$ 全奇或全偶 | 3、4、8、11、12 |
+| 鑽石結構 | 全奇，或全偶且 $h+k+l$ 是 4 的倍數 | 3、8、11、16 |
+
+體心與面心的「消失」只是因為立方單胞不是原始單胞；鑽石結構多消失的 $(200)$、$(222)$ 才真正來自兩顆原子的基底。
+
+## 粉末繞射：從角度反推結構
+
+粉末樣品含有各種方向的小晶粒，每組晶面都有晶粒剛好滿足布拉格條件，所以掃描 $2\theta$ 就得到一列峰。結合布拉格定律與 $d_{hkl}$：
+
+$$
+\sin^2\theta = \frac{\lambda^2}{4a^2}\,(h^2+k^2+l^2)
+$$
+
+**$\sin^2\theta$ 的比值就是整數比**，對照上表可以判斷晶格，再由任一個峰算出 $a$。以銅靶 X 光 $\lambda=1.5406\ \text{Å}$ 照矽，$a=5.431\ \text{Å}$：
+
+| 晶面 | $h^2+k^2+l^2$ | $d$（Å） | $2\theta$ |
+| --- | --- | --- | --- |
+| $(111)$ | 3 | 3.136 | 28.4° |
+| $(220)$ | 8 | 1.920 | 47.3° |
+| $(311)$ | 11 | 1.638 | 56.1° |
+| $(400)$ | 16 | 1.358 | 69.1° |
+
+第一列的計算是：
+
+$$
+\begin{aligned}
+\sin\theta &= \frac{\lambda}{2d} = \frac{1.5406}{2\times3.136} = 0.2456\\
+2\theta &= 28.4^\circ
+\end{aligned}
+$$
+
+## 三種量測方式
+
+| 方法 | 波長 | 樣品 | 用途 |
+| --- | --- | --- | --- |
+| 勞厄法 | 連續 | 固定的單晶 | 決定晶體方向與對稱 |
+| 旋轉晶體法 | 單一 | 旋轉的單晶 | 解出完整結構 |
+| 粉末法 | 單一 | 多晶粉末 | 鑑定材料、量晶格常數 |
+
+三者的差別可以用埃瓦德球（Ewald sphere）理解：以 $\mathbf k$ 的起點為球心、$\lvert\mathbf k\rvert$ 為半徑畫球，球面碰到倒晶格點時才有繞射。固定波長與方向通常碰不到任何點，所以要改變波長、旋轉晶體，或使用各種方向的晶粒。
+
+## 因次檢查
+
+$\frac{4\pi}{\lambda}\sin\theta$ 的單位是 $\text{Å}^{-1}$，與 $\lvert\mathbf G\rvert$ 相同；$\frac{\lambda^2}{4a^2}$ 沒有單位，與 $\sin^2\theta$ 相同。
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 原子散射因子（atomic form factor） | 單一原子電子雲的傅立葉轉換，隨 $\lvert\mathbf G\rvert$ 增加而變小 |
+| 結構因子 | 基底內各原子散射波的相位和 |
+| 系統消光（systematic absence） | 因對稱而強度必為零的繞射峰 |
+| 埃瓦德球 | 以幾何方式判斷勞厄條件是否成立的球面 |
+
+## 自測
+
+:::details[矽的 (200) 繞射峰為什麼看不到？]
+面心立方允許 $(200)$，但兩顆基底原子的相位和是 $1+e^{-i\frac{\pi}{2}(h+k+l)}=1+e^{-i\pi}=0$，散射波完全抵消。
+:::
+
+:::details[計算題：某立方金屬用 1.5406 Å 的 X 光，前三個峰在 38.5°、44.7°、65.1°，是什麼晶格？晶格常數多少？]
+$\theta$ 是 19.25°、22.35°、32.55°，$\sin^2\theta$ 為 0.1087、0.1446、0.2895，比值約 $3:4:8$，是面心立方。由第一峰 $a=\frac{\lambda\sqrt3}{2\sin\theta}=\frac{1.5406\times1.732}{2\times0.3297}\approx4.05\ \text{Å}$，與鋁相符。
+:::
+
+:::details[溫度升高時，繞射峰會變寬還是變弱？]
+主要是變弱。原子振動讓散射波的相位稍微不齊，峰的強度下降，但長程週期還在，所以峰的寬度幾乎不變。熱膨脹另外會讓峰的位置往小角度移動。
+:::

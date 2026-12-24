@@ -1,0 +1,171 @@
+---
+title: "凝態與半導體物理導論第 3 週：索末菲理論"
+description: "保留德魯德的自由電子，只把古典統計換成包立不相容原理：推出費米球、能態密度與正確的電子比熱，並修正平均自由徑與勞侖茲數。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 第 3 週：索末菲理論
+
+> 上課日：2027-03-02（二）。老師指定章節：[Kittel](/notes/introduction-to-solid-state-physics) CH6；[Ashcroft & Mermin](/notes/solid-state-physics-ashcroft-mermin) CH2。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這一週要回答的問題**：[德魯德理論](/notes/凝態與半導體物理導論系列第2週-德魯德理論與電導)把電子比熱高估了約百倍。只加入量子力學的一條規則，能修好哪些結果？
+
+索末菲（Sommerfeld）保留自由電子與獨立電子的假設，只改一件事：**電子的速度分佈從馬克士威–波茲曼換成費米–狄拉克。**
+
+## 前提盤點
+
+| 概念 | 一句話定義 |
+| --- | --- |
+| 波向量 $\mathbf k$ | 平面波 $e^{i\mathbf k\cdot\mathbf r}$ 的空間頻率；電子動量是 $\hbar\mathbf k$ |
+| 自旋 | 電子的內稟自由度，使每個 $\mathbf k$ 可以放 2 顆電子 |
+| 包立不相容原理 | 每個狀態（$\mathbf k$ 加自旋）最多放一顆電子 |
+| 週期邊界條件、費米–狄拉克分佈 | 推導見[先備地圖](/notes/凝態與半導體物理導論系列-先備地圖) |
+
+## 數學對應
+
+| 固態物理 | 數學 |
+| --- | --- |
+| 數狀態 | 大球內的格點數近似為體積 |
+| 能態密度 $g(E)$ | 累積計數函數對 $E$ 的導數 |
+| 低溫比熱 | 階梯函數被抹平後的漸近展開（Sommerfeld 展開） |
+| 加電場 | 整顆球在 $k$ 空間平移 |
+
+## 費米球
+
+自由電子的能量是 $E=\frac{\hbar^2k^2}{2m}$。依週期邊界條件，每個 $\mathbf k$ 占 $\frac{(2\pi)^3}{V}$，每個 $\mathbf k$ 放兩顆電子。$T=0$ 時從低能量往上填，填滿半徑 $k_F$ 的球：
+
+$$
+\begin{aligned}
+N &= 2\cdot\frac{V}{(2\pi)^3}\cdot\frac{4}{3}\pi k_F^3 = \frac{V}{3\pi^2}k_F^3\\
+k_F &= (3\pi^2n)^{\frac{1}{3}}\\
+E_F &= \frac{\hbar^2k_F^2}{2m} = \frac{\hbar^2}{2m}(3\pi^2n)^{\frac{2}{3}}
+\end{aligned}
+$$
+
+以銅代入：
+
+| 量 | 值 |
+| --- | --- |
+| $k_F$ | $1.36\times10^{10}\ \text{m}^{-1}$ |
+| 費米能量 $E_F$ | $7.0\ \text{eV}$ |
+| 費米速度 $v_F=\frac{\hbar k_F}{m}$ | $1.57\times10^6\ \text{m/s}$ |
+| 費米溫度 $T_F=\frac{E_F}{k}$ | 約 $8.2\times10^4\ \text{K}$ |
+
+**費米溫度比熔點高得多，所以金屬裡的電子在室溫下幾乎等同於絕對零度。** 這是金屬和半導體在統計上最大的差別。
+
+絕對零度時電子仍有很大的動能。平均能量是
+
+$$
+\frac{U}{N} = \frac{\int_0^{k_F}\frac{\hbar^2k^2}{2m}\,4\pi k^2\,dk}{\int_0^{k_F}4\pi k^2\,dk} = \frac{\hbar^2}{2m}\cdot\frac{k_F^5/5}{k_F^3/3} = \frac{3}{5}E_F
+$$
+
+古典氣體在絕對零度的平均動能則是零。
+
+## 能態密度
+
+能量小於 $E$ 的狀態數，就是把 $E_F$ 換成 $E$ 的 $n$。微分得到單位體積的能態密度（density of states）：
+
+$$
+\begin{aligned}
+n(E) &= \frac{1}{3\pi^2}\left(\frac{2mE}{\hbar^2}\right)^{\frac{3}{2}}\\
+g(E) &= \frac{dn}{dE} = \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{\frac{3}{2}}\sqrt E\\
+g(E_F) &= \frac{3n}{2E_F}
+\end{aligned}
+$$
+
+$g(E)\propto\sqrt E$ 是三維拋物線能帶的特徵。[第 13 週](/notes/凝態與半導體物理導論系列第13週-半導體載子統計)把 $E$ 換成 $E-E_c$、$m$ 換成有效質量，就直接得到半導體導帶的能態密度。
+
+## 為什麼電子比熱只有古典值的百分之一
+
+溫度 $T$ 時，只有 $E_F$ 附近約 $kT$ 寬度內的電子有空位可跳，數量約 $g(E_F)kT$，每顆獲得約 $kT$：
+
+$$
+\Delta u \sim g(E_F)(kT)^2,\qquad c_{el}\sim g(E_F)k^2T
+$$
+
+精確的 Sommerfeld 展開把係數補上：
+
+$$
+c_{el} = \frac{\pi^2}{3}g(E_F)k^2T = \frac{\pi^2}{2}\,nk\,\frac{T}{T_F}
+$$
+
+與古典值 $\frac{3}{2}nk$ 相比，銅在 300 K 的比例是：
+
+$$
+\frac{\pi^2}{3}\cdot\frac{T}{T_F} = 3.29\times\frac{300}{8.2\times10^4}\approx1.2\%
+$$
+
+低溫下金屬的總比熱是 $C=\gamma T+AT^3$，第一項來自電子，第二項來自晶格振動，在[第 12 週](/notes/凝態與半導體物理導論系列第12週-晶格振動與聲子)推導。
+
+## 電場讓費米球平移
+
+每顆電子都服從 $\hbar\frac{d\mathbf k}{dt}=-e\boldsymbol{\mathcal E}$，所以整顆球以相同速率移動。碰撞在 $\tau$ 的時間尺度把它拉回來，穩態的位移是：
+
+$$
+\delta\mathbf k = -\frac{e\tau}{\hbar}\boldsymbol{\mathcal E}\quad\Rightarrow\quad \mathbf J = -ne\,\frac{\hbar\,\delta\mathbf k}{m} = \frac{ne^2\tau}{m}\boldsymbol{\mathcal E}
+$$
+
+**電導率的公式和德魯德完全相同**，因為推導只用到平均動量，與速度分佈無關。銅在 $J=10^6\ \text{A/m}^2$ 時 $\delta k\approx0.64\ \text{m}^{-1}$，和 $k_F\approx10^{10}\ \text{m}^{-1}$ 相比，球幾乎沒有動。
+
+## 修正德魯德的數字
+
+| 量（銅，300 K） | 德魯德 | 索末菲 | 比例 |
+| --- | --- | --- | --- |
+| 典型速度 | $1.17\times10^5\ \text{m/s}$ | $v_F=1.57\times10^6\ \text{m/s}$ | 13 倍 |
+| 平均自由徑 | $2.9\ \text{nm}$ | $v_F\tau\approx39\ \text{nm}$ | 13 倍 |
+| 電子比熱 | $\frac{3}{2}nk$ | $\frac{\pi^2}{2}nk\frac{T}{T_F}$ | 約 $\frac{1}{83}$ |
+| $\sigma$、$R_H$ | $\frac{ne^2\tau}{m}$、$-\frac{1}{ne}$ | 不變 | 1 |
+
+銅原子間距約 $0.26\ \text{nm}$，所以電子平均穿過約 150 顆原子才碰撞一次。德魯德想像的「電子撞離子」不可能成立。
+
+勞侖茲數也跟著修正：
+
+$$
+\begin{aligned}
+\kappa &= \frac{1}{3}v_F^2\tau c_{el} = \frac{1}{3}\cdot\frac{2kT_F}{m}\cdot\tau\cdot\frac{\pi^2}{2}nk\frac{T}{T_F} = \frac{\pi^2}{3}\cdot\frac{nk^2T\tau}{m}\\
+\frac{\kappa}{\sigma T} &= \frac{\pi^2}{3}\left(\frac{k}{e}\right)^2 = 2.44\times10^{-8}\ \text{W}\cdot\Omega/\text{K}^2
+\end{aligned}
+$$
+
+$T_F$ 在式中消去，這就是德魯德兩個大錯能互相抵消的原因。室溫下的銅約為 $2.3\times10^{-8}$，已經很接近。
+
+## 這個模型在哪裡失敗
+
+| 失敗之處 | 需要什麼才能解釋 |
+| --- | --- |
+| 為什麼有絕緣體與半導體 | 週期位能造成的能隙（[第 9–10 週](/notes/凝態與半導體物理導論系列第9-10週-能帶理論)） |
+| 有些金屬的霍爾係數是正的 | 電洞（[補充：半經典動力學](/notes/凝態與半導體物理導論系列補充-半經典動力學與有效質量)） |
+| 電子為什麼能穿過上百顆原子不碰撞 | 布洛赫定理：完美晶格不散射電子（第 9–10 週） |
+
+三項都指向同一個遺漏：離子的週期排列。所以課程接下來進入晶格結構。
+
+## 因次檢查
+
+$$
+\left[\frac{\hbar^2k_F^2}{2m}\right] = \frac{(\text{J}\cdot\text{s})^2\cdot\text{m}^{-2}}{\text{kg}} = \frac{\text{J}^2}{\text{kg}\cdot\text{m}^2\cdot\text{s}^{-2}} = \text{J}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 費米能量（Fermi energy） | 絕對零度時被占據的最高能量 |
+| 費米面（Fermi surface） | $k$ 空間中占滿與空狀態的分界面，自由電子時是球面 |
+| 費米速度（Fermi velocity） | 費米面上電子的速度，$\frac{\hbar k_F}{m}$ |
+| 簡併（degenerate） | $T\ll T_F$，量子統計主導的狀態 |
+
+## 自測
+
+:::details[電子密度變成 8 倍，費米能量變成幾倍？]
+$E_F\propto n^{\frac{2}{3}}$，所以是 $8^{\frac{2}{3}}=4$ 倍。
+:::
+
+:::details[導電的是所有電子，還是只有費米面附近的電子？]
+兩種說法都有道理。電場讓整顆費米球平移，所以公式裡出現總密度 $n$；但平移後真正改變占據狀態的只有球面附近，能被散射的也只有那些電子，所以 $\tau$ 要取費米面上的值。
+:::
+
+:::details[推導題：二維自由電子的能態密度和能量有什麼關係？]
+二維時 $n=2\cdot\frac{\pi k^2}{(2\pi)^2}=\frac{k^2}{2\pi}=\frac{mE}{\pi\hbar^2}$，微分得 $g=\frac{m}{\pi\hbar^2}$，是與能量無關的常數。
+:::
