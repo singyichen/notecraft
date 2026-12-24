@@ -1,0 +1,153 @@
+---
+title: "凝態與半導體物理導論單元 8：pn 接面"
+description: "由費米能階拉平推出內建電位，解帕松方程式得到空乏區寬度與電容，再以少數載子擴散推導蕭克利二極體方程式，並說明理想模型的界線。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 8：pn 接面
+
+> 對應章節：Kittel CH17；Ashcroft & Mermin CH29；Sze & Ng CH2。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：p 型與 n 型接在一起，為什麼只往一個方向導電？$I_S$ 是由什麼決定的？
+
+## 前提盤點
+
+| 概念 | 出處 |
+| --- | --- |
+| 費米能階與濃度的關係 | [單元 6](/notes/凝態與半導體物理導論系列單元06-半導體載子統計) |
+| 擴散方程式、擴散長度、準費米能階 | [單元 7](/notes/凝態與半導體物理導論系列單元07-載子傳輸與復合) |
+| 帕松方程式 | 電場的散度等於電荷密度除以介電係數 |
+
+## 數學對應
+
+| 半導體物理 | 數學 |
+| --- | --- |
+| 空乏區電場 | 分段常數函數的積分，得到三角形 |
+| 空乏區電位 | 再積分一次，得到兩段拋物線 |
+| 接面定律 | 邊界條件隨電壓指數變化 |
+| 二極體方程式 | 擴散方程式的邊界值問題 |
+
+## 內建電位
+
+接觸後載子擴散，留下帶電的離子，直到費米能階處處相同。兩側原本的費米能階差，就是能帶彎曲的總量：
+
+$$
+\begin{aligned}
+qV_{bi} &= (E_F-E_i)_n+(E_i-E_F)_p\\
+&= kT\ln\frac{N_D}{n_i}+kT\ln\frac{N_A}{n_i}\\
+V_{bi} &= V_T\ln\frac{N_AN_D}{n_i^2}
+\end{aligned}
+$$
+
+電子學講義把它寫成 $V_0$。**伏特計量不到這個電壓**：伏特計量的是費米能階差，平衡時為零。
+
+## 空乏區：解帕松方程式
+
+空乏近似（depletion approximation）假設空乏區內沒有可動載子、區外完全電中性。以接面為原點：
+
+$$
+\frac{d\mathcal E}{dx} = \frac{\rho}{\epsilon_s},\qquad
+\rho = \begin{cases}-qN_A & -x_p<x<0\\ +qN_D & 0<x<x_n\end{cases}
+$$
+
+電場在兩端為零、在 $x=0$ 連續，得到電荷平衡與最大電場：
+
+$$
+N_Ax_p = N_Dx_n,\qquad \lvert\mathcal E_{max}\rvert = \frac{qN_Dx_n}{\epsilon_s}
+$$
+
+電位差是三角形的面積。令 $W=x_n+x_p$：
+
+$$
+\begin{aligned}
+V_{bi} &= \frac{1}{2}\lvert\mathcal E_{max}\rvert W,\qquad x_n = \frac{N_A}{N_A+N_D}W\\
+V_{bi} &= \frac{q}{2\epsilon_s}\cdot\frac{N_AN_D}{N_A+N_D}W^2\\
+W &= \sqrt{\frac{2\epsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)V_{bi}}
+\end{aligned}
+$$
+
+外加電壓 $V$（順偏為正）時，把 $V_{bi}$ 換成 $V_{bi}-V$。單位面積的接面電容等於平行板電容 $C_j=\frac{\epsilon_s}{W}$，因此 $\frac{1}{C_j^2}$ 對逆偏電壓是直線，可以用來量測摻雜濃度。
+
+**數值例**：$N_A=10^{17}$、$N_D=10^{16}\ \text{cm}^{-3}$，$V_T=26\ \text{mV}$。
+
+| 量 | 結果 |
+| --- | --- |
+| $V_{bi}$ | $0.774\ \text{V}$ |
+| $W$ | $0.33\ \mu\text{m}$ |
+| $x_n$、$x_p$ | $0.30$、$0.03\ \mu\text{m}$ |
+| $\lvert\mathcal E_{max}\rvert$ | $4.7\times10^4\ \text{V/cm}$ |
+| $C_j$（零偏壓） | $3.1\times10^{-8}\ \text{F/cm}^2$ |
+
+空乏區幾乎全部落在摻雜較輕的一側。
+
+## 蕭克利二極體方程式
+
+假設：低注入、空乏區內不復合、中性區內電場可忽略。順偏電壓 $V$ 讓空乏區兩側的準費米能階分開 $qV$，因此在 n 側邊界：
+
+$$
+np = n_i^2e^{\frac{V}{V_T}},\quad n\approx N_D\quad\Rightarrow\quad p_n(x_n) = \frac{n_i^2}{N_D}\,e^{\frac{V}{V_T}}
+$$
+
+這是接面定律（law of the junction）。超量電洞往 n 區擴散並復合，由單元 7 的指數解得邊界處的擴散電流：
+
+$$
+\begin{aligned}
+\Delta p(x_n) &= \frac{n_i^2}{N_D}\left(e^{\frac{V}{V_T}}-1\right)\\
+J_p(x_n) &= -qD_p\left.\frac{d\Delta p}{dx}\right|_{x_n} = \frac{qD_p}{L_p}\Delta p(x_n)
+\end{aligned}
+$$
+
+p 側的電子同理。空乏區內不復合，所以兩個電流可以直接相加：
+
+$$
+J = J_S\left(e^{\frac{V}{V_T}}-1\right),\qquad
+J_S = qn_i^2\left(\frac{D_p}{L_pN_D}+\frac{D_n}{L_nN_A}\right)
+$$
+
+沿用上例的摻雜，取 $D_p=12$、$D_n=34\ \text{cm}^2/\text{s}$、兩側壽命都是 $1\ \mu\text{s}$，得 $J_S\approx7.6\times10^{-12}\ \text{A/cm}^2$。
+
+| 從公式讀出的事 | 原因 |
+| --- | --- |
+| $J_S$ 隨溫度急遽上升 | 正比於 $n_i^2$ |
+| 輕摻雜側決定電流 | $\frac{1}{N}$ 大的那項主導 |
+| 逆偏電流與電壓無關 | 受限於少數載子擴散到空乏區邊緣的速率 |
+
+## 理想模型的界線
+
+| 情況 | 實際行為 | 原因 |
+| --- | --- | --- |
+| 小順偏 | 斜率接近 $e^{\frac{V}{2V_T}}$ | 空乏區內的復合電流 |
+| 大順偏 | 電流低於指數預測 | 高注入與串聯電阻 |
+| 逆偏 | 電流大於 $J_S$，隨電壓緩增 | 空乏區內的熱產生 |
+| 大逆偏 | 崩潰 | 雪崩倍增或穿隧 |
+
+雪崩崩潰（avalanche breakdown）是載子被電場加速後撞出新的電子電洞對，溫度升高時崩潰電壓變大。齊納崩潰（Zener breakdown）是電子直接穿隧過能隙，出現在兩側重摻雜的窄空乏區，溫度升高時崩潰電壓變小。
+
+## 因次檢查
+
+$$
+\begin{aligned}
+\left[\frac{\epsilon_sV}{qN}\right] &= \frac{(\text{F/cm})\cdot\text{V}}{\text{C}\cdot\text{cm}^{-3}} = \frac{\text{C/cm}}{\text{C/cm}^3} = \text{cm}^2 \\[6pt]
+\left[\frac{qn_i^2D}{LN}\right] &= \frac{\text{C}\cdot\text{cm}^{-6}\cdot\text{cm}^2/\text{s}}{\text{cm}\cdot\text{cm}^{-3}} = \frac{\text{A}}{\text{cm}^2}
+\end{aligned}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 空乏區（depletion region） | 可動載子被掃空、只剩離子電荷的區域 |
+| 擴散電容（diffusion capacitance） | 順偏時中性區儲存的少數載子隨電壓變化所等效的電容 |
+| 理想因子（ideality factor） | 寫成 $e^{\frac{V}{\eta V_T}}$ 時的 $\eta$，介於 1 與 2 |
+
+## 自測
+
+:::details[單邊陡接面的逆偏從 0 加到 3 倍內建電位，電容變成幾倍？]
+$W\propto\sqrt{V_{bi}+V_R}=\sqrt{4V_{bi}}$，寬度變成 2 倍，電容變成 $\frac{1}{2}$。
+:::
+
+:::details[把兩側摻雜都提高 10 倍，內建電位增加多少？]
+增加 $V_T\ln100=26\ \text{mV}\times4.605\approx120\ \text{mV}$。
+:::

@@ -1,0 +1,137 @@
+---
+title: "凝態與半導體物理導論單元 5：半經典動力學與有效質量"
+description: "把電子當成能帶裡的波包：速度是能帶斜率、有效質量是能帶曲率的倒數；由填滿能帶不導電推出電洞，並用霍爾效應驗證載子的正負與濃度。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 5：半經典動力學與有效質量
+
+> 對應章節：Kittel CH8；Ashcroft & Mermin CH12–13；Sze & Ng CH1。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：知道 $E(\mathbf k)$ 之後，電子受力怎麼動？電洞為什麼可以當成帶正電的粒子？
+
+## 前提盤點
+
+| 概念 | 一句話定義 |
+| --- | --- |
+| 波包 | 一群 $\mathbf k$ 相近的波疊加，在空間中有大致位置 |
+| 群速度 | 波包的移動速度，$\frac{d\omega}{dk}$ |
+| 能帶 $E(\mathbf k)$ | 來自[單元 4](/notes/凝態與半導體物理導論系列單元04-能帶理論) |
+
+## 數學對應
+
+| 固態物理 | 數學 |
+| --- | --- |
+| 電子速度 | $E(\mathbf k)$ 的梯度除以 $\hbar$ |
+| 有效質量張量 | $E(\mathbf k)$ 海森矩陣（Hessian）的反矩陣乘上 $\hbar^2$ |
+| 運動方程式 | 以 $E(\mathbf k)-e\phi(\mathbf r)$ 為哈密頓量的哈密頓方程組 |
+| 填滿能帶不導電 | 週期函數的導數在一個週期上積分為零 |
+
+## 兩條運動方程式
+
+由 $E=\hbar\omega$，群速度是：
+
+$$
+\mathbf v = \frac{1}{\hbar}\nabla_{\mathbf k}E(\mathbf k)
+$$
+
+外力在時間 $dt$ 內做的功等於能量的改變，由此得到 $\mathbf k$ 的變化：
+
+$$
+\begin{aligned}
+dE &= \mathbf F\cdot\mathbf v\,dt\\
+dE &= \nabla_{\mathbf k}E\cdot d\mathbf k = \hbar\mathbf v\cdot d\mathbf k\\
+\Rightarrow\quad \hbar\frac{d\mathbf k}{dt} &= \mathbf F = -e\,(\boldsymbol{\mathcal E}+\mathbf v\times\mathbf B)
+\end{aligned}
+$$
+
+磁力不做功，上面的功能推導只決定了沿 $\mathbf v$ 的分量；完整證明見 A&M CH12 與附錄 H。這裡的 $\mathbf F$ 只包含外力，晶格的影響全部收進 $E(\mathbf k)$。
+
+## 有效質量
+
+一維時把速度對時間微分：
+
+$$
+\begin{aligned}
+\frac{dv}{dt} &= \frac{1}{\hbar}\frac{d}{dt}\frac{dE}{dk} = \frac{1}{\hbar}\frac{d^2E}{dk^2}\frac{dk}{dt} = \frac{1}{\hbar^2}\frac{d^2E}{dk^2}\,F\\
+\frac{1}{m^*} &= \frac{1}{\hbar^2}\frac{d^2E}{dk^2}
+\end{aligned}
+$$
+
+於是電子像質量 $m^*$ 的自由粒子一樣服從 $F=m^*\frac{dv}{dt}$。
+
+| 位置 | 曲率 | 有效質量 |
+| --- | --- | --- |
+| 帶底，曲線尖 | 正、大 | 正、輕 |
+| 帶底，曲線平 | 正、小 | 正、重 |
+| 帶頂 | 負 | 負 |
+
+矽的導帶底是橢球面，縱向 $0.98\,m_0$、橫向 $0.19\,m_0$。不同場合要用不同的平均：算遷移率用倒數平均，得約 $0.26\,m_0$；算能態密度用幾何平均再計入 6 個能谷，得約 $1.08\,m_0$。**看到「矽的有效質量」時先確認是哪一種。**
+
+## 電洞
+
+填滿的能帶總電流為零。拿走狀態 $\mathbf k_e$ 的一顆電子之後，總電流變成：
+
+$$
+\mathbf J = \frac{-e}{V}\sum_{\mathbf k\ne\mathbf k_e}\mathbf v(\mathbf k) = 0-\frac{-e}{V}\mathbf v(\mathbf k_e) = \frac{+e}{V}\mathbf v(\mathbf k_e)
+$$
+
+右邊等同於一顆帶 $+e$、速度 $\mathbf v(\mathbf k_e)$ 的粒子。這就是電洞（hole）：
+
+| 性質 | 被拿走的電子 | 電洞 |
+| --- | --- | --- |
+| 電荷 | $-e$ | $+e$ |
+| 波向量 | $\mathbf k_e$ | $-\mathbf k_e$ |
+| 速度 | $\mathbf v$ | $\mathbf v$ |
+| 有效質量（帶頂） | 負 | 正 |
+
+電洞不是新粒子，而是把「將近 $10^{23}$ 顆電子的集體行為」改寫成「少數幾個空位」的記帳方式。
+
+## 霍爾效應：量出載子的正負
+
+電流沿 $x$、磁場沿 $z$，載子被磁力推向側邊，累積出橫向電場直到受力平衡。對電洞：
+
+$$
+\begin{aligned}
+e\mathcal E_y &= ev_xB_z,\qquad J_x=pev_x\\
+R_H &\equiv \frac{\mathcal E_y}{J_xB_z} = \frac{1}{pe}\qquad\text{（電子則為 }-\frac{1}{ne}\text{）}
+\end{aligned}
+$$
+
+符號給出載子種類，大小給出濃度。例如 $n=10^{16}\ \text{cm}^{-3}$ 時 $\lvert R_H\rvert\approx624\ \text{cm}^3/\text{C}$。金屬的 $n$ 大了約七個數量級，訊號因此小得多，這是霍爾感測器用半導體製作的原因。
+
+## 為什麼看不到布洛赫振盪
+
+沒有散射時，定電場會讓 $k$ 等速增加，電子繞完整個布里淵區又回到原處，這種往復運動稱為布洛赫振盪（Bloch oscillation）。週期為：
+
+$$
+T_B = \frac{h}{e\mathcal Ea} = \frac{6.63\times10^{-34}}{1.6\times10^{-19}\times10^6\times5\times10^{-10}}\approx8\times10^{-12}\ \text{s}
+$$
+
+上式取電場 $10^4\ \text{V/cm}$。散射時間約 $10^{-13}\ \text{s}$，電子在走完一圈之前早就被散射幾十次，所以一般晶體只看得到穩定的漂移。把週期 $a$ 人工加大的超晶格才觀察得到。
+
+## 因次檢查
+
+$$
+[R_H] = \frac{\text{V/cm}}{(\text{A/cm}^2)\cdot(\text{V}\cdot\text{s/cm}^2)} = \frac{\text{cm}^3}{\text{A}\cdot\text{s}} = \frac{\text{cm}^3}{\text{C}}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 半經典模型（semiclassical model） | 外場以古典方式處理、晶格以能帶處理的電子動力學 |
+| 迴旋共振（cyclotron resonance） | 以頻率 $\frac{eB}{m^*}$ 的電磁波量測有效質量 |
+| 重電洞、輕電洞 | 價帶頂兩條曲率不同的能帶所對應的電洞 |
+
+## 自測
+
+:::details[緊束縛能帶的中央（ka = π/2）有效質量是多少？]
+$\frac{d^2E}{dk^2}=2ta^2\cos ka=0$，有效質量發散。此時速度達到最大值，外力暫時不改變速度。
+:::
+
+:::details[一條能帶只剩一個空位時，外加電場，空位往哪個方向移動？]
+空位和周圍的電子一起在 $k$ 空間沿 $-e\boldsymbol{\mathcal E}$ 方向移動。但帶頂電子的有效質量是負的，加速度方向是 $+\boldsymbol{\mathcal E}$，所以空位在實空間順著電場移動，正如帶正電的粒子。
+:::

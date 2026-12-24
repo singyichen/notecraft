@@ -1,0 +1,130 @@
+---
+title: "凝態與半導體物理導論單元 4：能帶理論"
+description: "由平移對稱推出布洛赫定理，再從近自由電子與緊束縛兩個相反的極限各推一次能帶，說明能隙的來源，以及金屬、絕緣體與半導體的分界。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 4：能帶理論
+
+> 對應章節：Kittel CH7、CH9；Ashcroft & Mermin CH8–10；Sze & Ng CH1。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：能隙從哪裡來？為什麼同樣是固體，銅導電、鑽石不導電、矽介於中間？
+
+## 前提盤點
+
+| 概念 | 出處 |
+| --- | --- |
+| 定態薛丁格方程式、簡併微擾 | [先備地圖](/notes/凝態與半導體物理導論系列-先備地圖) |
+| 倒晶格、布里淵區 | [單元 1](/notes/凝態與半導體物理導論系列單元01-晶體結構與倒晶格) |
+| 自由電子的 $E=\frac{\hbar^2k^2}{2m}$ | [單元 3](/notes/凝態與半導體物理導論系列單元03-自由電子費米氣體) |
+
+## 數學對應
+
+| 固態物理 | 數學 |
+| --- | --- |
+| 布洛赫定理 | 平移群是交換群，不可約表示都是一維的 |
+| 波向量 $\mathbf k$ | 平移群特徵標（character）的標籤 |
+| 能帶指標 $n$ | 固定 $\mathbf k$ 之後，剩下的本徵值編號 |
+| 緊束縛模型 | 循環矩陣的對角化，和單元 2 的彈簧鏈相同 |
+
+## 布洛赫定理
+
+位能滿足 $U(\mathbf r+\mathbf R)=U(\mathbf r)$。令 $T_{\mathbf R}$ 為平移算符，$T_{\mathbf R}\psi(\mathbf r)=\psi(\mathbf r+\mathbf R)$。
+
+1. $T_{\mathbf R}$ 與 $\hat H$ 可交換，各個 $T_{\mathbf R}$ 之間也可交換，所以可以同時對角化。
+2. 設 $T_{\mathbf R}\psi=c(\mathbf R)\psi$。連續平移兩次給出 $c(\mathbf R+\mathbf R')=c(\mathbf R)c(\mathbf R')$。
+3. 週期邊界條件要求 $\lvert c\rvert=1$，滿足這個函數方程式的解是 $c(\mathbf R)=e^{i\mathbf k\cdot\mathbf R}$。
+
+因此本徵函數可以選成：
+
+$$
+\psi_{n\mathbf k}(\mathbf r+\mathbf R) = e^{i\mathbf k\cdot\mathbf R}\,\psi_{n\mathbf k}(\mathbf r)
+\quad\Longleftrightarrow\quad
+\psi_{n\mathbf k}(\mathbf r) = e^{i\mathbf k\cdot\mathbf r}\,u_{n\mathbf k}(\mathbf r)
+$$
+
+其中 $u_{n\mathbf k}$ 有晶格週期。**物理意義：完美晶格不會散射電子**，電子以帶著固定 $\mathbf k$ 的波穿過整塊晶體。電阻來自不完美之處，也就是聲子、雜質與缺陷。
+
+## 從弱位能看能隙：近自由電子
+
+位能很弱時，能量幾乎還是拋物線，只有兩個能量相同、又被 $\mathbf G$ 連起來的狀態會強烈混合。一維時是 $k=\frac{\pi}{a}$ 與 $k=-\frac{\pi}{a}$，兩者差 $G=\frac{2\pi}{a}$。在這兩個狀態的子空間裡：
+
+$$
+\begin{aligned}
+H &= \begin{bmatrix}\varepsilon & U_G\\ U_G^* & \varepsilon\end{bmatrix},\qquad \varepsilon=\frac{\hbar^2}{2m}\left(\frac{\pi}{a}\right)^2\\
+E_\pm &= \varepsilon\pm\lvert U_G\rvert\\
+E_g &= 2\lvert U_G\rvert
+\end{aligned}
+$$
+
+**能隙等於位能傅立葉分量的兩倍，並且開在布里淵區邊界。** 兩個解是駐波：一個把電子堆在離子上（位能低），另一個堆在離子之間（位能高），能隙就是兩者的位能差。
+
+## 從孤立原子看能帶：緊束縛
+
+反過來從孤立原子出發。每顆原子有一個能階 $\varepsilon_0$，電子能以振幅 $-t$ 跳到最近鄰：
+
+$$
+\begin{aligned}
+E\,c_s &= \varepsilon_0c_s-t\,(c_{s+1}+c_{s-1}),\qquad c_s=e^{iksa}\\
+E(k) &= \varepsilon_0-2t\cos ka
+\end{aligned}
+$$
+
+一個原子能階展開成寬度 $4t$ 的能帶。跳躍越容易，能帶越寬。帶底附近展開到二階：
+
+$$
+E(k)\approx\varepsilon_0-2t+ta^2k^2\equiv E_{min}+\frac{\hbar^2k^2}{2m^*},\qquad m^*=\frac{\hbar^2}{2ta^2}
+$$
+
+取 $t=1\ \text{eV}$、$a=3\ \text{Å}$，得 $m^*=\frac{7.62}{2\times1\times9}\,m_0\approx0.42\,m_0$。有效質量在這裡第一次出現，單元 5 會說明它為什麼真的扮演質量的角色。
+
+兩個極限給出同一幅圖像：**允許的能量排成帶，帶與帶之間可能有能隙。**
+
+## 金屬、絕緣體、半導體
+
+$N$ 個原始單胞的晶體，每條能帶有 $N$ 個 $\mathbf k$，可以放 $2N$ 顆電子。
+
+| 每個原始單胞的價電子數 | 結果 | 例子 |
+| --- | --- | --- |
+| 奇數 | 必有一條能帶半滿，在獨立電子近似下是金屬 | 鈉、銅 |
+| 偶數，能帶不重疊 | 剛好填滿，是絕緣體或半導體 | 鑽石、矽 |
+| 偶數，能帶重疊 | 兩條能帶都部分填滿，是金屬 | 鎂 |
+
+填滿的能帶不導電：外加電場時每個狀態仍然有電子，總電流不變。絕緣體與半導體沒有本質差別，只是能隙大小不同，因此室溫下被熱激發的電子數量差很多。
+
+## 直接能隙與間接能隙
+
+| 材料 | 300 K 能隙 | 類型 |
+| --- | --- | --- |
+| 鍺 | 0.66 eV | 間接 |
+| 矽 | 1.12 eV | 間接 |
+| 砷化鎵 | 1.42 eV | 直接 |
+
+直接能隙（direct gap）指導帶底與價帶頂在同一個 $\mathbf k$。能量接近能隙的光子波向量約 $6\times10^4\ \text{cm}^{-1}$，而布里淵區的尺度是 $10^8\ \text{cm}^{-1}$，所以光子幾乎不能改變 $\mathbf k$。間接能隙的躍遷必須同時吸收或放出聲子，機率低很多，這是矽不適合做發光二極體的原因。
+
+## 因次檢查
+
+$$
+\left[\frac{\hbar^2}{ta^2}\right] = \frac{(\text{J}\cdot\text{s})^2}{\text{J}\cdot\text{m}^2} = \frac{\text{J}\cdot\text{s}^2}{\text{m}^2} = \text{kg}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 價帶（valence band） | 絕對零度時最高的填滿能帶，頂端記為 $E_v$ |
+| 導帶（conduction band） | 絕對零度時最低的空能帶，底端記為 $E_c$ |
+| 能隙（band gap） | $E_g=E_c-E_v$ |
+| 約化區圖（reduced-zone scheme） | 把所有能帶摺回第一布里淵區的畫法 |
+
+## 自測
+
+:::details[加壓讓原子靠近，緊束縛模型的帶寬與帶底有效質量怎麼變？]
+原子靠近使波函數重疊增加，$t$ 變大，帶寬 $4t$ 變寬。有效質量 $\frac{\hbar^2}{2ta^2}$ 的分母有 $t$ 變大、$a$ 變小兩個相反的影響；$t$ 對距離通常是指數變化，因此多半由 $t$ 主導，有效質量變輕。
+:::
+
+:::details[如果位能的傅立葉分量剛好為零，布里淵區邊界還有能隙嗎？]
+在一階近似下沒有，兩個狀態不混合。能隙來自該 $\mathbf G$ 的位能分量，而不是只要到達邊界就一定會有。
+:::

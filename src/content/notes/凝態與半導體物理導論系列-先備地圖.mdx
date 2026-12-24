@@ -1,0 +1,127 @@
+---
+title: "凝態與半導體物理導論：先備地圖（量子與統計）"
+description: "給沒修過量子力學與統計力學的數學背景讀者：用本徵值問題、週期邊界條件、簡併微擾，加上費米–狄拉克與玻色–愛因斯坦分佈的推導，補齊固態物理預設讀者已知的五個工具。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 先備地圖：量子與統計
+
+回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+三本教科書都預設讀者學過量子力學與統計力學。實際上前十個單元反覆用到的只有五件事，每一件都有對應的數學。
+
+| # | 工具 | 數學上是什麼 | 用在哪裡 |
+| --- | --- | --- | --- |
+| 1 | 定態薛丁格方程式 | 自伴算符的本徵值問題 | 單元 3、4 |
+| 2 | 週期邊界條件 | 有限循環群上的傅立葉分析 | 單元 2、3、4 |
+| 3 | 簡併微擾 | 把算符限制在小子空間，對角化小矩陣 | 單元 4 |
+| 4 | 費米–狄拉克分佈 | 只有 0、1 兩種結果的機率分佈 | 單元 3、6 |
+| 5 | 玻色–愛因斯坦分佈 | 幾何級數的期望值 | 單元 2 |
+
+## 1. 定態薛丁格方程式：一個本徵值問題
+
+質量 $m$ 的粒子在位能 $U(\mathbf r)$ 中，允許的能量 $E$ 是下列算符的本徵值：
+
+$$
+\hat H\psi = \left[-\frac{\hbar^2}{2m}\nabla^2 + U(\mathbf r)\right]\psi = E\psi
+$$
+
+- $\psi(\mathbf r)$ 是波函數（wave function），$\lvert\psi\rvert^2$ 是在該處找到粒子的機率密度。
+- $\hbar = 1.055\times10^{-34}\ \text{J}\cdot\text{s}$ 是約化普朗克常數。
+- 動量對應算符 $-i\hbar\nabla$，所以平面波 $e^{i\mathbf k\cdot\mathbf r}$ 是動量的本徵函數，本徵值 $\hbar\mathbf k$。
+
+沒有位能時，把平面波代進去就得到自由粒子的能量：
+
+$$
+E = \frac{\hbar^2k^2}{2m}
+$$
+
+這條拋物線是整門課的零階近似。單元 4 的能帶，就是週期位能把這條拋物線改成什麼樣子。
+
+## 2. 週期邊界條件：把 $k$ 變成可以數的格點
+
+真實晶體有表面，但體積性質不在乎表面。做法是把長 $L$ 的樣品頭尾相接，要求 $\psi(x+L)=\psi(x)$：
+
+$$
+\begin{aligned}
+e^{ik(x+L)} &= e^{ikx} \\
+e^{ikL} &= 1 \\
+k &= \frac{2\pi}{L}\,m,\qquad m\in\mathbb Z
+\end{aligned}
+$$
+
+三維時，每個允許的 $\mathbf k$ 占據 $k$ 空間體積 $\left(\frac{2\pi}{L}\right)^3$，所以對 $\mathbf k$ 求和可以換成積分：
+
+$$
+\sum_{\mathbf k} \longrightarrow \frac{V}{(2\pi)^3}\int d^3k
+$$
+
+**之後所有「數狀態」的計算都從這一行開始。**
+
+## 3. 簡併微擾：兩個能量相同的狀態混在一起
+
+兩個狀態原本能量都是 $\varepsilon$，彼此之間有微弱的耦合 $U$。限制在這兩個狀態張成的子空間，算符是一個 $2\times2$ 厄米矩陣：
+
+$$
+\begin{aligned}
+H &= \begin{bmatrix}\varepsilon & U\\ U^* & \varepsilon\end{bmatrix}\\
+\det(H-E) &= (\varepsilon-E)^2-\lvert U\rvert^2 = 0\\
+E_\pm &= \varepsilon\pm\lvert U\rvert
+\end{aligned}
+$$
+
+耦合把原本重合的兩個能階推開，間隔是 $2\lvert U\rvert$。**單元 4 的能隙就是這一條式子。**
+
+## 4. 費米–狄拉克分佈
+
+電子遵守包立不相容原理（Pauli exclusion principle）：一個量子態最多放一顆電子。考慮能量 $E$ 的單一量子態，與溫度 $T$、化學勢 $\mu$ 的環境交換粒子。它只有「空」與「占滿」兩種情況，權重分別是 $1$ 與 $e^{-(E-\mu)\beta}$，其中 $\beta=\frac{1}{kT}$。平均占據數就是占滿的機率：
+
+$$
+f(E) = \frac{e^{-(E-\mu)\beta}}{1+e^{-(E-\mu)\beta}} = \frac{1}{\exp\!\left(\frac{E-\mu}{kT}\right)+1}
+$$
+
+| 範圍 | $f(E)$ | 說明 |
+| --- | --- | --- |
+| $E=\mu$ | $\frac{1}{2}$ | 任何溫度都成立 |
+| $T\to0$ | 階梯函數 | $\mu$ 以下全滿、以上全空 |
+| $E-\mu\gg kT$ | $\exp\!\left(-\frac{E-\mu}{kT}\right)$ | 分母的 $1$ 可以丟掉，退回波茲曼因子 |
+
+最後一列說明了為什麼電子學只用波茲曼因子就夠：矽的導帶通常離費米能階好幾個 $kT$。半導體文獻習慣把 $\mu$ 稱為費米能階（Fermi level）$E_F$。
+
+## 5. 玻色–愛因斯坦分佈
+
+晶格振動的量子（聲子）沒有不相容原理，一個模態可以有任意多個。頻率 $\omega$ 的模態含 $n$ 個聲子時能量是 $n\hbar\omega$（零點能是常數，先略去）。令 $x = e^{-\beta\hbar\omega}$：
+
+$$
+\begin{aligned}
+Z &= \sum_{n=0}^{\infty}x^n = \frac{1}{1-x}\\
+\langle n\rangle &= \frac{1}{Z}\sum_{n=0}^{\infty}n\,x^n = \frac{x}{1-x}\\
+&= \frac{1}{\exp\!\left(\frac{\hbar\omega}{kT}\right)-1}
+\end{aligned}
+$$
+
+高溫（$kT\gg\hbar\omega$）時 $\langle n\rangle\approx\frac{kT}{\hbar\omega}$，每個模態平均帶 $kT$ 的能量，回到古典結果。
+
+## 因次檢查
+
+$$
+\left[\frac{\hbar^2k^2}{2m}\right] = \frac{(\text{J}\cdot\text{s})^2\cdot\text{m}^{-2}}{\text{kg}} = \frac{\text{J}^2}{\text{kg}\cdot\text{m}^2\cdot\text{s}^{-2}} = \text{J}
+$$
+
+## 常數表
+
+| 常數 | 值 |
+| --- | --- |
+| $\hbar$ | $1.055\times10^{-34}\ \text{J}\cdot\text{s}$ |
+| 電子質量 $m_0$ | $9.11\times10^{-31}\ \text{kg}$ |
+| $\frac{\hbar^2}{m_0}$ | $7.62\ \text{eV}\cdot\text{Å}^2$ |
+| $k$ | $8.617\times10^{-5}\ \text{eV/K}$ |
+| 300 K 的 $kT$ | $25.9\ \text{meV}$ |
+
+## 自測
+
+:::details[能量比費米能階高 3 kT 的狀態，用波茲曼因子近似的誤差有多大？]
+精確值是 $\frac{1}{e^3+1}=0.0474$，近似值是 $e^{-3}=0.0498$，高估約 5%。所以「離費米能階 $3kT$ 以上」是常用的安全界線。
+:::

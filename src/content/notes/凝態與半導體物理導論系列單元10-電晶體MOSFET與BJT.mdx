@@ -1,0 +1,145 @@
+---
+title: "凝態與半導體物理導論單元 10：電晶體 MOSFET 與 BJT"
+description: "從反轉層電荷推導 MOSFET 平方律與次臨界擺幅，從窄基極的少數載子擴散推導 BJT 集極電流與電流增益，並對照兩種元件的物理差異。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 10：電晶體 MOSFET 與 BJT
+
+> 對應章節：Kittel CH17；Sze & Ng CH5–6。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：前九個單元怎麼合成電子學使用的兩條公式：$I_D\propto(V_{GS}-V_{TH})^2$ 與 $I_C=I_S\exp\!\left(\frac{V_{BE}}{V_T}\right)$？
+
+## 前提盤點
+
+| 概念 | 出處 |
+| --- | --- |
+| 漂移、擴散、擴散長度 | [單元 7](/notes/凝態與半導體物理導論系列單元07-載子傳輸與復合) |
+| 接面定律 | [單元 8](/notes/凝態與半導體物理導論系列單元08-pn接面) |
+| 反轉層與臨界電壓 | [單元 9](/notes/凝態與半導體物理導論系列單元09-金屬半導體接觸與mis電容) |
+
+## 數學對應
+
+| 元件物理 | 數學 |
+| --- | --- |
+| MOSFET 電流 | 可分離變數的一階微分方程，兩邊各自積分 |
+| 飽和點 | 二次函數的頂點 |
+| 窄基極的載子分佈 | $\frac{d^2n}{dx^2}=0$，解是直線 |
+| 次臨界擺幅 | 指數函數換成以 10 為底的斜率 |
+
+## MOSFET：漂移電流
+
+n 型通道沿 $x$ 方向從源極（$x=0$）到汲極（$x=L$），通道電位為 $V(x)$。每單位面積的反轉電荷隨位置減少：
+
+$$
+Q_n(x) = C_{ox}\left[V_{GS}-V_{TH}-V(x)\right]
+$$
+
+電流等於寬度、電荷密度與漂移速度的乘積，且沿通道處處相同：
+
+$$
+\begin{aligned}
+I_D &= WC_{ox}\left[V_{GS}-V_{TH}-V\right]\mu_n\frac{dV}{dx}\\
+\int_0^LI_D\,dx &= \mu_nC_{ox}W\int_0^{V_{DS}}\left[V_{GS}-V_{TH}-V\right]dV\\
+I_D &= \mu_nC_{ox}\frac{W}{L}\left[(V_{GS}-V_{TH})V_{DS}-\frac{1}{2}V_{DS}^2\right]
+\end{aligned}
+$$
+
+$V_{DS}=V_{GS}-V_{TH}$ 時汲極端的反轉電荷降為零，稱為夾止（pinch-off），也正好是上式的頂點。之後電流幾乎不再增加：
+
+$$
+I_D = \frac{1}{2}\mu_nC_{ox}\frac{W}{L}(V_{GS}-V_{TH})^2
+$$
+
+夾止不代表電流中斷：電子到達夾止點後，被空乏區的強電場掃進汲極。$V_{DS}$ 再增加時夾止點往源極移動，有效通道變短，電流略增，這是通道長度調變（channel-length modulation）。
+
+## 次臨界擺幅：60 mV 的極限
+
+$V_{GS}<V_{TH}$ 時電流不是零，而是由源極的電子越過能障，屬於擴散電流，$I_D\propto e^{\frac{\psi_s}{V_T}}$。閘極電壓經過 $C_{ox}$ 與空乏電容 $C_{dep}$ 的分壓才作用到 $\psi_s$：
+
+$$
+S = \left(\frac{d\log_{10}I_D}{dV_{GS}}\right)^{-1} = V_T\ln10\left(1+\frac{C_{dep}}{C_{ox}}\right)\ge60\ \text{mV/dec}
+$$
+
+沿用單元 9 的數值，$C_{dep}=\frac{\epsilon_s}{W_{max}}\approx1.0\times10^{-7}\ \text{F/cm}^2$，得 $S\approx77\ \text{mV/dec}$。**60 mV 來自波茲曼分佈的尾巴**，改善製程無法突破，這是電源電壓難以持續下降的根本原因。
+
+## BJT：擴散電流
+
+以 npn 為例，順向主動區是基極–射極接面順偏、基極–集極接面逆偏。基極寬度 $W_B$ 遠小於擴散長度，復合可以忽略：
+
+$$
+\begin{aligned}
+\frac{d^2n}{dx^2} &= 0\\
+n(0) &= \frac{n_i^2}{N_B}e^{\frac{V_{BE}}{V_T}},\qquad n(W_B)\approx0\\
+\left\lvert\frac{dn}{dx}\right\rvert &= \frac{n(0)}{W_B}
+\end{aligned}
+$$
+
+起點由接面定律決定，終點因為逆偏的集極接面把電子掃走而接近零。面積 $A_E$ 上的擴散電流為：
+
+$$
+I_C = \frac{qA_ED_nn_i^2}{N_BW_B}\,e^{\frac{V_{BE}}{V_T}}\equiv I_Se^{\frac{V_{BE}}{V_T}}
+$$
+
+**數值例**：$A_E=10^{-6}\ \text{cm}^2$、$D_n=34\ \text{cm}^2/\text{s}$、$N_B=10^{17}\ \text{cm}^{-3}$、$W_B=0.5\ \mu\text{m}$，得 $I_S\approx1.3\times10^{-16}\ \text{A}$；$V_{BE}=0.75\ \text{V}$ 時 $I_C\approx0.43\ \text{mA}$。
+
+## 電流增益從哪裡來
+
+基極電流主要是電洞反向注入射極。射極寬度 $W_E$ 也很窄時，同樣的推導給出：
+
+$$
+I_B = \frac{qA_ED_pn_i^2}{N_EW_E}\,e^{\frac{V_{BE}}{V_T}}
+\quad\Rightarrow\quad
+\beta = \frac{I_C}{I_B} = \frac{D_n}{D_p}\cdot\frac{N_E}{N_B}\cdot\frac{W_E}{W_B}
+$$
+
+| 設計選擇 | 效果 | 代價 |
+| --- | --- | --- |
+| 射極重摻雜 | $\beta$ 增加 | 能隙變窄，實際增益低於公式 |
+| 基極變薄 | $\beta$ 與速度增加 | 基極電阻變大、厄利效應變強 |
+| 基極輕摻雜 | $\beta$ 增加 | 同上，且容易貫穿（punch-through） |
+
+集極逆偏增加時空乏區伸進基極，$W_B$ 變小、$I_C$ 上升，這是厄利效應（Early effect）。
+
+## 兩種元件對照
+
+| 比較 | MOSFET | BJT |
+| --- | --- | --- |
+| 主要電流機制 | 漂移（導通時） | 擴散 |
+| 載子 | 只有一種（單極性） | 兩種都參與 |
+| 控制方式 | 電場經由絕緣層控制表面電位 | 直接改變接面能障 |
+| 控制端直流電流 | 近似為零 | $\frac{I_C}{\beta}$ |
+| 轉導 $g_m$ | $\frac{2I_D}{V_{GS}-V_{TH}}$ | $\frac{I_C}{V_T}$ |
+| 「飽和區」的意思 | 電流飽和，當放大器用 | 兩個接面都順偏，當開關用 |
+
+同樣的偏壓電流下 BJT 的轉導較大，因為 $V_T=26\ \text{mV}$ 通常遠小於 $\frac{V_{GS}-V_{TH}}{2}$。
+
+## 因次檢查
+
+$$
+\left[\mu_nC_{ox}V^2\right] = \frac{\text{cm}^2}{\text{V}\cdot\text{s}}\cdot\frac{\text{F}}{\text{cm}^2}\cdot\text{V}^2 = \frac{\text{F}\cdot\text{V}}{\text{s}} = \text{A}
+$$
+
+$$
+\left[\frac{qA_EDn_i^2}{NW}\right] = \frac{\text{C}\cdot\text{cm}^2\cdot(\text{cm}^2/\text{s})\cdot\text{cm}^{-6}}{\text{cm}^{-3}\cdot\text{cm}} = \frac{\text{C}}{\text{s}} = \text{A}
+$$
+
+## 平方律什麼時候失效
+
+| 效應 | 出現時機 | 對電流的影響 |
+| --- | --- | --- |
+| 速度飽和 | 短通道、強電場 | $I_D$ 對 $V_{GS}-V_{TH}$ 趨於線性 |
+| 汲極引致能障下降（DIBL） | 短通道、高 $V_{DS}$ | 臨界電壓下降、漏電增加 |
+| 閘極穿隧 | 氧化層只有幾奈米 | 閘極出現直流漏電 |
+
+## 自測
+
+:::details[溫度升高，MOSFET 在強反轉下的電流變大還是變小？BJT 在固定 V_BE 下呢？]
+MOSFET 有兩個相反的影響：遷移率下降、臨界電壓也下降。過驅電壓夠大時遷移率主導，電流變小。BJT 的 $I_S\propto n_i^2$ 急遽上升，所以固定 $V_{BE}$ 時電流變大，可能造成熱失控。
+:::
+
+:::details[基極寬度減半、其他不變，集極電流與電流增益各變成幾倍？]
+$I_C\propto\frac{1}{W_B}$ 變成 2 倍；在基極復合可忽略時 $I_B$ 不變，所以 $\beta$ 也變成 2 倍。
+:::

@@ -1,0 +1,133 @@
+---
+title: "凝態與半導體物理導論單元 2：晶格振動與聲子"
+description: "把晶體當成彈簧串起來的質點，用傅立葉模態對角化得到色散關係；量子化後的模態就是聲子，並由德拜模型推出低溫比熱的 T³ 定律。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 2：晶格振動與聲子
+
+> 對應章節：Kittel CH4–5；Ashcroft & Mermin CH21–25。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：原子不是釘死的，振動起來有哪些模式？這些振動怎麼決定比熱，又怎麼擋住電子？
+
+## 前提盤點
+
+| 概念 | 一句話定義 |
+| --- | --- |
+| 簡諧近似 | 原子偏離平衡位置很小，位能做二階泰勒展開，力正比於位移 |
+| 模態（normal mode） | 所有原子以同一頻率振動的解，也就是動力學矩陣的本徵向量 |
+| 聲子（phonon） | 模態能量的量子，每個帶能量 $\hbar\omega$ |
+
+## 數學對應
+
+| 固態物理 | 數學 |
+| --- | --- |
+| 頭尾相接的彈簧鏈 | 循環矩陣（circulant matrix） |
+| 模態是平面波 | 循環矩陣由離散傅立葉轉換對角化 |
+| 色散關係 $\omega(K)$ | 本徵值對傅立葉指標的函數 |
+| 聲子平均數 | 玻色–愛因斯坦分佈，見[先備地圖](/notes/凝態與半導體物理導論系列-先備地圖) |
+
+## 一維單原子鏈
+
+質量 $M$ 的原子間距 $a$，相鄰原子以彈簧常數 $C$ 相連，第 $s$ 顆的位移是 $u_s$：
+
+$$
+M\frac{d^2u_s}{dt^2} = C\,(u_{s+1}+u_{s-1}-2u_s)
+$$
+
+代入平面波 $u_s=u\,e^{i(Ksa-\omega t)}$：
+
+$$
+\begin{aligned}
+-M\omega^2 &= C\left(e^{iKa}+e^{-iKa}-2\right)\\
+\omega^2 &= \frac{2C}{M}\left(1-\cos Ka\right) = \frac{4C}{M}\sin^2\frac{Ka}{2}\\
+\omega &= 2\sqrt{\frac{C}{M}}\,\left\lvert\sin\frac{Ka}{2}\right\rvert
+\end{aligned}
+$$
+
+| 極限 | 行為 | 意義 |
+| --- | --- | --- |
+| $K\to0$ | $\omega\approx a\sqrt{\frac{C}{M}}\,K$ | 長波長時就是聲波，斜率是聲速 |
+| $K=\frac{\pi}{a}$ | 斜率為零 | 相鄰原子反向振動，是不傳遞能量的駐波 |
+
+$K$ 與 $K+\frac{2\pi}{a}$ 給出每顆原子完全相同的位移，所以只需要第一布里淵區。
+
+## 雙原子鏈：聲學支與光學支
+
+單胞裡有兩種質量 $M_1$、$M_2$ 時，每個 $K$ 對應一個 $2\times2$ 矩陣，因此有兩個頻率。$K=0$ 時：
+
+| 分支 | $K=0$ 的頻率 | 兩種原子的運動 |
+| --- | --- | --- |
+| 聲學支（acoustic branch） | $0$ | 同向 |
+| 光學支（optical branch） | $\sqrt{2C\left(\frac{1}{M_1}+\frac{1}{M_2}\right)}$ | 反向，質心不動 |
+
+三維晶體的原始單胞有 $p$ 顆原子時，總共有 $3p$ 個分支，其中 3 個是聲學支。矽的 $p=2$，所以有 3 個聲學支與 3 個光學支。
+
+## 比熱：德拜模型
+
+古典理論預測每顆原子的比熱是 $3k$，與溫度無關，但實驗在低溫趨近於零。原因是 $kT<\hbar\omega$ 的模態被「凍結」了。
+
+德拜模型（Debye model）假設 $\omega=vK$，並把模態總數限制為 $3N$。三個偏振方向的模態密度為：
+
+$$
+D(\omega) = \frac{3V\omega^2}{2\pi^2v^3},\qquad \int_0^{\omega_D}D(\omega)\,d\omega = 3N
+$$
+
+令 $x=\frac{\hbar\omega}{kT}$、$\theta=\frac{\hbar\omega_D}{k}$（德拜溫度），總能量為：
+
+$$
+\begin{aligned}
+U &= \int_0^{\omega_D}D(\omega)\,\frac{\hbar\omega}{\exp\!\left(\frac{\hbar\omega}{kT}\right)-1}\,d\omega\\
+&= 9NkT\left(\frac{T}{\theta}\right)^3\int_0^{\frac{\theta}{T}}\frac{x^3}{e^x-1}\,dx
+\end{aligned}
+$$
+
+低溫時積分上限推到無限大，積分值是 $\frac{\pi^4}{15}$：
+
+$$
+\begin{aligned}
+U &\approx \frac{3\pi^4}{5}\,\frac{NkT^4}{\theta^3}\\
+C_V &= \frac{\partial U}{\partial T} = \frac{12\pi^4}{5}\,Nk\left(\frac{T}{\theta}\right)^3
+\end{aligned}
+$$
+
+**$T^3$ 的來源可以直接數出來**：溫度 $T$ 時只有 $K$ 空間半徑正比於 $T$ 的球內模態被激發，數量正比於 $T^3$，每個帶約 $kT$，所以 $U\propto T^4$、$C_V\propto T^3$。
+
+## 聲子和半導體的三個關係
+
+| 現象 | 聲子扮演的角色 | 後續單元 |
+| --- | --- | --- |
+| 溫度升高、遷移率下降 | 聲子越多，電子越常被散射 | 單元 7 |
+| 矽是間接能隙 | 光子動量太小，躍遷要靠聲子補足動量 | 單元 4 |
+| 晶片散熱 | 半導體的熱主要由聲子傳導 | — |
+
+**數值例**：矽的光學聲子能量約 $63\ \text{meV}$，300 K 時每個模態平均有
+
+$$
+\langle n\rangle = \frac{1}{\exp\!\left(\frac{63}{25.9}\right)-1} \approx 0.10
+$$
+
+個聲子，所以室溫下光學聲子只被部分激發，長波長的聲學聲子則很多。
+
+## 因次檢查
+
+$$
+\left[\sqrt{\frac{C}{M}}\right] = \sqrt{\frac{\text{N/m}}{\text{kg}}} = \sqrt{\frac{\text{kg}\cdot\text{s}^{-2}}{\text{kg}}} = \text{s}^{-1}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 色散關係（dispersion relation） | 頻率對波向量的函數 $\omega(K)$ |
+| 群速度（group velocity） | $\frac{d\omega}{dK}$，波包與能量的傳遞速度 |
+| 晶體動量（crystal momentum） | $\hbar\mathbf K$；只在差一個 $\hbar\mathbf G$ 的意義下守恆 |
+| 倒逆過程（Umklapp process） | 碰撞後總波向量差一個 $\mathbf G$，是有限熱導率的來源 |
+
+## 自測
+
+:::details[彈簧常數變成 4 倍，聲速變成幾倍？德拜溫度呢？]
+聲速 $v=a\sqrt{\frac{C}{M}}$ 變成 2 倍；$\omega_D\propto v$，所以德拜溫度也變成 2 倍。這解釋了鍵結強又輕的鑽石為什麼德拜溫度特別高。
+:::

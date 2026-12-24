@@ -1,0 +1,144 @@
+---
+title: "凝態與半導體物理導論單元 6：半導體載子統計"
+description: "把能態密度乘上費米分佈積分，推出導帶與價帶的載子濃度、質量作用定律與本質濃度，再處理摻雜、費米能階的位置與溫度的三個區段。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 6：半導體載子統計
+
+> 對應章節：Kittel CH8；Ashcroft & Mermin CH28；Sze & Ng CH1。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：給定材料、溫度與摻雜，半導體裡有多少電子與電洞？
+
+## 前提盤點
+
+| 概念 | 出處 |
+| --- | --- |
+| 能態密度 $g(E)\propto\sqrt E$ | [單元 3](/notes/凝態與半導體物理導論系列單元03-自由電子費米氣體) |
+| 有效質量、電洞 | [單元 5](/notes/凝態與半導體物理導論系列單元05-半經典動力學與有效質量) |
+| 費米–狄拉克分佈與波茲曼近似 | [先備地圖](/notes/凝態與半導體物理導論系列-先備地圖) |
+
+## 數學對應
+
+| 半導體物理 | 數學 |
+| --- | --- |
+| 載子濃度 | 密度函數乘上機率後的積分 |
+| 有效能態密度 $N_c$ | Gamma 函數 $\Gamma\!\left(\frac{3}{2}\right)$ 給出的常數 |
+| 質量作用定律 | 兩個指數相乘，$E_F$ 消去 |
+| 求費米能階 | 電中性條件的一元方程式求根 |
+
+## 導帶電子濃度
+
+導帶底附近的能態密度，是把單元 3 的 $E$ 換成 $E-E_c$、$m$ 換成能態密度有效質量 $m_n^*$。假設 $E_c-E_F>3kT$，可以使用波茲曼近似。令 $x=\frac{E-E_c}{kT}$：
+
+$$
+\begin{aligned}
+n &= \int_{E_c}^{\infty}\frac{1}{2\pi^2}\left(\frac{2m_n^*}{\hbar^2}\right)^{\frac{3}{2}}\sqrt{E-E_c}\;\exp\!\left(-\frac{E-E_F}{kT}\right)dE\\
+&= \frac{1}{2\pi^2}\left(\frac{2m_n^*kT}{\hbar^2}\right)^{\frac{3}{2}}\exp\!\left(-\frac{E_c-E_F}{kT}\right)\underbrace{\int_0^\infty\sqrt x\,e^{-x}dx}_{\Gamma\left(\frac{3}{2}\right)=\frac{\sqrt\pi}{2}}\\
+&= N_c\exp\!\left(-\frac{E_c-E_F}{kT}\right),\qquad N_c = 2\left(\frac{m_n^*kT}{2\pi\hbar^2}\right)^{\frac{3}{2}}
+\end{aligned}
+$$
+
+價帶的電洞用「沒有電子的機率」$1-f(E)$ 做同樣的積分：
+
+$$
+p = N_v\exp\!\left(-\frac{E_F-E_v}{kT}\right),\qquad N_v = 2\left(\frac{m_p^*kT}{2\pi\hbar^2}\right)^{\frac{3}{2}}
+$$
+
+$N_c$ 稱為有效能態密度（effective density of states）：整條導帶可以當成在 $E_c$ 處集中了 $N_c$ 個狀態。300 K 的矽，$N_c=2.8\times10^{19}\ \text{cm}^{-3}$、$N_v=2.65\times10^{19}\ \text{cm}^{-3}$。
+
+## 質量作用定律與本質濃度
+
+兩式相乘，$E_F$ 消去：
+
+$$
+\begin{aligned}
+np &= N_cN_v\exp\!\left(-\frac{E_c-E_v}{kT}\right) = N_cN_v\exp\!\left(-\frac{E_g}{kT}\right)\equiv n_i^2\\
+n_i &= \sqrt{N_cN_v}\,\exp\!\left(-\frac{E_g}{2kT}\right)\propto T^{\frac{3}{2}}\exp\!\left(-\frac{E_g}{2kT}\right)
+\end{aligned}
+$$
+
+**這就是電子學第 1 週直接拿來用的公式。** $T^{\frac{3}{2}}$ 來自能態密度，指數裡的 2 來自開根號。它只要求熱平衡與波茲曼近似，不要求沒有摻雜。
+
+代入矽在 300 K 的數值：
+
+$$
+n_i = \sqrt{2.8\times2.65}\times10^{19}\times\exp\!\left(-\frac{1.12}{2\times0.02585}\right)\approx1.1\times10^{10}\ \text{cm}^{-3}
+$$
+
+與電子學講義採用的 $1.08\times10^{10}\ \text{cm}^{-3}$ 相符。各書的 $n_i$ 在 $1.0$ 到 $1.5\times10^{10}$ 之間，差異來自能隙與有效質量的取值；**算題時跟著課程指定的數字**。
+
+## 摻雜：為什麼一點能量就能游離
+
+磷原子比矽多一顆價電子。這顆電子受 $+e$ 的離子吸引，像氫原子，但有兩個修正：晶體的介電常數 $\epsilon_r=11.7$ 削弱吸引力，質量換成有效質量 $0.26\,m_0$。
+
+$$
+\begin{aligned}
+E_d &= 13.6\ \text{eV}\times\frac{m^*}{m_0}\cdot\frac{1}{\epsilon_r^2} = 13.6\times\frac{0.26}{11.7^2}\approx26\ \text{meV}\\
+a_d &= 0.529\ \text{Å}\times\epsilon_r\cdot\frac{m_0}{m^*} = 0.529\times\frac{11.7}{0.26}\approx24\ \text{Å}
+\end{aligned}
+$$
+
+磷的實測值是 45 meV，數量級正確。軌道半徑橫跨好幾個晶格常數，所以把晶體當成連續介質是合理的。束縛能只有 $kT$ 的一到兩倍，加上導帶有大量空狀態，中等摻雜在室溫下幾乎完全游離。
+
+## 摻雜後的濃度與費米能階
+
+電中性條件 $n+N_A=p+N_D$ 搭配 $np=n_i^2$，對 $N_D>N_A$ 解二次方程式：
+
+$$
+n = \frac{N_D-N_A}{2}+\sqrt{\left(\frac{N_D-N_A}{2}\right)^2+n_i^2}
+$$
+
+淨摻雜遠大於 $n_i$ 時，$n\approx N_D-N_A$、$p\approx\frac{n_i^2}{n}$。費米能階的位置由濃度反推，$E_i$ 是本質半導體的費米能階：
+
+$$
+E_c-E_F = kT\ln\frac{N_c}{n},\qquad E_F-E_i = kT\ln\frac{n}{n_i}
+$$
+
+**數值例**：$N_D=10^{16}\ \text{cm}^{-3}$ 的 n 型矽。
+
+| 量 | 計算 | 結果 |
+| --- | --- | --- |
+| $n$ | $N_D$ | $10^{16}\ \text{cm}^{-3}$ |
+| $p$ | $\frac{(1.08\times10^{10})^2}{10^{16}}$ | $1.17\times10^{4}\ \text{cm}^{-3}$ |
+| $E_c-E_F$ | $25.85\ \text{meV}\times\ln(2800)$ | $0.205\ \text{eV}$ |
+| $E_F-E_i$ | $25.85\ \text{meV}\times\ln(9.26\times10^5)$ | $0.355\ \text{eV}$ |
+
+後兩列相加是 $0.56\ \text{eV}$，正好是能隙的一半，與 $E_i$ 幾乎在能隙中央一致。
+
+## 溫度的三個區段
+
+| 區段 | 溫度 | 多數載子濃度 | 原因 |
+| --- | --- | --- | --- |
+| 凍結區（freeze-out） | 低 | 小於 $N_D$ | 電子留在施體上 |
+| 外質區（extrinsic） | 中，元件工作範圍 | 約等於 $N_D$，幾乎不隨溫度變 | 施體全部游離，$n_i\ll N_D$ |
+| 本質區（intrinsic） | 高 | 趨近 $n_i$ | 熱激發的電子電洞對超過摻雜 |
+
+能隙大的材料要到更高溫才進入本質區，這是高溫與高功率元件採用碳化矽、氮化鎵的原因之一。
+
+## 因次檢查
+
+$$
+\left[\frac{m^*kT}{\hbar^2}\right] = \frac{\text{kg}\cdot\text{J}}{\text{J}^2\cdot\text{s}^2} = \frac{\text{kg}}{\text{J}\cdot\text{s}^2} = \text{m}^{-2}
+\quad\Rightarrow\quad [N_c] = (\text{m}^{-2})^{\frac{3}{2}} = \text{m}^{-3}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 本質半導體（intrinsic semiconductor） | 載子只來自熱激發，$n=p=n_i$ |
+| 施體、受體（donor、acceptor） | 提供電子、接受電子（產生電洞）的雜質 |
+| 簡併半導體（degenerate semiconductor） | 重摻雜使 $E_F$ 進入或貼近能帶，波茲曼近似失效 |
+
+## 自測
+
+:::details[在 n 型矽裡加入等量的受體，載子濃度會加倍還是回到本質值？]
+$N_D-N_A=0$，所以 $n=p=n_i$。兩種雜質互相補償，濃度回到本質值；但游離雜質的總數加倍，遷移率反而更差。
+:::
+
+:::details[溫度從 300 K 升到 310 K，矽的本質濃度約變成幾倍？]
+指數部分為 $\exp\!\left[\frac{1.12}{2\times8.617\times10^{-5}}\left(\frac{1}{300}-\frac{1}{310}\right)\right]\approx2.01$，再乘上 $\left(\frac{310}{300}\right)^{\frac{3}{2}}\approx1.05$，約 2.1 倍（能隙視為不變）。
+:::

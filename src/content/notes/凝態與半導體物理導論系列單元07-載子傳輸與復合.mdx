@@ -1,0 +1,153 @@
+---
+title: "凝態與半導體物理導論單元 7：載子傳輸與復合"
+description: "漂移、擴散、產生與復合四種機制合成一條連續方程式：推導愛因斯坦關係與少數載子擴散長度，作為所有元件方程式的共同起點。"
+tags: ["凝態與半導體物理導論系列"]
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+# 單元 7：載子傳輸與復合
+
+> 對應章節：Kittel CH8；Ashcroft & Mermin CH28–29；Sze & Ng CH1。回到[學習地圖](/notes/凝態與半導體物理導論系列)。
+
+**這個單元要回答的問題**：載子怎麼移動、怎麼消失？偏離平衡之後，濃度在時間與空間中如何變化？
+
+## 前提盤點
+
+| 概念 | 一句話定義 |
+| --- | --- |
+| 電位 $\phi$ | 每單位電荷的位能，電場 $\mathcal E=-\frac{d\phi}{dx}$ |
+| 散射 | 載子撞上聲子或游離雜質，動量被打亂 |
+| 少數載子（minority carrier） | 濃度較低的那種載子，n 型裡是電洞 |
+
+## 數學對應
+
+| 半導體物理 | 數學 |
+| --- | --- |
+| 擴散電流 | 通量正比於負梯度（菲克定律） |
+| 連續方程式 | 守恆律：密度變化率等於負散度加上源項 |
+| 少數載子擴散方程式 | 帶衰減項的熱方程式 |
+| 穩態解 | 二階常係數線性常微分方程，解為指數函數 |
+
+## 漂移與遷移率
+
+由德魯德模型，把質量換成傳導有效質量：
+
+$$
+v_d = \mu\mathcal E,\qquad \mu = \frac{q\tau}{m^*},\qquad J_{drift} = q(n\mu_n+p\mu_p)\mathcal E
+$$
+
+矽的電子遷移率約 $1350\ \text{cm}^2/(\text{V}\cdot\text{s})$，反推散射時間：
+
+$$
+\tau = \frac{\mu m^*}{q} = \frac{0.135\times0.26\times9.11\times10^{-31}}{1.6\times10^{-19}}\approx2.0\times10^{-13}\ \text{s}
+$$
+
+| 散射機制 | 隨溫度升高 | 主導的情況 |
+| --- | --- | --- |
+| 聲學聲子 | $\mu\propto T^{-\frac{3}{2}}$，變差 | 輕摻雜、室溫以上 |
+| 游離雜質 | $\mu\propto T^{\frac{3}{2}}$，變好 | 重摻雜、低溫 |
+
+兩種機制互相獨立時，散射率相加：$\frac{1}{\mu}=\frac{1}{\mu_L}+\frac{1}{\mu_I}$，這是馬西森定則（Matthiessen's rule）。電場大到約 $10^4\ \text{V/cm}$ 以上，漂移速度不再正比於電場，最後飽和在約 $10^7\ \text{cm/s}$。
+
+## 擴散與愛因斯坦關係
+
+濃度不均勻時，隨機熱運動造成淨流動：
+
+$$
+J_n = qn\mu_n\mathcal E+qD_n\frac{dn}{dx},\qquad
+J_p = qp\mu_p\mathcal E-qD_p\frac{dp}{dx}
+$$
+
+$D$ 與 $\mu$ 不是獨立的。熱平衡時總電流為零，而電子在電位 $\phi(x)$ 中的分佈是波茲曼分佈 $n\propto\exp\!\left(\frac{q\phi}{kT}\right)$：
+
+$$
+\begin{aligned}
+\frac{dn}{dx} &= \frac{q}{kT}\,n\,\frac{d\phi}{dx} = -\frac{q}{kT}\,n\,\mathcal E\\
+0 &= qn\mu_n\mathcal E-qD_n\frac{q}{kT}\,n\,\mathcal E\\
+\Rightarrow\quad \frac{D_n}{\mu_n} &= \frac{kT}{q} = V_T
+\end{aligned}
+$$
+
+漂移與擴散源自同一種散射，所以比值只剩溫度。以 $V_T=26\ \text{mV}$ 計算，$D_n=1350\times0.026\approx35\ \text{cm}^2/\text{s}$。電子學講義取 $34$，是遷移率取值與四捨五入造成的差異。
+
+## 產生與復合
+
+| 機制 | 過程 | 在哪裡重要 |
+| --- | --- | --- |
+| 直接復合 | 電子直接落回價帶，放出光子 | 砷化鎵等直接能隙材料 |
+| 經由缺陷（Shockley–Read–Hall） | 電子與電洞先後被能隙中的缺陷能階捕捉 | 矽 |
+| 歐傑復合（Auger） | 能量交給第三個載子 | 重摻雜或高注入 |
+
+以直接復合說明「壽命」從哪裡來。復合率正比於 $np$，平衡時與熱產生抵消，淨復合率為 $U=B(np-n_i^2)$。n 型材料在低注入（$\Delta p\ll n_0$）時：
+
+$$
+U = B\left[(n_0+\Delta p)(p_0+\Delta p)-n_0p_0\right]\approx Bn_0\,\Delta p\equiv\frac{\Delta p}{\tau_p}
+$$
+
+最後一步還用到 $p_0\ll n_0$。**淨復合率正比於超量少數載子**，比例常數是壽命（lifetime）的倒數。這個線性形式對缺陷復合也成立，只是 $\tau_p$ 的內容不同。
+
+## 連續方程式與擴散長度
+
+守恆律寫成電洞的版本：
+
+$$
+\frac{\partial p}{\partial t} = -\frac{1}{q}\frac{\partial J_p}{\partial x}+G-U
+$$
+
+在電場可以忽略的 n 型區、沒有外加產生源時，超量電洞滿足：
+
+$$
+\frac{\partial\Delta p}{\partial t} = D_p\frac{\partial^2\Delta p}{\partial x^2}-\frac{\Delta p}{\tau_p}
+$$
+
+穩態、從 $x=0$ 持續注入、遠處回到平衡：
+
+$$
+\Delta p(x) = \Delta p(0)\,e^{-\frac{x}{L_p}},\qquad L_p = \sqrt{D_p\tau_p}
+$$
+
+$L_p$ 稱為擴散長度（diffusion length），是少數載子在復合前平均走的距離。
+
+**數值例**：$D_p=12\ \text{cm}^2/\text{s}$、$\tau_p=1\ \mu\text{s}$，
+
+$$
+L_p = \sqrt{12\times10^{-6}} = 3.5\times10^{-3}\ \text{cm} = 35\ \mu\text{m}
+$$
+
+比現代電晶體的尺寸大很多，所以電晶體的窄基極裡幾乎不會發生復合（單元 10）。
+
+## 準費米能階
+
+偏離平衡時 $np\ne n_i^2$，單一的 $E_F$ 不夠用。電子與電洞各自內部仍接近熱平衡，因此各給一個準費米能階（quasi-Fermi level）：
+
+$$
+n = n_ie^{\frac{E_{Fn}-E_i}{kT}},\quad p = n_ie^{\frac{E_i-E_{Fp}}{kT}},\quad np = n_i^2\exp\!\left(\frac{E_{Fn}-E_{Fp}}{kT}\right)
+$$
+
+兩者的差距直接量度偏離平衡的程度。單元 8 會看到，外加順偏電壓 $V$ 就是讓兩者分開 $qV$。
+
+## 因次檢查
+
+$$
+[L] = \sqrt{\frac{\text{cm}^2}{\text{s}}\cdot\text{s}} = \text{cm},\qquad
+\left[\frac{D}{\mu}\right] = \frac{\text{cm}^2/\text{s}}{\text{cm}^2/(\text{V}\cdot\text{s})} = \text{V}
+$$
+
+## 關鍵名詞
+
+| 名詞 | 定義 |
+| --- | --- |
+| 遷移率（mobility） | 漂移速度與電場的比值 |
+| 低注入（low-level injection） | 超量載子遠少於多數載子的平衡濃度 |
+| 速度飽和（velocity saturation） | 高電場下漂移速度趨於定值 |
+
+## 自測
+
+:::details[少數載子壽命變成 4 倍，擴散長度變成幾倍？]
+$L=\sqrt{D\tau}$，變成 2 倍。
+:::
+
+:::details[平衡的 pn 接面裡有很大的電場，也有很大的濃度梯度，為什麼沒有電流？]
+漂移與擴散電流在每一點、對電子與電洞分別抵消。這正是推導愛因斯坦關係時用的條件，等價於費米能階處處相同。
+:::
