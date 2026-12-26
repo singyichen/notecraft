@@ -1,0 +1,42 @@
+{
+  "_說明": "補做當天的實測值。null 代表還沒量；數字一律是示波器／電表讀值，不要抄產生器面板。照片放 src/content/notes/_outputs/lab4/photos/，檔名見 report/build_lab4_data_results.py 的 PHOTOS。",
+  "date": "2026-12-26",
+  "chip_marking": null,
+  "R1": 99500,
+  "R2": 199500,
+  "Vpos": 15.02,
+  "Vneg": -15.04,
+  "exp1": {
+    "main": {
+      "vin_pp": 1.07,
+      "vout_pp": 3.08,
+      "vin_amp": null,
+      "vout_amp": null,
+      "phase_deg": "同相（目視）",
+      "fra_db": null,
+      "fra_deg": null
+    },
+    "amp_sweep": [],
+    "freq_sweep": []
+  },
+  "exp2": {
+    "main": {
+      "vin_pp": 1.07,
+      "vout_pp": 2.09,
+      "vin_amp": null,
+      "vout_amp": null,
+      "phase_deg": "反相（目視）",
+      "fra_db": null,
+      "fra_deg": null
+    },
+    "v_pin2_mV": null,
+    "amp_sweep": [],
+    "freq_sweep": []
+  },
+  "slew": {
+    "dv": null,
+    "dt_us": null
+  },
+  "freq_hz": 10000,
+  "supply_note": "電源取 GPE-3323 串聯模式的面板顯示值，CH1 15.02 V、CH2 15.04 V"
+}

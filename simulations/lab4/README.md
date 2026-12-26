@@ -38,6 +38,8 @@ V_OM 接近下限的批次，9 V_pp 就可能開始平頂。筆記的削平門�
 | `plot.py` | 出四張 PNG 到 `public/note-images/ec-week10-ltspice/`，並寫出 `ltspice-pred.json` | — |
 | `draw_breadboard.py` | 從零畫兩張實體麵包板接線圖到 `public/note-images/ec-week10-breadboard/` | — |
 | `annotate_current_path.py` | 在上面兩張接線圖疊電流分析（輸出加 `-current`） | — |
+| `measured/lab4-results.json` | 補做當天的實測值（看示波器截圖填），`null` 代表還沒量 | — |
+| `report/build_lab4_data_results.py` | 產生「實驗數據結果」.docx／.pdf 到 `_outputs/lab4/`；預設草稿（缺的照片畫灰框），`--final` 才是交件版 | — |
 | `build_record_xlsx.py` | 產生 `measured/Lab4-數據記錄.xlsx`（兩張工作表，預報欄讀 `ltspice-pred.json`） | — |
 
 `bodies/*.body` 才是網表的來源，`.cir` 是 `build-cir.sh` 把它和 `ua741-model.txt` 串出來的
